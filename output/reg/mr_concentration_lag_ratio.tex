@@ -1,0 +1,43 @@
+\makeatletter
+\@ifclassloaded{beamer}{%
+  \begin{adjustbox}{max width=\linewidth, max totalheight=0.78\textheight, center}%
+}{%
+  \begin{adjustbox}{max width=\linewidth, center}%
+}%
+\makeatother
+
+\begingroup
+\centering
+\begin{tabular}{lccccc}
+   \tabularnewline \midrule \midrule
+   Dependent Variables: & mr\_same\_fwd         & mr\_same\_fwd6mon     & mr\_same\_fwd   & mr\_same\_fwd6mon   & mr\_anyioc\_fwd\\    
+                        & Arsenic (1-yr)        & Arsenic (6-mon)       & Nitrate (1-yr)  & Nitrate (6-mon)     & Pooled inorganic \\   
+   Model:               & (1)                   & (2)                   & (3)             & (4)                 & (5)\\  
+   \midrule
+   \emph{Variables}\\
+   ratio                & $1.04\times 10^{-8}$  & $1.07\times 10^{-8}$  & 7.960           & 18.01               & -5.968\\   
+                        & (0.0012)              & (0.0005)              & (7.190)         & (15.22)             & (8.111)\\   
+   mean\_concentration  & 284.7                 & 289.3                 & 0.7591          & -1.725              &   \\   
+                        & (353.3)               & (271.2)               & (1.529)         & (1.528)             &   \\   
+   near\_mcl            &                       &                       & 58.77$^{**}$    & 25.65$^{**}$        & 0.4033\\   
+                        &                       &                       & (24.48)         & (10.16)             & (2.418)\\   
+   \midrule
+   \emph{Fixed-effects}\\
+   PWSID                & Yes                   & Yes                   & Yes             & Yes                 & Yes\\  
+   YEAR                 & Yes                   & Yes                   & Yes             & Yes                 & Yes\\  
+   contaminant\_code    &                       &                       &                 &                     & Yes\\  
+   \midrule
+   \emph{Fit statistics}\\
+   R$^2$                & 0.21966               & 0.27763               & 0.30798         & 0.22859             & 0.38970\\  
+   Observations         & 419                   & 419                   & 851             & 851                 & 3,705\\  
+   \midrule \midrule
+   \multicolumn{6}{l}{\emph{Clustered (PWSID) standard-errors in parentheses}}\\
+   \multicolumn{6}{l}{\emph{Signif. Codes: ***: 0.01, **: 0.05, *: 0.1}}\\
+\end{tabular}
+ 
+\par\endgroup
+\end{adjustbox}
+
+\par \raggedright
+TEST VERSION: arsenic/nitrate columns use ratio (VALUE/MCL) instead of (or alongside) mean\_concentration. Collinearity check run; mean\_concentration dropped if aliased by feols. Downstream-only mining sample (minehuc\_downstream\_of\_mine==1 \& minehuc\_mine==0), SYR2 only (1998-2005). Outcome: same-contaminant MR violation within the forward window. ratio = VALUE/MCL (individual reading as fraction of MCL); near\_mcl = reading at 50-100\% of MCL. Pooled any-IOC unchanged from main table. SEs clustered at the CWS (PWSID) level.
+\par

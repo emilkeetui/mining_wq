@@ -1,0 +1,52 @@
+
+\begin{table}[htbp]
+   
+   \caption{\label{tab:6yr_huc02fe_inorg} Effect of cumulative upstream coal production on Inorganic Chemicals (6-Year Review, downstream CWSs)}
+   \bigskip
+   
+   \centering
+   
+   \begin{adjustbox}{width = \textwidth, center}
+      
+      %start:tab
+      
+      \begin{tabular}{lcccccc}
+         \toprule
+         
+          & Mean conc. & Share $>$ MCL & \multicolumn{4}{c}{Mean conc.}\\
+         
+          & \multicolumn{2}{c}{Arsenic} & Nitrate & Barium & Chromium & Selenium \\ 
+         
+                                             & (1)            & (2)                   & (3)           & (4)            & (5)            & (6)\\  
+         
+         \midrule 
+         Cumul. upstream coal prod. (10M ST) & 0.0027$^{***}$ & -0.0062               & 0.0544        & -0.0125        & 0.0033$^{***}$ & 0.0052$^{**}$\\   
+                                             & (0.0007)       & (0.0065)              & (0.0744)      & (0.0174)       & (0.0008)       & (0.0023)\\   
+         Num. intake facilities              & -0.0010        & 0.0003                & -0.1489       & 0.0410$^{***}$ &                &   \\   
+                                             & (0.0014)       & (0.0003)              & (0.2048)      & (0.0139)       &                &   \\   
+         
+          \\
+         
+         Within R$^2$                        & 0.02534        & $5.48\times 10^{-5}$  & 0.00068       & 0.00189        & 0.00575        & 0.01301\\  
+         Observations                        & 390            & 390                   & 1,136         & 550            & 343            & 341\\  
+         R$^2$                               & 0.89983        & 0.86563               & 0.90805       & 0.58719        & 0.69798        & 0.55652\\  
+         
+          \\
+         
+         CWS fixed effects                   & $\checkmark$   & $\checkmark$          & $\checkmark$  & $\checkmark$   & $\checkmark$   & $\checkmark$\\   
+         huc02-year fixed effects            & $\checkmark$   & $\checkmark$          & $\checkmark$  & $\checkmark$   & $\checkmark$   & $\checkmark$\\   
+         
+         \bottomrule
+         
+      \end{tabular}
+      
+      %end:tab
+      
+      
+   \end{adjustbox}
+      {\tiny\linespread{1}\selectfont \par \raggedright 
+   \textit{Notes:} Sample period 1998--2011. Within each chemical, columns show (1) mean measured concentration and (2) share of annual samples exceeding the MCL, both from the EPA 6-Year Review. Non-detect values are not imputed. Explanatory variable is cumulative coal production since 1985 (in 10 million short tons) one watershed upstream of the CWS intake. Sample: community water systems strictly downstream of a coal mine. Standard errors clustered at the CWS level. *** p$<$0.01, ** p$<$0.05, * p$<$0.1.}
+   
+\end{table}
+
+

@@ -1,0 +1,45 @@
+
+\begin{table}[htbp]
+   
+   \caption{\label{2sls_dwnstrm_minevio_mr_ivsum} Effect of coal mines on IOC violations (MR violations only, utilities at most one HUC12 downstream)}
+   \bigskip
+   
+   \centering
+   
+   \begin{adjustbox}{width = \textwidth, center}
+      
+      %start:tab
+      
+      \begin{tabular}{lrrrrrrrrrrrr}
+         \toprule
+         
+          & \multicolumn{3}{c}{Nitrates (MR)} & \multicolumn{3}{c}{Arsenic (MR)} & \multicolumn{3}{c}{Inorganic chemicals (MR)} & \multicolumn{3}{c}{Radionuclides (MR)}\\
+         
+                                                                  & OLS          & RF             & 2SLS           & OLS           & RF            & 2SLS          & OLS           & RF            & 2SLS          & OLS      & RF       & 2SLS\\  
+         
+         \midrule 
+         Upstream coal mines (sum)                                & 3.3024$^{*}$ &                & 19.8543$^{**}$ & 3.5114$^{**}$ &               & 14.4788$^{*}$ & 3.6718$^{**}$ &               & 13.9601$^{*}$ & 2.6560   &          & -0.5236\\   
+                                                                  & (1.8102)     &                & (9.4916)       & (1.6992)      &               & (7.9463)      & (1.7366)      &               & (8.2880)      & (2.2785) &          & (10.5616)\\   
+         post95 $\times$ Upstream sulfur \%                       &              & -4.7732$^{**}$ &                &               & -3.4809$^{*}$ &               &               & -3.3562$^{*}$ &               &          & 0.1259   &   \\   
+                                                                  &              & (2.1988)       &                &               & (1.9361)      &               &               & (2.0121)      &               &          & (2.5330) &   \\   
+         
+         F-test (1st stage, clustered), Upstream coal mines (sum) &              &                & 27.52          &               &               & 27.52         &               &               & 27.52         &          &          & 27.52\\  
+         
+          \\
+         
+         Observations                                             & 6,225        & 6,225          & 6,225          & 6,225         & 6,225         & 6,225         & 6,225         & 6,225         & 6,225         & 6,225    & 6,225    & 6,225\\  
+         
+         \bottomrule
+         
+      \end{tabular}
+      
+      %end:tab
+      
+      
+   \end{adjustbox}
+      {\tiny\linespread{1}\selectfont \par \raggedright 
+   Columns show OLS, reduced form, and 2SLS estimates. Dependent variable is days out of the year in violation. Instrument is post95 interacted with sum of coal sulfur content across upstream HUC12s (post95 x sulfur\_unified\_sum). All regressions include utility and year fixed effects. Standard errors clustered at CWS level. Sample period 1985--2005.}
+   
+\end{table}
+
+

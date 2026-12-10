@@ -1,0 +1,52 @@
+
+\begin{table}[htbp]
+   
+   \caption{\label{tab:6yr_huc02fe_cnt_inorg} Effect of cumulative upstream coal production on measurements and concentration --- Inorganic Chemicals (6-Year Review, downstream CWSs)}
+   \bigskip
+   
+   \centering
+   
+   \begin{adjustbox}{width = \textwidth, center}
+      
+      %start:tab
+      
+      \begin{tabular}{lccccccccccccccc}
+         \toprule
+         
+                                             & Num. measurements & Mean concentration & Max concentration & Num. measurements & Mean concentration & Max concentration & Num. measurements & Mean concentration & Max concentration & Num. measurements & Mean concentration & Max concentration & Num. measurements & Mean concentration & Max concentration\\  
+         
+          & \multicolumn{3}{c}{Arsenic} & \multicolumn{3}{c}{Nitrate} & \multicolumn{3}{c}{Barium} & \multicolumn{3}{c}{Chromium} & \multicolumn{3}{c}{Selenium} \\ 
+         
+                                             & (1)               & (2)                & (3)               & (4)               & (5)                & (6)               & (7)               & (8)                & (9)               & (10)              & (11)               & (12)              & (13)              & (14)               & (15)\\  
+         
+         \midrule 
+         Cumul. upstream coal prod. (10M ST) & -0.2835           & 0.0027$^{***}$     & 0.0027$^{***}$    & -0.2647           & 0.0544             & 0.0653            & -0.0389           & -0.0125            & -0.0150           & -0.2207           & 0.0033$^{***}$     & 0.0035$^{***}$    & -0.3366           & 0.0052$^{**}$      & 0.0051$^{**}$\\   
+                                             & (0.2847)          & (0.0007)           & (0.0007)          & (0.3704)          & (0.0744)           & (0.0790)          & (0.0930)          & (0.0174)           & (0.0155)          & (0.2682)          & (0.0008)           & (0.0008)          & (0.2789)          & (0.0023)           & (0.0023)\\   
+         Num. intake facilities              & -0.1214           & -0.0010            & -0.0011           & -0.1709           & -0.1489            & -0.5378           & 0.9039$^{***}$    & 0.0410$^{***}$     & 0.0397$^{***}$    &                   &                    &                   &                   &                    &   \\   
+                                             & (0.1287)          & (0.0014)           & (0.0014)          & (0.1526)          & (0.2048)           & (0.5783)          & (0.0502)          & (0.0139)           & (0.0141)          &                   &                    &                   &                   &                    &   \\   
+         
+          \\
+         
+         Within R$^2$                        & 0.00245           & 0.02534            & 0.02039           & 0.00198           & 0.00068            & 0.00380           & 0.01144           & 0.00189            & 0.00231           & 0.00212           & 0.00575            & 0.00607           & 0.00787           & 0.01301            & 0.00817\\  
+         Observations                        & 390               & 390                & 390               & 1,136             & 1,136              & 1,136             & 550               & 550                & 550               & 343               & 343                & 343               & 341               & 341                & 341\\  
+         R$^2$                               & 0.75068           & 0.89983            & 0.89379           & 0.86241           & 0.90805            & 0.90708           & 0.41144           & 0.58719            & 0.59041           & 0.45822           & 0.69798            & 0.69222           & 0.45976           & 0.55652            & 0.48541\\  
+         
+          \\
+         
+         CWS fixed effects                   & $\checkmark$      & $\checkmark$       & $\checkmark$      & $\checkmark$      & $\checkmark$       & $\checkmark$      & $\checkmark$      & $\checkmark$       & $\checkmark$      & $\checkmark$      & $\checkmark$       & $\checkmark$      & $\checkmark$      & $\checkmark$       & $\checkmark$\\   
+         huc02-year fixed effects            & $\checkmark$      & $\checkmark$       & $\checkmark$      & $\checkmark$      & $\checkmark$       & $\checkmark$      & $\checkmark$      & $\checkmark$       & $\checkmark$      & $\checkmark$      & $\checkmark$       & $\checkmark$      & $\checkmark$      & $\checkmark$       & $\checkmark$\\   
+         
+         \bottomrule
+         
+      \end{tabular}
+      
+      %end:tab
+      
+      
+   \end{adjustbox}
+      {\tiny\linespread{1}\selectfont \par \raggedright 
+   Sample period 1998--2011. Outcome is the number of annual measurements of the analyte recorded for each CWS in the EPA 6-Year Review. Non-detect values are not imputed. Explanatory variable is cumulative coal production since 1985 (in 10 million short tons) in the HUC12 one step upstream of the CWS intake. Fixed effects: PWSID and HUC02$\times$year (first two digits of intake HUC12 interacted with year). Sample: CWSs at most one HUC12 downstream of a coal mine (minehuc\_downstream\_of\_mine = 1, minehuc\_mine = 0). Standard errors clustered at PWSID level.}
+   
+\end{table}
+
+

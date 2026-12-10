@@ -1,0 +1,50 @@
+
+\begin{table}[htbp]
+   
+   \caption{\label{tab:h2_snsv_d12_surfacewater} Effect of Coal Mining on Regulator Visit Probability by Visit Type (D1 Downstream Sample, LPM, Surface Water Systems)}
+   \bigskip
+   
+   \centering
+   
+   \begin{adjustbox}{width = \textwidth, center}
+      
+      %start:tab
+      
+      \begin{tabular}{lrrrrrrrrrrrrrrr}
+         \toprule
+         
+          & \multicolumn{3}{c}{Sanitary} & \multicolumn{3}{c}{Technical assistance} & \multicolumn{3}{c}{Enforcement} & \multicolumn{3}{c}{Sample collection} & \multicolumn{3}{c}{Inspection}\\
+         
+                                                                  & OLS           & RF            & 2SLS          & OLS           & RF            & 2SLS          & OLS           & RF             & 2SLS          & OLS           & RF            & 2SLS          & OLS           & RF            & 2SLS\\  
+         
+         \midrule 
+         Upstream coal mines (sum)                                & 0.0034        &               & -0.0927       & -1.201        &               & 19.07         & -1.664$^{**}$ &                & 23.42         & -0.3748       &               & 10.92         & -0.7172       &               & 11.58\\   
+                                                                  & (1.132)       &               & (22.05)       & (0.9486)      &               & (21.09)       & (0.6433)      &                & (22.80)       & (0.2747)      &               & (12.85)       & (1.046)       &               & (15.61)\\   
+         post95 $\times$ Upstream sulfur \%                       &               & 0.0116        &               &               & -2.390$^{*}$  &               &               & -2.934$^{***}$ &               &               & -1.369        &               &               & -1.451        &   \\   
+                                                                  &               & (2.764)       &               &               & (1.396)       &               &               & (1.072)        &               &               & (1.004)       &               &               & (1.510)       &   \\   
+         
+         F-test (1st stage, clustered), Upstream coal mines (sum) &               &               & 1.58          &               &               & 1.58          &               &                & 1.58          &               &               & 1.58          &               &               & 1.58\\  
+         
+          \\
+         
+         Observations                                             & 1,829         & 1,829         & 1,829         & 1,829         & 1,829         & 1,829         & 1,829         & 1,829          & 1,829         & 1,829         & 1,829         & 1,829         & 1,829         & 1,829         & 1,829\\  
+         
+          \\
+         
+         CWS fixed effects                                        & $\checkmark$  & $\checkmark$  & $\checkmark$  & $\checkmark$  & $\checkmark$  & $\checkmark$  & $\checkmark$  & $\checkmark$   & $\checkmark$  & $\checkmark$  & $\checkmark$  & $\checkmark$  & $\checkmark$  & $\checkmark$  & $\checkmark$\\   
+         year fixed effects                                       & $\checkmark$  & $\checkmark$  & $\checkmark$  & $\checkmark$  & $\checkmark$  & $\checkmark$  & $\checkmark$  & $\checkmark$   & $\checkmark$  & $\checkmark$  & $\checkmark$  & $\checkmark$  & $\checkmark$  & $\checkmark$  & $\checkmark$\\   
+         
+         \bottomrule
+         
+      \end{tabular}
+      
+      %end:tab
+      
+      
+   \end{adjustbox}
+      {\tiny\linespread{1}\selectfont \par \raggedright 
+   \textit{Notes:} Sample restricted to utilities strictly downstream of a coal mine. Sample further restricted to utilities whose primary water source is surface water. N = 1829 CWS-years. Each panel of 3 columns (OLS, RF, 2SLS) reports a separate binary outcome: any visit of that type in a CWS-year. Sanitary visits are sanitary surveys and follow-up sanitary surveys. Technical assistance includes technical assistance, engineering determination/advice/plan review, and operation and maintenance visits. Enforcement visits include formal enforcement, investigation, and emergency assistance visits. Sample collection is sample collection visits. Inspection includes site inspections, regularly scheduled visits, and informal system inspections. The instrument interacts an indicator for the post-1995 period with mean upstream coal sulfur content. SEs clustered at the CWS level. *** p$<$0.01, ** p$<$0.05, * p$<$0.1.}
+   
+\end{table}
+
+
