@@ -115,7 +115,6 @@ citestyle=bwl-FU
 \subtitle{Drinking Water Utilities' Mandatory Self-Reporting and Water Pollution}
 \author{Emil Kee-Tui}
 \institute{Charles H. Dyson School of Applied Economics and Management \\ Cornell University}
-\date{December 2026}
 
 \begin{document}
 
@@ -126,7 +125,7 @@ citestyle=bwl-FU
 
 \begin{frame}{Regulation with self-reporting}
 \begin{itemize}
-    \item Firms monitor themselves and report to regulators.
+    \item Firms monitor themselves and report to regulators
 
     \item US regulations with self-reporting:
     \begin{itemize}
@@ -138,25 +137,21 @@ citestyle=bwl-FU
     \end{itemize}
 \end{frame}
 
-\begin{frame}{Reasons to under-report: Concealing a violation}
+\begin{frame}{Reasons to under-report: concealing a violation}
 \begin{columns}[T]
 \begin{column}{0.5\textwidth}
 \includegraphics[width=\textwidth]{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/hundreds settle with hmrc.png}
-\includegraphics[width=\textwidth]{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/hundreds settle with hmrc 1.png}
-\includegraphics[width=\textwidth]{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/hundreds settle with hmrc 2.png}
 \end{column}
 \begin{column}{0.48\textwidth}
 \includegraphics[width=\textwidth]{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/dozens of financial groups to pay.png}
-\includegraphics[width=\textwidth]{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/dozens of financial groups to pay 2.png}
 \end{column}
 \end{columns}
 \end{frame}
 
-\begin{frame}{Reasons to under-report: Concealing a violation}
+\begin{frame}{Reasons to under-report: cost of reporting}
 \begin{columns}[T]
 \begin{column}{0.5\textwidth}
 \includegraphics[width=\textwidth]{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/trump calls for us companies to ditch quarterly reporting.png}
-\includegraphics[width=\textwidth]{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/trump calls for us companies to ditch quarterly reporting 1.png}
 \end{column}
 \begin{column}{0.48\textwidth}
 \includegraphics[width=\textwidth]{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/fortune taxes.png}
@@ -164,7 +159,7 @@ citestyle=bwl-FU
 \end{columns}
 \end{frame}
 
-\begin{frame}{Inducing self-reporting}
+\begin{frame}{How to induce self-reporting?}
     \begin{itemize}
         \item Penalties for under-reporting
         \item Inspections
@@ -172,7 +167,7 @@ citestyle=bwl-FU
     \end{itemize}
     \vspace{0pt plus 1fill}
 
-    Policies to reduce under-reporting depend on whether under-reporting is concealing violation or due to costs
+    Encouraging self-reporting depends on whether concealing violations or costs cause under-reporting.
 \end{frame}
 % ---------------------------------------------------------------- 4
 
@@ -185,71 +180,52 @@ citestyle=bwl-FU
 
     \begin{center}
     \begin{beamercolorbox}[sep=10pt,center,rounded=true,shadow=true]{block body}
-    \large Is any reduction in self-reporting hiding violations or avoiding reporting costs?
+    \large Can we distinguish the cause: hiding violations or reporting costs?
     \end{beamercolorbox}
     \end{center}
 \end{frame}
 
-\begin{frame}{Setting and context}
-\begin{itemize}
-
-    \item US drinking water utilities 
-
-
-    \begin{itemize}
-        \item Changes the likelihood of violating (incentive to conceal)
-        \item Raises the costs of self-reporting
-    \end{itemize} 
-    
-
-
-    
-    \begin{itemize}
-        \item No self-report $\Rightarrow$ no contamination exceedance violation issued \parencite{naylor5537637strategic, zou2021unwatched}.
-        \item No self-report saves self-reporting costs \parencite{oleckno1982national}.
-        \item Drinking water utilities provide treated water to 85\% of US households.
-        \item 9 to 34 million US households obtain water from a utility violating a health standard \parencite{allaire2018national}.
-    \end{itemize}
-
-\end{itemize}
-\end{frame}
+        %\item Drinking water utilities provide treated water to 85\% of US households.
+        %\item 9 to 34 million US households obtain water from a utility violating a health standard \parencite{allaire2018national}.
 
 \begin{frame}{How I answer these questions}
     \begin{itemize}
         \item Annual panel of US drinking water utilities 1985-2005
         \begin{itemize}
             \item Required to self-report pollution levels in drinking water
+            \item Violations are costly %\parencite{naylor5537637strategic, zou2021unwatched}
+            \item Self-reporting is costly \parencite{oleckno1982national}
         \end{itemize}
-        \item Coal mining as an exogenous source of inorganic chemical (``IOC'') water pollution
+        \item Coal mining is an exogenous source of inorganic chemical (``IOC'') water pollution.
         \begin{itemize}
-            \item Utilities an average 22 km downstream of an active coal mine
+            \item Changes the likelihood of violation (incentive to conceal)
+            \item Raises the costs of self-reporting
         \end{itemize}
-        \item Instrument changes in coal production using shifts in national demand for local coal characteristics
+        \item Instrumental variable to measure changes in coal production using shifts in national demand for local coal characteristics.
     \end{itemize}
 \end{frame}
 
 \begin{frame}{Preview of results}
 \begin{itemize}
         \item $\uparrow$ mining $\rightarrow$ $\uparrow$ pollution at utilities
-        \begin{itemize}
-            \item 10M cumulative tons upstream raises mean nitrate by 11.0\% of sample mean (***) and selenium by 8.5\% (**)
-            \item Arsenic and barium no significant change
-        \end{itemize}
         \item $\uparrow$ mining $\rightarrow$ $\uparrow$ \textbf{under-reporting}
-        \begin{itemize}
-            \item One more upstream mine raises under-reporting by 3--5 pp, against 4--6\% base rates
-        \end{itemize}
-        \item \textbf{The cost of self-reporting}, not only concealment, causes environmental under-reporting \parencite{naylor5537637strategic, zou2021unwatched}.
-        \item $\uparrow$ mining $\rightarrow$ $\uparrow$ \textbf{inspection visits} ($+$2.1 pp).
+        \item \textbf{The cost of self-reporting}, not concealment, causes under-reporting %\parencite{naylor5537637strategic, zou2021unwatched}.
+        \item $\uparrow$ mining $\rightarrow$ $\uparrow$ \textbf{inspection visits}
         \medskip
         \begin{center}
         \begin{beamercolorbox}[sep=6pt,center,rounded=true]{block body}
-        Contamination shifts monitoring from the firm onto the regulator.
+        Pollution shifts monitoring from the firm onto the regulator
         \end{beamercolorbox}
         \end{center}
     \end{itemize}
 \end{frame}
 
+\begin{frame}{Contribution}
+    \begin{itemize}
+        \item First evidence that \textbf{the cost of self-reporting}, not only concealment, causes environmental under-reporting \parencite{naylor5537637strategic, zou2021unwatched}.
+        \item First causal estimates of the effect of \textbf{coal mining on treated drinking water} at US utilities.
+    \end{itemize}
+\end{frame}
 
 % ================================================================
 \section{Self-reporting model}
