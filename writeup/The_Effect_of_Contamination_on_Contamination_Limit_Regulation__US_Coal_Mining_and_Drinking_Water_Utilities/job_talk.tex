@@ -80,6 +80,26 @@ citestyle=bwl-FU
   \settowidth{\ubwidth}{$\displaystyle #1$}%
   \underbrace{#1}_{\parbox[t]{\ubwidth}{\centering\scriptsize #2}}}
 
+% Bullets spread over the full slide height by default instead of clustering
+% in the vertical centre. Every gap between bullets, at every level, stretches
+% equally with fill glue, which beats beamer's own fil centring glue, so a list
+% runs from just under the title to the bottom of the slide. Slides whose
+% content already fills the page are unchanged (the gaps have no natural
+% height to add). Put \nospread at the start of a frame body to keep beamer's
+% default bunched spacing on that slide only (the frame's group keeps it local).
+\makeatletter
+\let\jt@listi@orig\@listi
+\let\jt@listii@orig\@listii
+\let\jt@listiii@orig\@listiii
+\expandafter\def\expandafter\@listi\expandafter{\@listi\itemsep 0pt plus 1fill\relax}
+\let\@listI\@listi
+\expandafter\def\expandafter\@listii\expandafter{\@listii\itemsep 0pt plus 1fill\relax\topsep 3pt plus 1fill\relax}
+\expandafter\def\expandafter\@listiii\expandafter{\@listiii\itemsep 0pt plus 1fill\relax\topsep 3pt plus 1fill\relax}
+\newcommand{\nospread}{%
+  \let\@listi\jt@listi@orig\let\@listI\jt@listi@orig
+  \let\@listii\jt@listii@orig\let\@listiii\jt@listiii@orig}
+\makeatother
+
 \AtBeginSection[]{
   \begin{frame}
   \vfill
@@ -150,6 +170,7 @@ citestyle=bwl-FU
         \item Inspections
         \item Higher penalty for a discovered hidden violation
     \end{itemize}
+    \vspace{0pt plus 1fill}
 
     Policies to reduce under-reporting depend on whether under-reporting is concealing violation or due to costs
 \end{frame}
@@ -714,6 +735,7 @@ since $f(\cdot\,;m)$ is a density for every $m$. Channel A collapses to $-\,\par
 \end{frame}
 
 \begin{frame}[allowframebreaks]{References}
+\nospread
 \printbibliography
 \end{frame}
 
