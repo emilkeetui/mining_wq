@@ -64,6 +64,10 @@ citestyle=bwl-FU
   \adjustbox{max width=\textwidth, max height=#1}{\includegraphics{\outputdir/fig/#2}}%
   \end{center}}
 
+% Caption under an image on a slide. \caption is neutralised above (it only
+% serves the generated table files), so image captions use this instead.
+\newcommand{\figcaption}[1]{\par\smallskip{\scriptsize\raggedright #1\par}}
+
 % One-line takeaway under a table or figure. The group must close AFTER \par or
 % the paragraph inherits the outer font's baselineskip on its first line.
 \newcommand{\takeaway}[1]{\par\medskip{\footnotesize #1\par}}
@@ -141,13 +145,11 @@ citestyle=bwl-FU
 \begin{columns}[T]
 \begin{column}{0.5\textwidth}
 \includegraphics[width=\textwidth]{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/hundreds settle with hmrc.png}
-\caption{Individuals have to report crypto trading profits to tax authority, many tried to conceal gains to avoid taxes.}
+\figcaption{Individuals have to report crypto trading profits to tax authority, many tried to conceal gains to avoid taxes.}
 \end{column}
 \begin{column}{0.48\textwidth}
-\begin{figure}
 \includegraphics[width=\textwidth]{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/dozens of financial groups to pay.png}
-\caption{Financial groups have to keep records of communications. Off-record communications may conceal violations.}
-\end{figure}
+\figcaption{Financial groups have to keep records of communications. Off-record communications may conceal violations.}
 \end{column}
 \end{columns}
 \end{frame}
@@ -156,7 +158,7 @@ citestyle=bwl-FU
 \begin{columns}[T]
 \begin{column}{0.5\textwidth}
 \includegraphics[width=\textwidth]{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/trump calls for us companies to ditch quarterly reporting.png}
-\caption{Trump calls to reduce reporting frequency partly due to cost.}
+\figcaption{Trump calls to reduce reporting frequency partly due to cost.}
 \end{column}
 \begin{column}{0.48\textwidth}
 \includegraphics[width=\textwidth]{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/fortune taxes.png}
