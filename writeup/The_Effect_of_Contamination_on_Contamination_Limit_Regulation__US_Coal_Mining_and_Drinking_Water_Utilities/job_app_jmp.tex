@@ -518,7 +518,7 @@ Coal mining increases the likelihood that a utility experiences an MR or MCL vio
 
 In the IV regression, one additional active coal mine increases MCL or MR violations for nitrates, arsenic, and IOCs by 3.89, 4.00, and 3.09 percentage points, respectively. These effects are statistically significant at the 10\% level for IOCs and at the 5\% level for arsenic and nitrates. The OLS estimates are roughly one-seventh to one-eleventh the size of the IV estimates, suggesting that the omitted variable bias is negative.
 
-The statistical significance of these estimates does not depend on the strength of the instrument. The \textcite{anderson1949estimation} (AR) test of whether coal mining has no effect on violations remains valid however weak the instrument is, and it is equivalent to testing whether the reduced-form coefficient equals zero. The reduced-form coefficients are therefore weak-instrument-robust tests of the effect of coal mining. They are statistically significant at the 5\% level in every specification except column 6 of Table \ref{tab:2sls_dwnstrm_minevio_allcat_ivsum_binvio_k2}, IOC violations with state-by-year fixed effects, where the reduced-form coefficient is significant at the 10\% level, the same level as the 2SLS estimate.
+The statistical significance of these estimates does not depend on the strength of the instrument. The \textcite{anderson1949estimation} (AR) test of whether coal mining has no effect on violations remains valid however weak the instrument is, and it is equivalent to testing whether the reduced-form coefficient equals zero. The reduced-form coefficients are therefore weak-instrument-robust tests of the effect of coal mining. They are statistically significant at the 5\% level in every specification except column 6 of Table \ref{tab:2sls_dwnstrm_minevio_allcat_ivsum_binvio_k2}, IOC violations with state-by-year fixed effects, where the reduced-form coefficient is significant at the 10\% level, the same level as the 2SLS estimate. Appendix Tables \ref{tab:ar_dwnstrm_minevio_allcat_ivsum_binvio_k2}--\ref{tab:ar_dwnstrm_minevio_mcl_ivsum_binvio_k2} report the full Anderson--Rubin confidence sets.
 
 Coal mining raises MR violations, supporting the theoretical model's Proposition 2. The results presented in Table \ref{tab:2sls_dwnstrm_minevio_mr_ivsum_binvio_k2} estimate equation \ref{2ndstage2sls} on MR violations of arsenic, nitrate, and IOCs. An additional coal mine increases the likelihood of an MR violation for nitrates, arsenic, and IOCs by 3.94, 3.78, and 3.06 percentage points, respectively. These effects are of the same magnitude as the effects of coal mining on a combined measure of MR and MCL violations, so the entire effect of mining on utilities is driven by MR violations rather than MCL violations. The effects on MR violations for arsenic and nitrates are estimated with the same precision as the effects on any violation for those pollutants. The effects range from roughly 70 percent of the mean violation rate to the full mean rate. Table \ref{tab:violation_binary_days_panels_k2} reports the mean MR violation rates of arsenic, nitrates, and IOCs at 3.73 percent, 5.68 percent, and 4.31 percent, respectively.
 
@@ -546,7 +546,7 @@ The main results measure upstream coal mines within two watersheds upstream of a
 
 I measure the relationship between coal mining and water pollution in Section \ref{sec:concentration} using tons of coal produced upstream, and I measure the relationship between coal mining and regulatory and enforcement behavior using the number of active coal mines upstream. As a robustness test to ensure that the results do not depend on which definition of upstream coal mining I use, I convert the variables in equation \ref{2ndstage2sls} into standard deviation units by dividing by the standard deviation and into elasticities at the sample mean units by dividing by their sample means. I report these results in Appendix Figure \ref{fig:k2_scaled_compare_visit_enf}. Converting to standard deviation units and elasticities at the sample mean does not affect the coefficient estimates or significance. The effect of coal mining on regulator visits and enforcement is robust to either definition of upstream coal mining.
 
-The IV results are robust to including a placebo instrument that should not predict upstream coal production, $\text{Post1995}_t \times \text{DownstreamSulfur\%}_c$, reported in Appendix \ref{app:overidentified} in Tables \ref{tab:h2_snsv_d12_k2overid}--\ref{tab:h3_inf_formal_d12_k2overid}.
+The IV results are robust to including a placebo instrument that should not predict upstream coal production, $\text{Post1995}_t \times \text{DownstreamSulfur\%}_c$, reported in Appendix \ref{app:overidentified} in Tables \ref{tab:h2_snsv_d12_k2overid}--\ref{tab:h3_inf_formal_d12_k2overid}. Appendix Tables \ref{tab:ar_h2_snsv_d12_k2} and \ref{tab:ar_h3_inf_formal_d12_k2} report Anderson--Rubin confidence sets, which remain valid however weak the instrument is. The 95\% confidence set for the effect of an additional coal mine on inspection visits, 0.17 to 4.58 percentage points, excludes zero.
 
 %Formal enforcement is a large cost burden to utilities. It involves fines, court orders, and prosecution. To summarize the likelihood of receiving formal enforcement, table \ref{tab:sanitary_visit_timing_formal_enforcement_rate} calculates the rate of formal enforcement at utilities downstream of coal mines. Rates are calculated across the utility-year panel. Formal enforcement is more likely to be used when a utility fails to self-report, and formal enforcement is even more likely to be used when a utility fails to self-report and receives a sanitary visit. However, receiving a sanitary visit and being downstream of more coal mines, which induces more self-reporting violations, does not induce any more likelihood of receiving formal enforcement. Increases in self-reporting failures are not penalized any more harshly than standard rates of self-reporting non-compliance.
 
@@ -984,6 +984,18 @@ This appendix contains the derivation of the utility's negligence choice and the
 \outreg{h2_snsv_d12_k2overid}\clearpage
 
 \outreg{h3_inf_formal_d12_k2overid}\clearpage
+
+\subsubsection{Weak-instrument-robust inference}\label{app:ar}
+
+\outreg{ar_dwnstrm_minevio_allcat_ivsum_binvio_k2}\clearpage
+
+\outreg{ar_dwnstrm_minevio_mr_ivsum_binvio_k2}\clearpage
+
+\outreg{ar_dwnstrm_minevio_mcl_ivsum_binvio_k2}\clearpage
+
+\outreg{ar_h2_snsv_d12_k2}\clearpage
+
+\outreg{ar_h3_inf_formal_d12_k2}\clearpage
 
 \subsubsection{Upstream coal mines versus upstream coal production}
 

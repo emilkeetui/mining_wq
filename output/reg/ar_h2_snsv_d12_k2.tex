@@ -1,0 +1,34 @@
+\begin{table}[htbp]
+\centering
+\begin{minipage}{\linewidth}
+\caption{\label{tab:ar_h2_snsv_d12_k2} Anderson--Rubin confidence sets for the effect of coal mining on regulator visit probability by visit type}
+\end{minipage}
+\small
+{\setlength{\tabcolsep}{4pt}%
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{>{\raggedright\arraybackslash}p{5.5cm}>{\raggedleft\arraybackslash}p{2.9cm}>{\raggedleft\arraybackslash}p{2.9cm}>{\raggedleft\arraybackslash}p{2.9cm}>{\raggedleft\arraybackslash}p{2.9cm}>{\raggedleft\arraybackslash}p{2.9cm}}
+\toprule
+ & \multicolumn{1}{>{\centering\arraybackslash}p{2.9cm}}{\footnotesize Sanitary} & \multicolumn{1}{>{\centering\arraybackslash}p{2.9cm}}{\footnotesize Technical assistance} & \multicolumn{1}{>{\centering\arraybackslash}p{2.9cm}}{\footnotesize Enforcement} & \multicolumn{1}{>{\centering\arraybackslash}p{2.9cm}}{\footnotesize Sample collection} & \multicolumn{1}{>{\centering\arraybackslash}p{2.9cm}}{\footnotesize Inspection} \\
+ & \multicolumn{1}{>{\centering\arraybackslash}p{2.9cm}}{(1)} & \multicolumn{1}{>{\centering\arraybackslash}p{2.9cm}}{(2)} & \multicolumn{1}{>{\centering\arraybackslash}p{2.9cm}}{(3)} & \multicolumn{1}{>{\centering\arraybackslash}p{2.9cm}}{(4)} & \multicolumn{1}{>{\centering\arraybackslash}p{2.9cm}}{(5)} \\
+\hline
+\multicolumn{6}{l}{2SLS} \\
+Upstream coal mines (sum) & 0.78$^{\phantom{*}\phantom{*}\phantom{*}}$ & 0.67$^{\phantom{*}\phantom{*}\phantom{*}}$ & 1.07$^{\phantom{*}\phantom{*}\phantom{*}}$ & 0.48$^{\phantom{*}\phantom{*}\phantom{*}}$ & 2.13$^{**\phantom{*}}$ \\
+ & \makebox[0pt][r]{(}1.20\makebox[0pt][l]{)}\phantom{$^{***}$} & \makebox[0pt][r]{(}0.95\makebox[0pt][l]{)}\phantom{$^{***}$} & \makebox[0pt][r]{(}0.81\makebox[0pt][l]{)}\phantom{$^{***}$} & \makebox[0pt][r]{(}0.50\makebox[0pt][l]{)}\phantom{$^{***}$} & \makebox[0pt][r]{(}1.07\makebox[0pt][l]{)}\phantom{$^{***}$} \\
+\hline
+\multicolumn{6}{l}{Confidence sets} \\
+Wald 95\% & \mbox{[-1.58, 3.14]}\phantom{$^{***}$} & \mbox{[-1.20, 2.53]}\phantom{$^{***}$} & \mbox{[-0.52, 2.66]}\phantom{$^{***}$} & \mbox{[-0.50, 1.46]}\phantom{$^{***}$} & \mbox{[0.03, 4.23]}\phantom{$^{***}$} \\
+Anderson--Rubin 95\% & \mbox{[-1.64, 3.27]}\phantom{$^{***}$} & \mbox{[-1.29, 2.59]}\phantom{$^{***}$} & \mbox{[-0.47, 2.85]}\phantom{$^{***}$} & \mbox{[-0.48, 1.57]}\phantom{$^{***}$} & \mbox{[0.17, 4.58]}\phantom{$^{***}$} \\
+Anderson--Rubin 90\% & \mbox{[-1.23, 2.84]}\phantom{$^{***}$} & \mbox{[-0.95, 2.26]}\phantom{$^{***}$} & \mbox{[-0.22, 2.52]}\phantom{$^{***}$} & \mbox{[-0.32, 1.37]}\phantom{$^{***}$} & \mbox{[0.48, 4.12]}\phantom{$^{***}$} \\
+\hline
+First-stage F-statistic & 49.20\phantom{$^{***}$} & 49.20\phantom{$^{***}$} & 49.20\phantom{$^{***}$} & 49.20\phantom{$^{***}$} & 49.20\phantom{$^{***}$} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+}
+\begin{minipage}{\linewidth}
+\vspace{4pt}
+\footnotesize
+\raggedright
+\textit{Notes:} Dependent variable equals 1 if the utility received a regulator visit of that type during the year, 0 otherwise. Coefficients, standard errors and confidence sets are multiplied by 100 to show percentage point change. Upstream coal mines is the number of active coal mines in watersheds within two flow steps upstream of the utility's intake, summed across those watersheds. The instrument interacts an indicator for the post-1995 period with the average coal sulfur content of watersheds within two flow steps upstream of the utility's intake. The Wald confidence interval is the two-stage least squares estimate plus or minus the critical value times its standard error. The Anderson--Rubin confidence set contains every effect size that the Anderson--Rubin test, which uses standard errors clustered at the utility level, does not reject at the stated level; its coverage does not depend on the strength of the instrument. Standard errors clustered at the utility level. Sample period 1985--2005. All specifications include utility and state-by-year fixed effects. Number of observations: 10,641; number of utilities: 565. *** p$<$0.01, ** p$<$0.05, * p$<$0.1.
+\end{minipage}
+\end{table}

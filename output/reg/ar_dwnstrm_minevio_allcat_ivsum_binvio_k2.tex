@@ -1,0 +1,38 @@
+\begin{table}[htbp]
+\centering
+\begin{minipage}{\linewidth}
+\caption{\label{tab:ar_dwnstrm_minevio_allcat_ivsum_binvio_k2} Anderson--Rubin confidence sets for the effect of coal mines on inorganic chemical violations at utilities}
+\end{minipage}
+\small
+{\setlength{\tabcolsep}{4pt}%
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{>{\raggedright\arraybackslash}p{5.5cm}>{\raggedleft\arraybackslash}p{2.9cm}>{\raggedleft\arraybackslash}p{2.9cm}>{\raggedleft\arraybackslash}p{2.9cm}>{\raggedleft\arraybackslash}p{2.9cm}>{\raggedleft\arraybackslash}p{2.9cm}>{\raggedleft\arraybackslash}p{2.9cm}}
+\toprule
+ & \multicolumn{6}{c}{Any violation} \\
+ & \multicolumn{2}{c}{Nitrates} & \multicolumn{2}{c}{Arsenic} & \multicolumn{2}{c}{Inorganic chemicals} \\
+ & \multicolumn{1}{>{\centering\arraybackslash}p{2.9cm}}{(1)} & \multicolumn{1}{>{\centering\arraybackslash}p{2.9cm}}{(2)} & \multicolumn{1}{>{\centering\arraybackslash}p{2.9cm}}{(3)} & \multicolumn{1}{>{\centering\arraybackslash}p{2.9cm}}{(4)} & \multicolumn{1}{>{\centering\arraybackslash}p{2.9cm}}{(5)} & \multicolumn{1}{>{\centering\arraybackslash}p{2.9cm}}{(6)} \\
+\hline
+\multicolumn{7}{l}{2SLS} \\
+Upstream coal mines (sum) & 5.06$^{***}$ & 3.89$^{**\phantom{*}}$ & 4.94$^{***}$ & 4.00$^{**\phantom{*}}$ & 4.56$^{***}$ & 3.09$^{*\phantom{*}\phantom{*}}$ \\
+ & \makebox[0pt][r]{(}1.70\makebox[0pt][l]{)}\phantom{$^{***}$} & \makebox[0pt][r]{(}1.75\makebox[0pt][l]{)}\phantom{$^{***}$} & \makebox[0pt][r]{(}1.57\makebox[0pt][l]{)}\phantom{$^{***}$} & \makebox[0pt][r]{(}1.56\makebox[0pt][l]{)}\phantom{$^{***}$} & \makebox[0pt][r]{(}1.64\makebox[0pt][l]{)}\phantom{$^{***}$} & \makebox[0pt][r]{(}1.67\makebox[0pt][l]{)}\phantom{$^{***}$} \\
+\hline
+\multicolumn{7}{l}{Confidence sets} \\
+Wald 95\% & \mbox{[1.71, 8.40]}\phantom{$^{***}$} & \mbox{[0.44, 7.34]}\phantom{$^{***}$} & \mbox{[1.85, 8.02]}\phantom{$^{***}$} & \mbox{[0.93, 7.07]}\phantom{$^{***}$} & \mbox{[1.34, 7.79]}\phantom{$^{***}$} & \mbox{[-0.18, 6.36]}\phantom{$^{***}$} \\
+Anderson--Rubin 95\% & \mbox{[1.92, 9.01]}\phantom{$^{***}$} & \mbox{[0.58, 7.79]}\phantom{$^{***}$} & \mbox{[2.09, 8.65]}\phantom{$^{***}$} & \mbox{[1.10, 7.53]}\phantom{$^{***}$} & \mbox{[1.52, 8.36]}\phantom{$^{***}$} & \mbox{[-0.06, 6.78]}\phantom{$^{***}$} \\
+Anderson--Rubin 90\% & \mbox{[2.42, 8.26]}\phantom{$^{***}$} & \mbox{[1.11, 7.07]}\phantom{$^{***}$} & \mbox{[2.53, 7.93]}\phantom{$^{***}$} & \mbox{[1.55, 6.87]}\phantom{$^{***}$} & \mbox{[2.00, 7.64]}\phantom{$^{***}$} & \mbox{[0.45, 6.10]}\phantom{$^{***}$} \\
+\hline
+Utility fixed effects & \multicolumn{1}{>{\centering\arraybackslash}p{2.9cm}}{$\checkmark$} & \multicolumn{1}{>{\centering\arraybackslash}p{2.9cm}}{$\checkmark$} & \multicolumn{1}{>{\centering\arraybackslash}p{2.9cm}}{$\checkmark$} & \multicolumn{1}{>{\centering\arraybackslash}p{2.9cm}}{$\checkmark$} & \multicolumn{1}{>{\centering\arraybackslash}p{2.9cm}}{$\checkmark$} & \multicolumn{1}{>{\centering\arraybackslash}p{2.9cm}}{$\checkmark$} \\
+Year fixed effects & \multicolumn{1}{>{\centering\arraybackslash}p{2.9cm}}{$\checkmark$} &  & \multicolumn{1}{>{\centering\arraybackslash}p{2.9cm}}{$\checkmark$} &  & \multicolumn{1}{>{\centering\arraybackslash}p{2.9cm}}{$\checkmark$} &  \\
+State $\times$ year fixed effects &  & \multicolumn{1}{>{\centering\arraybackslash}p{2.9cm}}{$\checkmark$} &  & \multicolumn{1}{>{\centering\arraybackslash}p{2.9cm}}{$\checkmark$} &  & \multicolumn{1}{>{\centering\arraybackslash}p{2.9cm}}{$\checkmark$} \\
+First-stage F-statistic & 38.73\phantom{$^{***}$} & 49.20\phantom{$^{***}$} & 38.73\phantom{$^{***}$} & 49.20\phantom{$^{***}$} & 38.73\phantom{$^{***}$} & 49.20\phantom{$^{***}$} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+}
+\begin{minipage}{\linewidth}
+\vspace{4pt}
+\footnotesize
+\raggedright
+\textit{Notes:} Dependent variable equals 1 if the utility had a violation of that type during the year, 0 otherwise. Coefficients, standard errors and confidence sets are multiplied by 100 to show percentage point change. Upstream coal mines is the number of active coal mines in watersheds within two flow steps upstream of the utility's intake, summed across those watersheds. The instrument interacts an indicator for the post-1995 period with the average coal sulfur content of watersheds within two flow steps upstream of the utility's intake. The Wald confidence interval is the two-stage least squares estimate plus or minus the critical value times its standard error. The Anderson--Rubin confidence set contains every effect size that the Anderson--Rubin test, which uses standard errors clustered at the utility level, does not reject at the stated level; its coverage does not depend on the strength of the instrument. Standard errors clustered at the utility level. Sample period 1985--2005. Number of observations: 10,641; number of utilities: 565. *** p$<$0.01, ** p$<$0.05, * p$<$0.1.
+\end{minipage}
+\end{table}
