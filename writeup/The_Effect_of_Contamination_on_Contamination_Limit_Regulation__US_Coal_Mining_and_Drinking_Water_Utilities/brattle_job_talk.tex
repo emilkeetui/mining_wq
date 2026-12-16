@@ -1,0 +1,846 @@
+﻿% ============================================================
+% File:    job_talk.tex
+% Purpose: 30-slide beamer job-talk version of main.tex
+% Inputs:  ../../output/reg/*_present.tex, ../../output/sum/*_present.tex,
+%          ../../output/fig/*.png, img/*, citation.bib
+% Outputs: job_talk.pdf
+% Author:  EK  Date: 2026-08-31
+% ============================================================
+
+\documentclass{beamer}
+\usetheme{Boadilla}
+\setbeamertemplate{footline}[page number]
+\setbeamertemplate{navigation symbols}{}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{adjustbox}
+\usepackage{varwidth}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\usepackage[
+backend=biber,
+style=authoryear,
+citestyle=bwl-FU
+]{biblatex}
+\addbibresource{citation.bib}
+
+% ============================================================
+% Pipeline output directory (relative to this file)
+%   \presreg{name}  -> ../../output/reg/name_present.tex
+%   \pressum{name}  -> ../../output/sum/name_present.tex
+%   \presfig{f.png} -> ../../output/fig/f.png
+% ============================================================
+\newcommand{\outputdir}{../../output}
+
+% The generated *_present.tex files are written as article floats:
+% \begin{table}[htbp] ... \caption{...} ... \end{table}. Beamer has no float
+% mechanism, and wrapping a float in adjustbox raises
+% "! LaTeX Error: Not in outer par mode." Neutralise the float and swallow the
+% caption (on a slide the frame title carries the caption text), so the table
+% body is plain material that can be boxed and scaled.
+\makeatletter
+\renewenvironment{table}[1][]{\par\centering}{\par}
+\renewcommand{\caption}[2][]{}
+\makeatother
+
+% Box the table body at its natural width inside a varwidth, so multi-panel
+% files still break between panels instead of setting them side by side, then
+% shrink only as much as is needed to fit the slide.
+% Optional argument overrides the width key, for source files that hardcode a
+% narrow adjustbox (e.g. width = 0.45\textwidth) and so need scaling UP: max
+% width only ever shrinks.
+\newcommand{\slidetableinput}[2][max width=\textwidth]{%
+  \adjustbox{#1, max totalheight=0.80\textheight, center}{%
+    \begin{varwidth}{17cm}%
+      \input{#2}%
+    \end{varwidth}}}
+\newcommand{\presreg}[2][max width=\textwidth]{\slidetableinput[#1]{\outputdir/reg/#2_present}}
+\newcommand{\pressum}[2][max width=\textwidth]{\slidetableinput[#1]{\outputdir/sum/#2_present}}
+\newcommand{\presfig}[2][0.75\textheight]{%
+  \begin{center}%
+  \adjustbox{max width=\textwidth, max height=#1}{\includegraphics{\outputdir/fig/#2}}%
+  \end{center}}
+
+% Caption under an image on a slide. \caption is neutralised above (it only
+% serves the generated table files), so image captions use this instead.
+\newcommand{\figcaption}[1]{\par\smallskip{\scriptsize\raggedright #1\par}}
+
+% One-line takeaway under a table or figure. The group must close AFTER \par or
+% the paragraph inherits the outer font's baselineskip on its first line.
+\newcommand{\takeaway}[1]{\par\medskip{\footnotesize #1\par}}
+
+% In-text link to a backup/appendix slide. #1 = \hypertarget name on the
+% backup frame, #2 = short description of what the link shows.
+\newcommand{\backuplink}[2]{\hyperlink{#1}{\footnotesize(#2 $\rightarrow$)}}
+
+% Underbrace whose label wraps to the width of the braced math, so long labels
+% sit under their own term instead of running across the slide.
+% #1 = braced math (typeset in display style), #2 = label text.
+\newlength{\ubwidth}
+\newcommand{\ubtext}[2]{%
+  \settowidth{\ubwidth}{$\displaystyle #1$}%
+  \underbrace{#1}_{\parbox[t]{\ubwidth}{\centering\scriptsize #2}}}
+
+% Bullets spread over the full slide height by default instead of clustering
+% in the vertical centre. Every gap between bullets, at every level, stretches
+% equally with fill glue, which beats beamer's own fil centring glue, so a list
+% runs from just under the title to the bottom of the slide. Slides whose
+% content already fills the page are unchanged (the gaps have no natural
+% height to add). Put \nospread at the start of a frame body to keep beamer's
+% default bunched spacing on that slide only (the frame's group keeps it local).
+\makeatletter
+\let\jt@listi@orig\@listi
+\let\jt@listii@orig\@listii
+\let\jt@listiii@orig\@listiii
+\expandafter\def\expandafter\@listi\expandafter{\@listi\itemsep 0pt plus 1fill\relax}
+\let\@listI\@listi
+\expandafter\def\expandafter\@listii\expandafter{\@listii\itemsep 0pt plus 1fill\relax\topsep 3pt plus 1fill\relax}
+\expandafter\def\expandafter\@listiii\expandafter{\@listiii\itemsep 0pt plus 1fill\relax\topsep 3pt plus 1fill\relax}
+\newcommand{\nospread}{%
+  \let\@listi\jt@listi@orig\let\@listI\jt@listi@orig
+  \let\@listii\jt@listii@orig\let\@listiii\jt@listiii@orig}
+\makeatother
+
+\AtBeginSection[]{
+  \begin{frame}
+  \vfill
+  \centering
+  \begin{beamercolorbox}[sep=8pt,center,shadow=true,rounded=true]{title}
+    \usebeamerfont{title}\insertsectionhead\par%
+  \end{beamercolorbox}
+  \vfill
+  \end{frame}
+}
+
+\title[Hidden Violations or Costly Self-Reporting]{Hidden Violations or Costly Self-Reporting}
+\subtitle{Drinking Water Utilities' Mandatory Self-Reporting and Water Pollution}
+\author{Emil Kee-Tui}
+\institute{Charles H. Dyson School of Applied Economics and Management \\ Cornell University}
+\date{January 2027}
+
+\begin{document}
+
+% ---------------------------------------------------------------- 1
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Regulation with self-reporting}
+\begin{itemize}
+    \item Firms monitor themselves and report to regulators
+
+    \item US regulations with self-reporting:
+    \begin{itemize}
+        \item Healthcare HIPAA violation disclosure
+        \item Energy firms self-report anti-competitiveness/negligence to the Federal Energy Regulatory Commission
+        \item Public companies' SOX self-report financial statements
+        \item Drinking water utilities' water quality
+    \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Reasons to under-report: concealment}
+
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\includegraphics[width=\textwidth]{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/hundreds settle with hmrc.png}
+\figcaption{Individuals have to report crypto trading profits to tax authority, many tried to conceal gains to avoid taxes.}
+\end{column}
+\begin{column}{0.48\textwidth}
+\includegraphics[width=\textwidth]{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/dozens of financial groups to pay.png}
+\figcaption{Financial groups have to keep records of communications. Off-record communications may conceal violations.}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Reasons to under-report: cost of reporting}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\includegraphics[width=\textwidth]{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/trump calls for us companies to ditch quarterly reporting.png}
+\figcaption{Trump calls to reduce reporting frequency partly to reduce costs.}
+\end{column}
+\begin{column}{0.48\textwidth}
+\includegraphics[width=\textwidth]{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/fortune taxes.png}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Reducing under-reporting}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{itemize}
+\item Penalties for under-reporting
+        \item Inspections
+        \begin{itemize}
+            \item Higher penalty for a discovered hidden violation
+        \end{itemize}
+    \end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\includegraphics[width=\textwidth]{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/self report punishments.png}
+\figcaption{Jay Clayton, US attorney for the Southern District of New York: ‘If you don’t report and we find it, we’re going to kill you’ \copyright Ted Shaffrey/AP}
+
+\end{column}
+\end{columns}
+Depends on cause of under-reporting: concealing violations or costs
+\end{frame}
+
+\begin{frame}{Inducing self-reporting}
+\begin{itemize}
+\item Penalties for under-reporting
+        \item Inspections
+        \begin{itemize}
+            \item Higher penalty for a discovered hidden violation
+            \includegraphics[width=0.6\textwidth]{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/self report punishments.png}
+\figcaption{Jay Clayton, US attorney for the Southern District of New York: ‘If you don’t report and we find it, we’re going to kill you’ \copyright Ted Shaffrey/AP}
+        \end{itemize}
+
+\item Reducing under-reporting should depend on the cause: concealing violations or costs
+\end{itemize}
+\end{frame}
+% ---------------------------------------------------------------- 4
+
+\begin{frame}{Research question}
+    \begin{center}
+    \begin{beamercolorbox}[sep=10pt,center,rounded=true,shadow=true]{block body}
+    \large When do firms choose to not self-report?
+    \end{beamercolorbox}
+    \end{center}
+
+    \begin{center}
+    \begin{beamercolorbox}[sep=10pt,center,rounded=true,shadow=true]{block body}
+    \large Can we distinguish the cause: concealment or reporting costs?
+    \end{beamercolorbox}
+    \end{center}
+\end{frame}
+
+        %\item Drinking water utilities provide treated water to 85\% of US households.
+        %\item 9 to 34 million US households obtain water from a utility violating a health standard \parencite{allaire2018national}.
+
+\begin{frame}{How I answer these questions}
+    \begin{itemize}
+        \item US drinking water utilities 1985-2005
+        \begin{itemize}
+            \item Required to self-report pollution levels in drinking water
+            \item Violations incur penalties or costly water treatment investments %\parencite{naylor5537637strategic, zou2021unwatched}
+            \item Self-reporting is costly \parencite{oleckno1982national}
+        \end{itemize}
+        \item Upstream coal mining as an exogenous source of water pollution.
+        \begin{itemize}
+            \item Increases the likelihood of violation (incentive to conceal)
+            \item Increases the costs of self-reporting
+        \end{itemize}
+        \item Instrumenting local coal production using shifts in national demand for coal characteristics (coal sulfur \%).
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Preview of results}
+\begin{itemize}
+        \item $\uparrow$ mining $\rightarrow$ $\uparrow$ water pollution at utilities
+        \item $\uparrow$ mining $\rightarrow$ $\downarrow$ self-reporting
+        \item The cost of self-reporting, not concealment, causes under-reporting %\parencite{naylor5537637strategic, zou2021unwatched}.
+        \item $\uparrow$ mining $\rightarrow$ $\uparrow$ regulator inspection visits
+        \medskip
+        \begin{center}
+        \begin{beamercolorbox}[sep=6pt,center,rounded=true]{block body}
+        Self-reporting falls as water pollution is increasing
+        \end{beamercolorbox}
+        \end{center}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{What I find}
+\begin{itemize}\small
+    \item $\uparrow$ mining $\rightarrow$ \textbf{no significant change} in MCL violations.
+    \item Formal enforcement: $-$3.4 pp with utility and year fixed effects, $-$1.1 pp (not significant) with state $\times$ year fixed effects, against a base rate of 3\%.
+    \item \textbf{Self-reporting costs, not concealment}: 
+    \begin{itemize}
+        \item When nitrate readings cross 50\% of the MCL $\rightarrow$ monitoring requirements $\uparrow$ (reporting cost $\uparrow$) $\rightarrow$ self-reporting $\downarrow$.
+        \item Sanitary inspections at under-reporting utilities do not discover concealed violations.
+        \item Contaminant concentrations stay below MCL.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Contribution}
+    \begin{itemize}
+        \item \textbf{Self-reporting and under-reporting}
+        \begin{itemize}
+            \item First study to separate the cost of self-reporting from concealment as causes of under-reporting \parencite{naylor5537637strategic, zou2021unwatched}
+            \item First result outside of taxes that the cost of self-reporting reduces self-reporting rates \parencite{tazhitdinova2018reducing}
+        \end{itemize}
+        \item \textbf{Enforcement}
+        \begin{itemize}
+            \item New evidence that inspections without penalties are insufficient to induce compliance (evidence that they are \parencite{malik1993self, blundell2020escalation, duflo2018value})
+        \end{itemize}
+        \item \textbf{Coal mining and drinking water}
+        \begin{itemize}
+            \item National evidence of coal mining polluting treated drinking water at US utilities \parencite{skousen2019acid, muller2011environmental}
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{US Drinking Water Utilities}
+    \begin{itemize}
+        \item Public or privately run
+        \item Supply drinking water by treating surface or groundwater, or purchasing from another utility
+        \item Supply drinking water to 85\% of US households
+        \item Floor of water quality set by the federal Safe Drinking Water Act (SDWA)
+        \begin{itemize}
+            \item 83 unique pollutants (1985-2005) must be below Maximum Contaminant Level (``MCL'')
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Safe Drinking Water Act: self-reporting}
+
+\begin{itemize}
+    \item Published self-reporting schedule varies by pollutant
+    \item Administrative and cognitive burden \parencite{oleckno1982national}
+    %\item how much did it actually cost? 
+    \item Nitrate self-report
+    \begin{itemize}
+        \item \textbf{Baseline}: once a year, send one sample from every intake to lab
+        \item \textbf{Elevated pollution}: nitrate $\geq$ 5 mg/L, half the MCL, test quarterly
+    \end{itemize}
+    \item Failing to self-report, monitoring and reporting (``MR'') violation
+    \item Need self-report for MCL
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Safe Drinking Water Act: penalties and enforcement}
+\begin{itemize}
+\item States primary SDWA enforcers
+\item Visits:
+\begin{itemize}
+    \item Sanitary survey - on-site inspection
+    \item Technical assistance - helps fix problem
+    \item Sampling 
+\end{itemize}
+\item Enforcement remedial rather than punitive, still costly:
+\begin{itemize}
+    \item Informal enforcement
+    \begin{itemize}
+        \item Letters
+        \item Notices
+        \item Compliance plans
+    \end{itemize}
+    \item Formal enforcement
+    \begin{itemize}
+        \item Consent decrees
+        \item Fines
+        \item Prosecution
+        \item Enforcement visits
+    \end{itemize}
+\end{itemize}
+    \item MR violations are punished less severely than MCL violations.
+\end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- 11
+\begin{frame}{Model: Utility characterisistics}
+\begin{itemize}
+    \item Utility draws compliance cost type $\theta \sim F(\cdot\,;m)$, worsening in upstream mining $m$.
+    \item Utility chooses negligence $a$, unobserved by regulator, with benefit $\theta b(a)$
+    \begin{itemize}
+       \item Opportunity cost relative to a maximum negligence $\theta b(\bar{a})$. 
+    \end{itemize}
+    
+    \item Utility draws a self-reporting cost $c \sim G(\cdot\,;m)$, worsening in upstream contamination $m$.
+
+    \item A test reveals an MCL with probability $q(a)$, $q'\geq0$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Model: the utility's decisions to self-report or under-report}
+\begin{itemize}
+\item Penalties: 
+\begin{itemize}
+    \item $r$ for an MCL
+    \item $t$ for an MR
+    \item $s>r$ if an inspection (probability $p$) uncovers a violation
+\end{itemize}
+
+\[
+\underbrace{c + q(a)\,r}_{\text{report}} \;\lessgtr\; \underbrace{t + p\,q(a)\,s}_{\text{under-report}}
+\;\Longrightarrow\;
+\text{report iff } c \le \hat c(a) \equiv t - (r-ps)\,q(a).
+\]
+\begin{itemize}
+    \item A system with \textbf{zero} violation risk still stops reporting once $c > t$.
+\end{itemize}
+
+\[e(a;c) = \min\left\{\, c + q(a)r,\;\; t + \,q(a)ps \,\right\}\]
+\begin{itemize}
+    \item The utility chooses $a$ to maximize $-\theta[b(\bar{a})-b(a)] - e(a; c)$.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- 12
+\begin{frame}{Model: under-reporting incentives}
+\begin{block}{Proposition 2}
+A type-$\theta$ utility under-reports iff $c > c^*(\theta)$. The share of utilities under-reporting:
+\[
+MR(m) = \int_0^{\bar\theta} \big[\,1 - G(c^*(\theta);m)\,\big]\, f(\theta;m)\, d\theta \;\equiv\; \int_0^{\bar\theta} h(\theta,m)\, f(\theta;m)\, d\theta.
+\]
+Differentiating splits into two channels:
+\[
+\frac{\partial MR}{\partial m} = \ubtext{\int_0^{\bar\theta} \frac{\partial h(\theta,m)}{\partial m}\, f(\theta;m)\, d\theta}{Channel A: cost-distribution shift. Hold $\theta$ distribution fixed and change probability type $\theta$ utilities draw $c$ exceeding $c^*$} \;+\; \ubtext{\int_0^{\bar\theta} h(\theta,m)\, \frac{\partial f(\theta;m)}{\partial m}\, d\theta}{Channel B: type-distribution shift. Hold proportion of type $\theta$ utilities whose cutoff exceeds $c^*$ fixed and change the proportion of utilities of type $\theta$.}\geq 0
+\]
+\end{block}
+\end{frame}
+
+% ---------------------------------------------------------------- 6
+
+% ---------------------------------------------------------------- 13
+\begin{frame}{Data}
+\begin{itemize}\small
+    \item \textbf{Violations, enforcement, visits} SDWIS/ECHO = 1 if any at utility in year
+    \begin{itemize}
+        \item Universe of utilities 1985--2005
+    \end{itemize}
+    \item \textbf{Pollution concentrations} --- EPA Six-Year Review round 2, 1998--2005
+    \begin{itemize}
+        \item Pollutants: arsenic, nitrate, barium, selenium -- fixed MCLs 1985--2005
+    \end{itemize}
+    \item \textbf{Mines} --- MSHA mine locations matched to EIA annual production
+    \item \textbf{Coal sulfur \%} --- USGS COALQUAL mean within 20 km of watershed
+    \item \textbf{Hydrology} --- NHDPlus HUC12 watershed boundaries
+    \item \textbf{Sample}: Utilities with at least one coal mine within two watersheds upstream of water intake and no coal mine colocated with their intake. 10,641 utility-years, 565 utilities.
+\end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- 14
+\begin{frame}{Matching intakes to upstream watershed}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{itemize}\small
+    \item HUC12 is smallest watershed mapped for the US.
+    \item Mean distance between centroids of HUC12s is 11 km.
+    \item Utility treatment = sum of active mines and tons of coal extracted in the HUC12s within two watersheds upstream.
+    \item Utilities with intakes colocated with a mine are excluded.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\includegraphics[width=\textwidth]{img/WBD_Base_HUStructure_small.png}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 15
+\begin{frame}{MR violations are common; almost no MCL violations}
+\pressum{violation_binary_days_panels_k2}
+\takeaway{Nitrate MR 5.7\%, arsenic 3.7\%, IOC 4.3\% of utility-years. MCL violations: 12, 5, and 32 events across 1985--2005.}
+\end{frame}
+
+% ---------------------------------------------------------------- 16
+\begin{frame}{Mining exposure in the sample}
+\pressum{mining_exposure_covariates_k2}
+\takeaway{On average 1.1 mines upstream and 1.1\% sulfur by weight; cumulative upstream production reaches 5.2 (10M ST) at the 99th percentile.}
+\end{frame}
+
+% ================================================================
+\section{Does coal mining pollute utility water?}
+
+\begin{frame}{Is coal production a source of contamination at utilities?}
+\begin{equation*}
+\textit{Concen}_{ct}= \beta\cdot\!\!\sum_{\tau=1985}^{t}\!\!\text{UpstreamCoalProd}_{c\tau} + \rho_c + Watershed_c\cdot\tau_t + \epsilon_{ct}
+\end{equation*}
+\begin{itemize}\small
+    \item $\textit{Concen}_{ct}$: mean annual concentration at utility $c$, year $t$ (SYR2, 1998--2005).
+    \item $\beta$: effect of 1 million additional cumulative short tons mined upstream since 1985.
+    \item $\rho_c$: utility fixed effects. $Watershed_c\cdot\tau_t$: Watershed-specific year effects, absorbing watershed-wide industrial trends.
+    \item SEs clustered at the utility level.
+\end{itemize}
+\medskip
+\begin{itemize}
+    \item Continuous treatment, \textbf{no control}: identification comes from relative exposure.
+    \item Assumption: utilities with large upstream production changes would have trended like those with small ones. \backuplink{balancetest}{balance test on utility characteristics}
+\end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- 18
+\begin{frame}{Mining raises pollution levels}
+\presregp{6yr_huc02fe_inorg_ravalli_2005_k2}
+\takeaway{Per sample mean tons mined upstream: nitrate $+$0.076 mg/L (***), 9.4\% of its mean; selenium $+$0.0003 mg/L (**), 6.9\% of its mean. \textbf{Every reading in the sample stays under its MCL.} In the sample, only 49 IOC MCL violations.}
+\end{frame}
+% ================================================================
+\section{Do utilities keep self-reporting?}
+% ================================================================
+
+\begin{frame}{The Acid Rain Program (``ARP") moved coal production for reasons unrelated to water quality}
+\begin{columns}[T]
+\begin{column}{0.44\textwidth}
+\begin{itemize}\small
+
+\item Adapt \textcite{stratford2015coalprod} ARP instrument for coal production to
+address endogeneity of mining and utility characteristics.
+\item 1990 Clean Air Act amendments cap SO$_2$ from power plants; Phase I deadline \textbf{1995}.
+\item Power plants were 90\% of coal demand; switching to low sulfur coal was the main compliance response \parencite{lattanzio2022clean}.
+\item High sulfur mines have limited ability to wash the sulfur out (bound to chemical structure).
+\end{itemize}
+\end{column}
+\begin{column}{0.54\textwidth}
+\includegraphics[width=\textwidth]{\outputdir/fig/coal_summary_plot.png}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Where coal production moved, 1985--2005}
+\presfig[0.78\textheight]{proportionatecircleprod_diff_allminehuc12_1985_2005.png}
+\end{frame}
+
+% ---------------------------------------------------------------- 20
+\begin{frame}{2SLS}
+First stage:
+\begin{equation*}
+\begin{split}
+\text{NumMines}_{ct} &= \alpha_0 + \alpha_1\text{X}_{ct} + \alpha_2\text{UpstreamCoalSulfur\%}_c \cdot \text{Post95}_t \\
+&\quad + State_s \cdot Y_t + C_c + \nu_{ct}
+\end{split}
+\end{equation*}
+Second stage:
+\begin{equation*}
+\text{Outcome}_{vct} = \beta_0 + \beta_1\text{X}_{ct} + \gamma\widehat{\text{NumMines}}_{ct} + State_s \cdot Y_t + C_c + \epsilon_{ct}
+\end{equation*}
+\begin{itemize}\small
+    \item $\text{Post95}_t = \mathbf{1}\{t \geq 1995\}$. Sulfur is time-invariant, so $C_c$ absorbs its level.
+    \item X is time varying utility characteristics.
+    \item Outcome: 1 if utility $c$ had a violation, visit, or enforcement of type $v$ at any point in year $t$. 
+    \item Coefficients are in percentage points.
+    \item SEs clustered at the utility level.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Watershed coal sulfur content}
+\presfig[0.78\textheight]{map_huc12_sulfur.png}
+\end{frame}
+
+\begin{frame}{Where coal production moved, 1985--2005}
+\presfig[0.78\textheight]{proportionatecircleprod_diff_allminehuc12_1985_2005.png}
+\end{frame}
+% ---------------------------------------------------------------- 20
+\begin{frame}{IV design: the ARP as a shifter of where coal is mined}
+First stage:
+\begin{equation*}
+\begin{split}
+\text{NumMines}_{ct} &= \alpha_0 + \alpha_1\text{NumFacility}_{ct} + \alpha_2\text{UpstreamCoalSulfur\%}_c \cdot \text{Post95}_t \\
+&\quad + State_s \cdot Y_t + C_c + \nu_{ct}
+\end{split}
+\end{equation*}
+Second stage:
+\begin{equation*}
+\text{Violation}_{vct} = \beta_0 + \beta_1\text{NumFacility}_{ct} + \gamma\widehat{\text{NumMines}}_{ct} + State_s \cdot Y_t + C_c + \epsilon_{ct}
+\end{equation*}
+\begin{itemize}\small
+    \item $\text{Post95}_t = \mathbf{1}\{t \geq 1995\}$. Sulfur is time-invariant, so $C_c$ absorbs its level.
+    \item Outcome: 1 if utility $c$ had a violation of type $v$ at any point in year $t$. Coefficients are in percentage points.
+    \item SEs clustered at the utility level.
+\end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- 21
+\begin{frame}{Shift in location of coal production w.r.t. sulfur}
+\presfig[0.74\textheight]{scatterhuccoalsulfur_pooled.png}
+\end{frame}
+
+% ---------------------------------------------------------------- 22
+\begin{frame}{First stage: high sulfur watersheds lost their mines}
+\presreg[width=0.7\textwidth]{fs_dwnstrm_minevio_ivsum_k2}
+%\takeaway{$F = 27.5$, above the 23.1 critical value of \cite{montielolea2013robust} for a 5\% test against 10\% worst-case bias, and well above the rule of thumb of 10 (\cite{staigerstock1997instrumental}).}
+\takeaway{\backuplink{kgridfs}{first-stage strength across choice of upstream watershed radius}}
+\end{frame}
+
+% ---------------------------------------------------------------- 23
+\begin{frame}{Instrument validity}
+\begin{itemize}\small
+    \item \textbf{Independence.} The ARP is a national clean-air law set by national energy and emissions politics, not downstream utilities' water quality.
+    \item \textbf{Exclusion.} Effect of instrumenting mining downstream of utility on utility behavior is not significant at up to two watersheds downstream. \backuplink{kgridmrup}{MR violations}, \backuplink{kgridvisitup}{visits}, \backuplink{kgridenfup}{enforcement}.
+
+    Utility characteristics are not predicted by instrument. \backuplink{exclfacilities}{full balance table}
+    \item \textbf{Monotonicity.} A defier is a high-sulfur watershed that expanded \emph{because} its coal was high sulfur. Scrubber adoption costs more likely lead to lost market share rather than gain; low-cost high-sulfur regions that expand anyway are never-takers. 
+    %Monotonicity is pairwise in sulfur, so low- and high-sulfur areas may respond in opposite directions (\cite{angrist1994identification}).
+\end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- 23
+\begin{frame}{Instrument validity}
+\begin{itemize}\small
+    \item \textbf{Relevance.} First stage F-stat 49.2.
+    \item \textbf{Independence.} The ARP is a national clean-air law set by national energy and emissions politics, not downstream utilities' water quality.
+    \item \textbf{Exclusion.} Effect of instrumenting mining downstream of the utility on utility behavior is not significant. \backuplink{kgridmrup}{MR violations}, \backuplink{kgridvisitup}{visits}, \backuplink{kgridenfup}{enforcement}.
+
+    Utility characteristics are not predicted by the instrument. \backuplink{exclfacilities}{full balance table}
+    \item \textbf{Monotonicity.} A defier is a high-sulfur watershed that expanded \emph{because} its coal was high sulfur. Scrubber adoption costs more likely lead to lost rather than gained market share; low-cost high-sulfur regions that expand anyway are never-takers. 
+    %Monotonicity is pairwise in sulfur, so low- and high-sulfur areas may respond in opposite directions (\cite{angrist1994identification}).
+\end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- 24
+\begin{frame}{Mining makes utilities stop reporting}
+\presreg{2sls_dwnstrm_minevio_mr_ivsum_binvio_k2}
+\takeaway{Base rates of nitrates, arsenic, and IOC are 5.7\%, 3.7\%, and 4.3\%. Mining reduces self-reporting, such as proposition 2. \backuplink{kgridmrdown}{effect across choice of upstream watershed radius}}
+\end{frame}
+
+% ---------------------------------------------------------------- 26
+\begin{frame}{Reporting cost, not concealment}
+\begin{itemize}\small
+    \item Nitrate rules require \textbf{more frequent monitoring} once a reading exceeds 50\% of the MCL --- a discrete jump in $c$, with no jump in the penalty for under-reporting and no MCL.
+    \item Exceedance risk is held fixed (Channel B = 0), reporting cost increases (Channel A $\geq 0$).
+\end{itemize}
+\presreg{mr_concentration_lag_ols_k2}
+\takeaway{Descriptive, not causal --- read the sign, not the magnitude. Utilities under-report when self-reporting gets expensive, not to conceal exceedances.}
+\end{frame}
+
+% ================================================================
+\section{How do regulators respond?}
+% ================================================================
+
+% ---------------------------------------------------------------- 28
+\begin{frame}{Enforcement does not counteract under-reporting}
+\presreg{h3_inf_formal_d12_k2}
+\takeaway{One more upstream mine reduces formal enforcement by 3.4 pp with utility and year fixed effects alone (significant), but the effect loses significance once state $\times$ year fixed effects are added. \backuplink{kgridenf}{effect across choice of upstream watershed radius}}
+\end{frame}
+
+% ---------------------------------------------------------------- 29
+\begin{frame}{The regulator increases inspections, not enforcement}
+\presreg{h2_snsv_d12_k2}
+\takeaway{Inspection visits rise significantly ($+$2.1 pp). Regulators do not systematically step up the visit types tied to sanctions. Visits would reveal concealment and be associated with higher penalties. \backuplink{kgridvisit}{effect across choice of upstream watershed radius}}
+\end{frame}
+
+% ---------------------------------------------------------------- 30
+
+\begin{frame}{Model: why the utility under-reports}
+\begin{block}{Proposition 2}
+\[
+\frac{\partial MR}{\partial m} = \ubtext{\int_0^{\bar\theta} \frac{\partial h(\theta,m)}{\partial m}\, f(\theta;m)\, d\theta}{Channel A: cost-distribution shift. Hold $\theta$ distribution fixed and change probability type $\theta$ utilities draw $c$ exceeding $c^*$} \;+\; \ubtext{\int_0^{\bar\theta} h(\theta,m)\, \frac{\partial f(\theta;m)}{\partial m}\, d\theta}{Channel B: type-distribution shift. Hold proportion of type $\theta$ utilities whose cutoff exceeds $c^*$ fixed and change the proportion of utilities of type $\theta$.}\geq 0
+\]
+\end{block}
+A rise in costs without a rise in contamination exceedances suggests that $\frac{\partial MR}{\partial m}\geq 0$ is driven by channel A.
+\end{frame}
+
+\begin{frame}{Conclusion}
+\begin{itemize}\small
+    \item Exogenous contamination raises the cost of self-reporting, and self-reporting falls --- \textbf{even when utilities remain below MCL}.
+    \item Under-reporting due to cost avoidance, rather than concealing a contamination violation.
+    \item Regulators' inspection visits rise significantly --- substituting for utility self-reporting.
+    \item Enforcement response is mixed and fixed-effects-sensitive: formal action falls with baseline fixed effects but loses significance once state $\times$ year effects are added.
+    \item \textbf{Policy.} Tightening MCLs does nothing if nobody tests. Raising self-reporting penalties could reduce under-reporting.
+    %\item \textbf{Policy.} Tightening MCLs does nothing if nobody tests. By Proposition 3 the binding lever is the price of \emph{not} reporting where source water is impaired, and it is not currently being pulled (\cite{malik1993self}; \cite{harford1987self}).
+    \item Open question: whether regulator monitoring is more efficient than self-reporting.
+\end{itemize}
+\vfill
+\centering \small ek559@cornell.edu
+\end{frame}
+
+% ================================================================
+% Appendix
+% ================================================================
+\begin{frame}
+\vfill
+\centering
+\begin{beamercolorbox}[sep=8pt,center,shadow=true,rounded=true]{title}
+\usebeamerfont{title}Appendix\par
+\end{beamercolorbox}
+\vfill
+\end{frame}
+
+\begin{frame}{Appendix: combined MR and MCL violations}
+\presreg{2sls_dwnstrm_minevio_allcat_ivsum_binvio_k2}
+\takeaway{The combined effect mirrors the MR effect: nitrate 3.9--5.1 pp, arsenic 4.0--4.9 pp, IOC 3.1--4.6 pp across the two fixed-effects specifications.}
+\end{frame}
+
+\begin{frame}{Appendix: instrument balance on intake facilities}
+\hypertarget{exclfacilities}{}
+\presreg{exclusion_test_num_facilities_k2}
+\end{frame}
+
+\begin{frame}{Appendix: balance test on utility characteristics}
+\hypertarget{balancetest}{}
+\presreg[max width=\textwidth, max totalheight=0.68\textheight]{pt_balance_6yr_k2}
+\takeaway{Observable characteristics jointly predict continuous upstream production only without state fixed effects (p=0.029) and lose significance once state fixed effects are added (p=0.461), as in the main specification. The joint test on the binary presence of upstream mining stays significant with or without state fixed effects.}
+\end{frame}
+
+
+\begin{frame}{Appendix: concentration effects across choice of upstream watershed radius}
+\hypertarget{kgridsyr2}{}
+\presfig[0.62\textheight]{kgrid_syr2_downstream_of_mine_coefs.png}
+\takeaway{Arsenic and barium rise significantly only at $k=1$ and are indistinguishable from zero at larger radii. Nitrate is insignificant at $k=1$, significant from $k=2$ to $k=4$ (peaking at $k=3$), and fades beyond; selenium is significant only at $k=1$ and $k=2$.}
+\end{frame}
+
+\begin{frame}{Appendix: MR violation effect across choice of upstream watershed radius}
+\hypertarget{kgridmrdown}{}
+\presfig[0.58\textheight]{kgrid_mr_downstream_of_mine_coefs.png}
+\takeaway{The 2SLS effect on MR violations is largest at $k=1$ and declines smoothly as the upstream radius widens. Nitrate stays positive and significant at every $k$; arsenic and inorganic chemical estimates stay positive but are borderline or insignificant at some radii of $k \geq 3$.}
+\end{frame}
+
+\begin{frame}{Appendix: enforcement effect across choice of upstream watershed radius}
+\hypertarget{kgridenf}{}
+\presfig[0.68\textheight]{kgrid_enf_coefs.png}
+\takeaway{The formal-enforcement estimate is not stable in sign or significance across choices of $k$, consistent with the fixed-effects sensitivity found in the main specification.}
+\end{frame}
+
+\begin{frame}{Appendix: visit effect across choice of upstream watershed radius}
+\hypertarget{kgridvisit}{}
+\presfig[0.62\textheight]{kgrid_visit_coefs.png}
+\takeaway{The rise in inspection visits downstream of mining is significant at every $k \geq 2$ but not at $k=1$. Sanitary visits remain insignificant throughout, while enforcement visits are significant at $k=1$ and at most radii beyond $k=2$.}
+\end{frame}
+
+\begin{frame}{Appendix: who appears in the Six-Year Review}
+\pressum{syr2_mr_comparison_k2}
+\takeaway{Utilities with SYR2 readings are 7--14 pp more likely to ever incur an MR violation. The concentration sample over-represents the more negligent utilities, so it is not selected toward clean systems.}
+\end{frame}
+
+\begin{frame}{Appendix: enforcement and visits in the panel}
+\pressum{enforcement_visit_type_panels_k2}
+\takeaway{Enforcement responds to violations --- any enforcement rises from 21\% overall to 71\% in MR years --- but sanitary visits are no more likely in MR years than in any other year.}
+\end{frame}
+
+\begin{frame}{Appendix: residualized first stage}
+\presfig[0.72\textheight]{first_stage_scatter_dwnstrm.png}
+\end{frame}
+
+\begin{frame}{Appendix: sample watersheds}
+\presfig[0.72\textheight]{map_huc12_main_sample.png}
+\end{frame}
+
+\begin{frame}{Appendix: Corollary 1, statement and proof}
+\scriptsize
+Write the share of types under-reporting as $h(\theta,m) = 1 - G(c^*(\theta);m)$, with cutoff $c^*(\theta) = t - (r-ps)\,q(a_{SR}(\theta))$, so that
+\[
+\frac{\partial MR}{\partial m} = \underbrace{\int_0^{\bar\theta}\!\frac{\partial h(\theta,m)}{\partial m}\,f(\theta;m)\,d\theta}_{\text{A: cost}} \;+\; \underbrace{\int_0^{\bar\theta}\! h(\theta,m)\,\frac{\partial f(\theta;m)}{\partial m}\,d\theta}_{\text{B: composition}}.
+\]
+\textbf{Corollary 1.} If $q(a_{SR}(\theta)) \equiv \bar q$ on $(0,\bar\theta)$, then $\partial MR/\partial m = -\,\partial G(\bar c;m)/\partial m \ge 0$, where $\bar c = t-(r-ps)\bar q$.
+\smallskip
+
+\textit{Proof.} The cutoff is then type-invariant, $c^*(\theta) \equiv \bar c$, so $h(\theta,m) = 1-G(\bar c;m)$ does not vary with $\theta$ and comes outside both integrals. The limits $0$ and $\bar\theta$ do not depend on $m$, so by Leibniz's rule
+\[
+\text{B} = \big[1-G(\bar c;m)\big]\,\frac{d}{dm}\!\left[\int_0^{\bar\theta}\! f(\theta;m)\,d\theta\right] = \big[1-G(\bar c;m)\big]\,\frac{d}{dm}[1] = 0,
+\]
+since $f(\cdot\,;m)$ is a density for every $m$. Channel A collapses to $-\,\partial G(\bar c;m)/\partial m \ge 0$, because contamination shifts reporting costs up. $\square$
+\smallskip
+
+\textbf{Why it matters.} Channel B is the concealment margin: it operates only if contamination reallocates mass toward types whose exceedance risk, and hence whose cutoff, differs. Shut it down and any remaining rise in under-reporting is avoidance of the reporting technology itself. The 50\%-of-MCL nitrate step is the empirical counterpart --- monitoring frequency jumps, the sanction schedule does not, and readings are nowhere near the limit.
+\end{frame}
+
+
+
+\begin{frame}{Does mining increase under-reporting? Instrumenting coal mining}
+\begin{columns}[T]
+\begin{column}{0.44\textwidth}
+\begin{itemize}\small
+
+\item OLS: mining and utility characteristics not random.
+\item Adapt \textcite{stratford2015coalprod} Acid Rain Program (``ARP'') instrument for coal production.
+\item ARP set coal fired power plant SO$_2$ limits.
+\item Low sulfur coal was the main compliance response \parencite{lattanzio2022clean}.
+\item Use coal sulfur \% and the 1995 SO$_2$ power plant compliance deadline.
+
+\end{itemize}
+\end{column}
+\begin{column}{0.54\textwidth}
+\includegraphics[width=\textwidth]{\outputdir/fig/coal_summary_plot.png}
+\end{column}
+\end{columns}
+\end{frame}
+
+
+
+
+% ---------------------------------------------------------------- 24
+\begin{frame}{Upstream mining reduces utilities' self-reporting}
+\presregp{2sls_dwnstrm_minevio_mr_ivsum_binvio_k2}
+\takeaway{Base rates of nitrates, arsenic, and IOC are 5.7\%, 3.7\%, and 4.3\%.
+
+Scaling by 1st stage, a 1-SD decrease in sulfur leads to 0.56 additional mines after 1995, raising nitrate, arsenic, and IOC MR violations by 2.2, 2.1, and 1.7 pp.}
+\end{frame}
+
+% ---------------------------------------------------------------- 29
+\begin{frame}{The regulator increases inspections}
+\presregp{h2_snsv_d12_k2}
+\takeaway{Inspection visits rise significantly ($+$2.1 pp; baseline inspection rate 3.4\%). 
+
+Scaling by 1st stage, a 1-SD decrease in sulfur leads to 0.56 additional mines after 1995, raising inspection visits by 1.2 pp.}
+\end{frame}
+
+% ---------------------------------------------------------------- 28
+\begin{frame}{Despite inspection increase, enforcement does not increase}
+\presregp{h3_inf_formal_d12_k2}
+\takeaway{Baseline enforcement rates: informal 18.3\%, formal 2.9\%. 
+
+One more upstream mine reduces formal enforcement by 3.4 pp with utility and year fixed effects alone.
+
+Scaling by 1st stage, a 1-SD decrease in sulfur leads to 0.47 additional mines after 1995,
+reducing formal enforcement by 1.6 pp.
+
+Inspections would reveal concealment and increase penalties - which we do not see.}
+\end{frame}
+% ---------------------------------------------------------------- 30
+\begin{frame}{Conclusion}
+\begin{itemize}\small
+    \item Contamination reduces self-reporting.
+    \item Contaminant data and increases in inspections without increasing enforcement suggests that under-reporting is not concealing MCLs. 
+    \item Evidence of cost driven under-reporting.
+    \item Regulators' inspection visits substitute for utility self-reporting.
+    \item MR violations are not strongly punished.
+    \item \textbf{Policy:} raising self-reporting penalties or reducing self-reporting costs could reduce under-reporting.
+    
+    %\item \textbf{Policy.} Tightening MCLs does nothing if nobody tests. By Proposition 3 the binding lever is the price of \emph{not} reporting where source water is impaired, and it is not currently being pulled (\cite{malik1993self}; \cite{harford1987self}).
+
+\end{itemize}
+\vfill
+\centering \small ek559@cornell.edu
+\end{frame}
+
+% ================================================================
+% Appendix
+% ================================================================
+\appendix
+\setbeamertemplate{footline}{}
+\begin{frame}
+\vfill
+\centering
+\begin{beamercolorbox}[sep=8pt,center,shadow=true,rounded=true]{title}
+\usebeamerfont{title}Appendix\par
+\end{beamercolorbox}
+\vfill
+\end{frame}
+
+\begin{frame}{Appendix: instrument balance on intake facilities}
+\hypertarget{exclfacilities}{}
+\presreg{exclusion_test_num_facilities_k2}
+\end{frame}
+
+\begin{frame}{Appendix: balance test on utility characteristics}
+\hypertarget{balancetest}{}
+\presreg[max width=\textwidth, max totalheight=0.68\textheight]{pt_balance_6yr_k2}
+\takeaway{Observable characteristics jointly predict continuous upstream production only without state fixed effects (p=0.029) and lose significance once state fixed effects are added (p=0.461), as in the main specification. The joint test on the binary presence of upstream mining stays significant with or without state fixed effects.}
+\end{frame}
+
+\begin{frame}{Appendix: exclusion placebo, MR violations across $k$}
+\hypertarget{kgridmrup}{}
+\presfig[0.66\textheight]{kgrid_mr_upstream_of_mine_coefs.png}
+\takeaway{For utilities upstream of a mine --- where mining cannot reach the intake hydrologically --- OLS estimates on MR violations are positive and significant at every $k$. In the reduced form and 2SLS, nitrate estimates are significant for $k \geq 3$, while arsenic and inorganic chemical estimates are significant only at $k=1$.}
+\end{frame}
+
+\begin{frame}{Appendix: exclusion placebo, visits across $k$}
+\hypertarget{kgridvisitup}{}
+\presfig[0.68\textheight]{kgrid_visit_upstream_of_mine_coefs.png}
+\takeaway{For utilities upstream of a mine, inspection visits rise significantly at nearly every $k$, sanitary visits at $k=1$ and $k \geq 4$, and sample collection visits at several radii; technical assistance and enforcement visits are mostly insignificant.}
+\end{frame}
+
+\begin{frame}{Appendix: exclusion placebo, enforcement across $k$}
+\hypertarget{kgridenfup}{}
+\presfig[0.76\textheight]{kgrid_enf_upstream_of_mine_coefs.png}
+\takeaway{Enforcement actions show no consistent pattern for utilities upstream of a mine at any choice of $k$, supporting the exclusion restriction.}
+\end{frame}
+
+\begin{frame}[allowframebreaks]{References}
+\printbibliography
+\end{frame}
+
+\end{document}
