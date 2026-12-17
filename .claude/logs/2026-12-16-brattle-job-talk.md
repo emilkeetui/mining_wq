@@ -46,3 +46,10 @@ the latest job_app_jmp.tex. Audience: Brattle Group associate interview (45 min 
 Auto-compact triggered. Active plan: `none`.  
 Resume by reading CLAUDE.md + most recent plan + `git log --oneline -5`.
 ---
+
+## Follow-up: self-reporting cost bullet (slide 13)
+- Replaced `%\item how much did it actually cost?` with an EPA cost-estimate bullet. Searched job_app_jmp.tex (no testing cost) and all lit/ PDFs via pdftotext.
+- No source gives a per-test lab price for arsenic, nitrate, barium or selenium. Used: Phase II final rule (56 FR 3526, 1991): 0.7 hr/response, IOC monitoring $4.5M/yr, all 200,183 systems monitor nitrate; Arsenic final rule (66 FR 6976, 2001): 94% of 71,011 small systems pay <$40/yr on average, mostly monitoring; 4 burden hours/response.
+- Other figures found, not used: VOC ~$150/sample and pesticides <=$180/sample (1991); radionuclide assays $10 gross alpha, $30 Ra-226, +$15 Ra-228 and routine monitoring $17-35M/yr (1976 NIPDWR).
+- Added bib entries epa1991phaseii, epa2001arsenic (shortauthor EPA). Build: 0 errors, 57 pages, core still 30.
+- Added to slide 13 at user request: 1976 radioactivity testing ($568K first national survey, $184K/yr after, $10-30 per assay; EPA 1976 NIPDWR doc, lit/nipdwr 1976.pdf, 1984 CDC reprint) and 1991 per-sample prices (VOC ~$150, pesticides <=$180). New bib key epa1976nipdwr. Correction: the $17-35M/yr 1976 figure is routine monitoring for all contaminants (AWWA reprint), not radioactivity only; not used.
