@@ -1,9 +1,9 @@
 ﻿% ============================================================
-% File:    job_talk.tex
-% Purpose: 30-slide beamer job-talk version of main.tex
+% File:    brattle_job_talk.tex
+% Purpose: 30-slide Brattle Group job talk; tables and figures from job_app_jmp.tex
 % Inputs:  ../../output/reg/*_present.tex, ../../output/sum/*_present.tex,
 %          ../../output/fig/*.png, img/*, citation.bib
-% Outputs: job_talk.pdf
+% Outputs: brattle_job_talk.pdf
 % Author:  EK  Date: 2026-08-31
 % ============================================================
 
@@ -414,7 +414,13 @@ Differentiating splits into two channels:
 \end{itemize}
 \end{frame}
 
-% ---------------------------------------------------------------- 14
+% ================================================================
+% Slides 19--30. Every table and figure below is one that job_app_jmp.tex
+% uses (the *_present.tex slide version of the same pipeline table).
+% No \section dividers here, so the core deck stays at 30 slides.
+% ================================================================
+
+% ---------------------------------------------------------------- 19
 \begin{frame}{Matching intakes to upstream watershed}
 \begin{columns}[T]
 \begin{column}{0.5\textwidth}
@@ -429,217 +435,137 @@ Differentiating splits into two channels:
 \includegraphics[width=\textwidth]{img/WBD_Base_HUStructure_small.png}
 \end{column}
 \end{columns}
+\backuplink{samplemap}{map of sample watersheds}
 \end{frame}
 
-% ---------------------------------------------------------------- 15
+% ---------------------------------------------------------------- 20
 \begin{frame}{MR violations are common; almost no MCL violations}
 \pressum{violation_binary_days_panels_k2}
-\takeaway{Nitrate MR 5.7\%, arsenic 3.7\%, IOC 4.3\% of utility-years. MCL violations: 12, 5, and 32 events across 1985--2005.}
+\takeaway{Nitrate MR 5.7\%, arsenic 3.7\%, IOC 4.3\% of utility-years. MCL violations: 12, 5, and 32 utility-years across 1985--2005. An MR violation usually lasts the whole year. \backuplink{enfsum}{enforcement and visit rates}}
 \end{frame}
 
-% ---------------------------------------------------------------- 16
-\begin{frame}{Mining exposure in the sample}
-\pressum{mining_exposure_covariates_k2}
-\takeaway{On average 1.1 mines upstream and 1.1\% sulfur by weight; cumulative upstream production reaches 5.2 (10M ST) at the 99th percentile.}
+% ---------------------------------------------------------------- 21
+\begin{frame}{Coal mining raises pollution at downstream utilities}
+{\small
+\[
+\textit{Concen}_{cht}= \beta\cdot\text{UpstreamCoalProd}_{ct} + \rho_c + HUC02_h\cdot\tau_t + \epsilon_{cht}
+\]\par}
+{\footnotesize Six-Year Review readings 1998--2005; annual production in millions of short tons; utility and region $\times$ year fixed effects. Descriptive: no instrument, no untreated group. \backuplink{balancetest}{balance test}\par}
+\smallskip
+\presreg[max width=\textwidth, max totalheight=0.50\textheight]{6yr_huc02fe_inorg_ravalli_2005_annprod_ab}
+\takeaway{1M more tons one watershed upstream: arsenic $+$0.0034 mg/L (1.2$\times$ its mean), nitrate $+$0.075 mg/L (10\% of its mean). \textbf{The highest reading of every pollutant stays below its MCL.} \backuplink{concsum}{concentrations} \backuplink{ringsyr2}{other upstream distances}}
 \end{frame}
 
-% ================================================================
-\section{Does coal mining pollute utility water?}
-
-\begin{frame}{Is coal production a source of contamination at utilities?}
-\begin{equation*}
-\textit{Concen}_{ct}= \beta\cdot\!\!\sum_{\tau=1985}^{t}\!\!\text{UpstreamCoalProd}_{c\tau} + \rho_c + Watershed_c\cdot\tau_t + \epsilon_{ct}
-\end{equation*}
-\begin{itemize}\small
-    \item $\textit{Concen}_{ct}$: mean annual concentration at utility $c$, year $t$ (SYR2, 1998--2005).
-    \item $\beta$: effect of 1 million additional cumulative short tons mined upstream since 1985.
-    \item $\rho_c$: utility fixed effects. $Watershed_c\cdot\tau_t$: Watershed-specific year effects, absorbing watershed-wide industrial trends.
-    \item SEs clustered at the utility level.
-\end{itemize}
-\medskip
-\begin{itemize}
-    \item Continuous treatment, \textbf{no control}: identification comes from relative exposure.
-    \item Assumption: utilities with large upstream production changes would have trended like those with small ones. \backuplink{balancetest}{balance test on utility characteristics}
-\end{itemize}
-\end{frame}
-
-% ---------------------------------------------------------------- 18
-\begin{frame}{Mining raises pollution levels}
-\presregp{6yr_huc02fe_inorg_ravalli_2005_k2}
-\takeaway{Per sample mean tons mined upstream: nitrate $+$0.076 mg/L (***), 9.4\% of its mean; selenium $+$0.0003 mg/L (**), 6.9\% of its mean. \textbf{Every reading in the sample stays under its MCL.} In the sample, only 49 IOC MCL violations.}
-\end{frame}
-% ================================================================
-\section{Do utilities keep self-reporting?}
-% ================================================================
-
-\begin{frame}{The Acid Rain Program (``ARP") moved coal production for reasons unrelated to water quality}
+% ---------------------------------------------------------------- 22
+\begin{frame}{The Acid Rain Program (``ARP'') moved coal production for reasons unrelated to water quality}
 \begin{columns}[T]
-\begin{column}{0.44\textwidth}
+\begin{column}{0.40\textwidth}
 \begin{itemize}\small
-
-\item Adapt \textcite{stratford2015coalprod} ARP instrument for coal production to
-address endogeneity of mining and utility characteristics.
+\item Mines and utilities are not placed at random: adapt the \textcite{stratford2015coalprod} ARP instrument for coal production.
 \item 1990 Clean Air Act amendments cap SO$_2$ from power plants; Phase I deadline \textbf{1995}.
 \item Power plants were 90\% of coal demand; switching to low sulfur coal was the main compliance response \parencite{lattanzio2022clean}.
 \item High sulfur mines have limited ability to wash the sulfur out (bound to chemical structure).
 \end{itemize}
 \end{column}
-\begin{column}{0.54\textwidth}
-\includegraphics[width=\textwidth]{\outputdir/fig/coal_summary_plot.png}
+\begin{column}{0.58\textwidth}
+\includegraphics[width=\textwidth]{\outputdir/fig/coal_summary_plot_mines.png}
+\figcaption{Coal production trends by percent of sulfur in coal by weight, 1983 to 2005.}
 \end{column}
 \end{columns}
 \end{frame}
 
-\begin{frame}{Where coal production moved, 1985--2005}
-\presfig[0.78\textheight]{proportionatecircleprod_diff_allminehuc12_1985_2005.png}
-\end{frame}
-
-% ---------------------------------------------------------------- 20
-\begin{frame}{2SLS}
-First stage:
-\begin{equation*}
-\begin{split}
-\text{NumMines}_{ct} &= \alpha_0 + \alpha_1\text{X}_{ct} + \alpha_2\text{UpstreamCoalSulfur\%}_c \cdot \text{Post95}_t \\
-&\quad + State_s \cdot Y_t + C_c + \nu_{ct}
-\end{split}
-\end{equation*}
-Second stage:
-\begin{equation*}
-\text{Outcome}_{vct} = \beta_0 + \beta_1\text{X}_{ct} + \gamma\widehat{\text{NumMines}}_{ct} + State_s \cdot Y_t + C_c + \epsilon_{ct}
-\end{equation*}
-\begin{itemize}\small
-    \item $\text{Post95}_t = \mathbf{1}\{t \geq 1995\}$. Sulfur is time-invariant, so $C_c$ absorbs its level.
-    \item X is time varying utility characteristics.
-    \item Outcome: 1 if utility $c$ had a violation, visit, or enforcement of type $v$ at any point in year $t$. 
-    \item Coefficients are in percentage points.
-    \item SEs clustered at the utility level.
-\end{itemize}
-\end{frame}
-
-\begin{frame}{Watershed coal sulfur content}
-\presfig[0.78\textheight]{map_huc12_sulfur.png}
-\end{frame}
-
-\begin{frame}{Where coal production moved, 1985--2005}
-\presfig[0.78\textheight]{proportionatecircleprod_diff_allminehuc12_1985_2005.png}
-\end{frame}
-% ---------------------------------------------------------------- 20
-\begin{frame}{IV design: the ARP as a shifter of where coal is mined}
-First stage:
-\begin{equation*}
-\begin{split}
-\text{NumMines}_{ct} &= \alpha_0 + \alpha_1\text{NumFacility}_{ct} + \alpha_2\text{UpstreamCoalSulfur\%}_c \cdot \text{Post95}_t \\
-&\quad + State_s \cdot Y_t + C_c + \nu_{ct}
-\end{split}
-\end{equation*}
-Second stage:
-\begin{equation*}
-\text{Violation}_{vct} = \beta_0 + \beta_1\text{NumFacility}_{ct} + \gamma\widehat{\text{NumMines}}_{ct} + State_s \cdot Y_t + C_c + \epsilon_{ct}
-\end{equation*}
-\begin{itemize}\small
-    \item $\text{Post95}_t = \mathbf{1}\{t \geq 1995\}$. Sulfur is time-invariant, so $C_c$ absorbs its level.
-    \item Outcome: 1 if utility $c$ had a violation of type $v$ at any point in year $t$. Coefficients are in percentage points.
-    \item SEs clustered at the utility level.
-\end{itemize}
-\end{frame}
-
-% ---------------------------------------------------------------- 21
-\begin{frame}{Shift in location of coal production w.r.t. sulfur}
-\presfig[0.74\textheight]{scatterhuccoalsulfur_pooled.png}
-\end{frame}
-
-% ---------------------------------------------------------------- 22
-\begin{frame}{First stage: high sulfur watersheds lost their mines}
-\presreg[width=0.7\textwidth]{fs_dwnstrm_minevio_ivsum_k2}
-%\takeaway{$F = 27.5$, above the 23.1 critical value of \cite{montielolea2013robust} for a 5\% test against 10\% worst-case bias, and well above the rule of thumb of 10 (\cite{staigerstock1997instrumental}).}
-\takeaway{\backuplink{kgridfs}{first-stage strength across choice of upstream watershed radius}}
-\end{frame}
-
 % ---------------------------------------------------------------- 23
-\begin{frame}{Instrument validity}
-\begin{itemize}\small
-    \item \textbf{Independence.} The ARP is a national clean-air law set by national energy and emissions politics, not downstream utilities' water quality.
-    \item \textbf{Exclusion.} Effect of instrumenting mining downstream of utility on utility behavior is not significant at up to two watersheds downstream. \backuplink{kgridmrup}{MR violations}, \backuplink{kgridvisitup}{visits}, \backuplink{kgridenfup}{enforcement}.
-
-    Utility characteristics are not predicted by instrument. \backuplink{exclfacilities}{full balance table}
-    \item \textbf{Monotonicity.} A defier is a high-sulfur watershed that expanded \emph{because} its coal was high sulfur. Scrubber adoption costs more likely lead to lost market share rather than gain; low-cost high-sulfur regions that expand anyway are never-takers. 
-    %Monotonicity is pairwise in sulfur, so low- and high-sulfur areas may respond in opposite directions (\cite{angrist1994identification}).
-\end{itemize}
-\end{frame}
-
-% ---------------------------------------------------------------- 23
-\begin{frame}{Instrument validity}
-\begin{itemize}\small
-    \item \textbf{Relevance.} First stage F-stat 49.2.
-    \item \textbf{Independence.} The ARP is a national clean-air law set by national energy and emissions politics, not downstream utilities' water quality.
-    \item \textbf{Exclusion.} Effect of instrumenting mining downstream of the utility on utility behavior is not significant. \backuplink{kgridmrup}{MR violations}, \backuplink{kgridvisitup}{visits}, \backuplink{kgridenfup}{enforcement}.
-
-    Utility characteristics are not predicted by the instrument. \backuplink{exclfacilities}{full balance table}
-    \item \textbf{Monotonicity.} A defier is a high-sulfur watershed that expanded \emph{because} its coal was high sulfur. Scrubber adoption costs more likely lead to lost rather than gained market share; low-cost high-sulfur regions that expand anyway are never-takers. 
-    %Monotonicity is pairwise in sulfur, so low- and high-sulfur areas may respond in opposite directions (\cite{angrist1994identification}).
-\end{itemize}
+\begin{frame}{Where coal production moved, 1985--2005}
+\presfig[0.70\textheight]{proportionatecircleprod_diff_allminehuc12_1985_2005.png}
+\takeaway{Red: production rose; blue: production fell. Gains and losses sit side by side within the same states, so the variation is not just regional. \backuplink{sulfurmap}{coal sulfur by watershed}}
 \end{frame}
 
 % ---------------------------------------------------------------- 24
-\begin{frame}{Mining makes utilities stop reporting}
-\presreg{2sls_dwnstrm_minevio_mr_ivsum_binvio_k2}
-\takeaway{Base rates of nitrates, arsenic, and IOC are 5.7\%, 3.7\%, and 4.3\%. Mining reduces self-reporting, such as proposition 2. \backuplink{kgridmrdown}{effect across choice of upstream watershed radius}}
+\begin{frame}{IV design: compare high- and low-sulfur watersheds, before and after 1995}
+{\small
+First stage:
+\begin{equation*}
+\begin{split}
+\text{UpstreamMines}_{ct} &= \alpha_0 + \alpha_1\text{NumFacilities}_{ct} \\
+&\quad + \alpha_2(\text{Post1995}_t \times \text{UpstreamSulfur\%}_c) + S_s \times Y_t + C_c + \nu_{ct}
+\end{split}
+\end{equation*}
+Second stage:
+\begin{equation*}
+\begin{split}
+\text{Outcome}_{ct} &= \beta_0 + \beta_1\text{NumFacilities}_{ct} + \gamma\,\widehat{\text{UpstreamMines}}_{ct} \\
+&\quad + S_s \times Y_t + C_c + \epsilon_{ct}
+\end{split}
+\end{equation*}
+\par}
+\begin{itemize}\small
+    \item Outcome: 1 if the utility had an MR or MCL violation, a regulator visit, or enforcement during the year. Coefficients are in percentage points.
+    \item Sulfur does not change over time, so the utility fixed effect $C_c$ absorbs its level. SEs clustered at the utility level.
+    \item The ARP was a national clean-air law, set without reference to any drinking water utility. \backuplink{ivvalidity}{instrument validity}
+\end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- 25
+\begin{frame}{First stage: high-sulfur watersheds lost their mines after 1995}
+\presfig[0.58\textheight]{scatterhuccoalsulfur_pooled_k2.png}
+\figcaption{Mean coal sulfur by number of mines in a watershed; bars are $\pm$1 SD; lines are linear fits before and after 1995.}
+\takeaway{1 percentage point more upstream sulfur $\rightarrow$ 0.49 fewer upstream mines after 1995 ($F = 49.2$, above the 23.1 critical value of \textcite{montielolea2013robust}). \backuplink{fstable}{first-stage table} \backuplink{fsresid}{residualized first stage}}
 \end{frame}
 
 % ---------------------------------------------------------------- 26
-\begin{frame}{Reporting cost, not concealment}
-\begin{itemize}\small
-    \item Nitrate rules require \textbf{more frequent monitoring} once a reading exceeds 50\% of the MCL --- a discrete jump in $c$, with no jump in the penalty for under-reporting and no MCL.
-    \item Exceedance risk is held fixed (Channel B = 0), reporting cost increases (Channel A $\geq 0$).
-\end{itemize}
-\presreg{mr_concentration_lag_ols_k2}
-\takeaway{Descriptive, not causal --- read the sign, not the magnitude. Utilities under-report when self-reporting gets expensive, not to conceal exceedances.}
+\begin{frame}{Mining makes utilities stop self-reporting}
+\presreg{2sls_dwnstrm_minevio_mr_ivsum_binvio_k2}
+\takeaway{One more upstream mine raises MR violations by 3.1 to 3.9 pp (state $\times$ year fixed effects), against base rates of 5.7\% (nitrate), 3.7\% (arsenic), and 4.3\% (IOC). A watershed 1 SD lower in sulfur kept 0.56 more mines after 1995: $+$2.2, $+$2.1, and $+$1.7 pp. MCL violations do not rise. \backuplink{mcl}{MCL} \backuplink{armr}{weak-IV-robust} \backuplink{ringmr}{other upstream distances}}
 \end{frame}
 
-% ================================================================
-\section{How do regulators respond?}
-% ================================================================
+% ---------------------------------------------------------------- 27
+\begin{frame}{Reporting cost, not concealment}
+\begin{itemize}\small
+    \item Nitrate rules require \textbf{quarterly instead of annual testing} once a reading exceeds 50\% of the MCL --- a jump in reporting cost $c$, with no MCL violation and no change in the penalty for not reporting.
+    \item Exceedance risk is held fixed (Channel B = 0); only reporting cost rises (Channel A $\geq 0$).
+\end{itemize}
+\presreg[max width=0.75\textwidth]{mr_concentration_lag_ols_k2}
+\takeaway{A reading above half the limit is followed by a 59 pp higher chance of a nitrate MR violation within a year (26 pp within six months). Higher average nitrate on its own has no effect. Descriptive, not causal: read the sign, not the magnitude.}
+\end{frame}
 
 % ---------------------------------------------------------------- 28
-\begin{frame}{Enforcement does not counteract under-reporting}
-\presreg{h3_inf_formal_d12_k2}
-\takeaway{One more upstream mine reduces formal enforcement by 3.4 pp with utility and year fixed effects alone (significant), but the effect loses significance once state $\times$ year fixed effects are added. \backuplink{kgridenf}{effect across choice of upstream watershed radius}}
+\begin{frame}{The regulator responds with more inspections}
+\presreg{h2_snsv_d12_k2}
+\takeaway{One more upstream mine raises the chance of an inspection visit by 2.1 pp, 62\% of the 3.4\% base rate (weak-IV-robust 95\% confidence set: 0.17 to 4.58 pp). A watershed 1 SD lower in sulfur: $+$1.2 pp. No significant change in other visit types. \backuplink{arvisit}{weak-IV-robust} \backuplink{ringvisit}{other upstream distances}}
 \end{frame}
 
 % ---------------------------------------------------------------- 29
-\begin{frame}{The regulator increases inspections, not enforcement}
-\presreg{h2_snsv_d12_k2}
-\takeaway{Inspection visits rise significantly ($+$2.1 pp). Regulators do not systematically step up the visit types tied to sanctions. Visits would reveal concealment and be associated with higher penalties. \backuplink{kgridvisit}{effect across choice of upstream watershed radius}}
+\begin{frame}{Inspections rise, but enforcement does not}
+\presreg{h3_inf_formal_d12_k2}
+\takeaway{Base rates: informal enforcement 18.2\%, formal 3.0\%. With state $\times$ year fixed effects, no enforcement effect is significant and the point estimates are negative. Formal enforcement falls (3.4 pp) only with year fixed effects. Inspections at under-reporting utilities find nothing to sanction, which is what we expect if they are not hiding MCL violations.}
 \end{frame}
 
 % ---------------------------------------------------------------- 30
-
-\begin{frame}{Model: why the utility under-reports}
-\begin{block}{Proposition 2}
-\[
-\frac{\partial MR}{\partial m} = \ubtext{\int_0^{\bar\theta} \frac{\partial h(\theta,m)}{\partial m}\, f(\theta;m)\, d\theta}{Channel A: cost-distribution shift. Hold $\theta$ distribution fixed and change probability type $\theta$ utilities draw $c$ exceeding $c^*$} \;+\; \ubtext{\int_0^{\bar\theta} h(\theta,m)\, \frac{\partial f(\theta;m)}{\partial m}\, d\theta}{Channel B: type-distribution shift. Hold proportion of type $\theta$ utilities whose cutoff exceeds $c^*$ fixed and change the proportion of utilities of type $\theta$.}\geq 0
-\]
-\end{block}
-A rise in costs without a rise in contamination exceedances suggests that $\frac{\partial MR}{\partial m}\geq 0$ is driven by channel A.
-\end{frame}
-
-\begin{frame}{Conclusion}
+\begin{frame}{Conclusion and what it means in practice}
 \begin{itemize}\small
-    \item Exogenous contamination raises the cost of self-reporting, and self-reporting falls --- \textbf{even when utilities remain below MCL}.
-    \item Under-reporting due to cost avoidance, rather than concealing a contamination violation.
-    \item Regulators' inspection visits rise significantly --- substituting for utility self-reporting.
-    \item Enforcement response is mixed and fixed-effects-sensitive: formal action falls with baseline fixed effects but loses significance once state $\times$ year effects are added.
-    \item \textbf{Policy.} Tightening MCLs does nothing if nobody tests. Raising self-reporting penalties could reduce under-reporting.
-    %\item \textbf{Policy.} Tightening MCLs does nothing if nobody tests. By Proposition 3 the binding lever is the price of \emph{not} reporting where source water is impaired, and it is not currently being pulled (\cite{malik1993self}; \cite{harford1987self}).
-    \item Open question: whether regulator monitoring is more efficient than self-reporting.
+    \item \textbf{Findings}
+    \begin{itemize}
+        \item Coal mining raises pollution at downstream utilities, but readings stay below the legal limits.
+        \item One more upstream mine raises under-reporting by 3 to 4 pp. The driver is the cost of reporting, not hiding violations.
+        \item Regulators inspect under-reporting utilities more, but do not enforce more: not reporting is cheap.
+    \end{itemize}
+    \item \textbf{Implications}
+    \begin{itemize}
+        \item Rules that require more testing as risk rises raise reporting costs exactly where risk is highest. Penalties for not reporting must rise with that burden, or reporting falls.
+        \item Lowering the cost of reporting, e.g.\ regulator-run continuous monitoring, can raise reporting without raising penalties.
+        \item A gap in self-reported data is not, on its own, evidence of a hidden violation.
+        \item The same trade-off applies to any self-reporting regime: energy (FERC), financial reporting (SOX), health data (HIPAA), and taxes.
+    \end{itemize}
 \end{itemize}
 \vfill
 \centering \small ek559@cornell.edu
 \end{frame}
 
 % ================================================================
-% Appendix
+% Appendix (backup slides; footline page numbers turned off)
 % ================================================================
+\appendix
+\setbeamertemplate{footline}{}
 \begin{frame}
 \vfill
 \centering
@@ -649,66 +575,139 @@ A rise in costs without a rise in contamination exceedances suggests that $\frac
 \vfill
 \end{frame}
 
-\begin{frame}{Appendix: combined MR and MCL violations}
-\presreg{2sls_dwnstrm_minevio_allcat_ivsum_binvio_k2}
-\takeaway{The combined effect mirrors the MR effect: nitrate 3.9--5.1 pp, arsenic 4.0--4.9 pp, IOC 3.1--4.6 pp across the two fixed-effects specifications.}
+% ---------------------------------------------------------------- data
+\begin{frame}{Appendix: sample watersheds}
+\hypertarget{samplemap}{}
+\presfig[0.70\textheight]{map_huc12_main_sample.png}
+\takeaway{Green: watersheds with coal production upstream of a utility intake. Red: watersheds with coal production and no utility downstream. Most of the sample is in Pennsylvania, Kentucky, and West Virginia.}
 \end{frame}
 
-\begin{frame}{Appendix: instrument balance on intake facilities}
-\hypertarget{exclfacilities}{}
-\presreg{exclusion_test_num_facilities_k2}
+\begin{frame}{Appendix: enforcement and visits in the panel}
+\hypertarget{enfsum}{}
+\pressum{enforcement_visit_type_panels_k2}
+\takeaway{Any enforcement rises from 20.8\% of all utility-years to 70.7\% of MR years, but sanitary visits are no more likely in MR years than in any other year.}
+\end{frame}
+
+\begin{frame}{Appendix: pollution concentrations}
+\hypertarget{concsum}{}
+\pressum{6yr_huc02fe_inorg_val_sumstats_ravalli_2005_k2}
+\takeaway{The highest reading of every pollutant is below its MCL. The arsenic maximum (0.011 mg/L) is below the pre-2006 MCL of 0.05 mg/L but above the 0.010 mg/L MCL that took effect in 2006.}
+\end{frame}
+
+\begin{frame}{Appendix: who appears in the Six-Year Review}
+\hypertarget{syr2comp}{}
+\pressum{syr2_mr_comparison_k2}
+\takeaway{Utilities with Six-Year Review readings are 7.2 pp more likely to ever have an MR violation ($p = 0.09$). The concentration sample over-represents the more negligent utilities, so it is not selected toward clean systems.}
 \end{frame}
 
 \begin{frame}{Appendix: balance test on utility characteristics}
 \hypertarget{balancetest}{}
-\presreg[max width=\textwidth, max totalheight=0.68\textheight]{pt_balance_6yr_k2}
-\takeaway{Observable characteristics jointly predict continuous upstream production only without state fixed effects (p=0.029) and lose significance once state fixed effects are added (p=0.461), as in the main specification. The joint test on the binary presence of upstream mining stays significant with or without state fixed effects.}
+\presreg[max width=\textwidth, max totalheight=0.62\textheight]{pt_balance_6yr_k2}
+\takeaway{With state fixed effects, utility characteristics do not jointly predict how much coal is mined upstream ($p = 0.46$). They do predict whether there is any upstream mining, through the number of intakes, so the concentration regression uses variation in annual production.}
 \end{frame}
 
-
-\begin{frame}{Appendix: concentration effects across choice of upstream watershed radius}
-\hypertarget{kgridsyr2}{}
-\presfig[0.62\textheight]{kgrid_syr2_downstream_of_mine_coefs.png}
-\takeaway{Arsenic and barium rise significantly only at $k=1$ and are indistinguishable from zero at larger radii. Nitrate is insignificant at $k=1$, significant from $k=2$ to $k=4$ (peaking at $k=3$), and fades beyond; selenium is significant only at $k=1$ and $k=2$.}
+\begin{frame}{Appendix: concentration effects at other upstream distances}
+\hypertarget{ringsyr2}{}
+\presfig[0.60\textheight]{k2_ring_coefs_syr2.png}
+\takeaway{Black: within two watersheds upstream. Orange: exactly two. Blue: two or three. Similar point estimates, so the result is not driven by mines right next to an intake that may be run jointly with it.}
 \end{frame}
 
-\begin{frame}{Appendix: MR violation effect across choice of upstream watershed radius}
-\hypertarget{kgridmrdown}{}
-\presfig[0.58\textheight]{kgrid_mr_downstream_of_mine_coefs.png}
-\takeaway{The 2SLS effect on MR violations is largest at $k=1$ and declines smoothly as the upstream radius widens. Nitrate stays positive and significant at every $k$; arsenic and inorganic chemical estimates stay positive but are borderline or insignificant at some radii of $k \geq 3$.}
+% ---------------------------------------------------------------- IV
+\begin{frame}{Appendix: instrument validity}
+\hypertarget{ivvalidity}{}
+\begin{itemize}\small
+    \item \textbf{Relevance.} First stage F-statistic 49.2, above the 23.1 critical value of \textcite{montielolea2013robust}.
+    \item \textbf{Independence.} The ARP is a national clean-air law set by national energy and emissions politics, not by downstream utilities' water quality.
+    \item \textbf{Exclusion.} States did not enforce the ARP, so it does not change state enforcement of the SDWA directly. State $\times$ year fixed effects absorb state-level shocks such as lost mining income. The instrument does not predict utility intake facilities \backuplink{exclfacilities}{table}, and a placebo downstream-sulfur instrument adds no predictive power \backuplink{overid}{table}.
+    \item \textbf{Monotonicity.} A defier is a high-sulfur watershed that expanded \emph{because} its coal was high sulfur. Scrubber adoption costs more likely lead to lost rather than gained market share; low-cost high-sulfur regions that expand anyway are never-takers.
+\end{itemize}
 \end{frame}
 
-\begin{frame}{Appendix: enforcement effect across choice of upstream watershed radius}
-\hypertarget{kgridenf}{}
-\presfig[0.68\textheight]{kgrid_enf_coefs.png}
-\takeaway{The formal-enforcement estimate is not stable in sign or significance across choices of $k$, consistent with the fixed-effects sensitivity found in the main specification.}
+\begin{frame}{Appendix: watershed coal sulfur content}
+\hypertarget{sulfurmap}{}
+\presfig[0.72\textheight]{map_huc12_sulfur.png}
+\takeaway{Sulfur varies within states and between neighboring watersheds, so the instrument does more than compare regions.}
 \end{frame}
 
-\begin{frame}{Appendix: visit effect across choice of upstream watershed radius}
-\hypertarget{kgridvisit}{}
-\presfig[0.62\textheight]{kgrid_visit_coefs.png}
-\takeaway{The rise in inspection visits downstream of mining is significant at every $k \geq 2$ but not at $k=1$. Sanitary visits remain insignificant throughout, while enforcement visits are significant at $k=1$ and at most radii beyond $k=2$.}
-\end{frame}
-
-\begin{frame}{Appendix: who appears in the Six-Year Review}
-\pressum{syr2_mr_comparison_k2}
-\takeaway{Utilities with SYR2 readings are 7--14 pp more likely to ever incur an MR violation. The concentration sample over-represents the more negligent utilities, so it is not selected toward clean systems.}
-\end{frame}
-
-\begin{frame}{Appendix: enforcement and visits in the panel}
-\pressum{enforcement_visit_type_panels_k2}
-\takeaway{Enforcement responds to violations --- any enforcement rises from 21\% overall to 71\% in MR years --- but sanitary visits are no more likely in MR years than in any other year.}
+\begin{frame}{Appendix: first stage}
+\hypertarget{fstable}{}
+\presreg[max width=0.6\textwidth]{fs_dwnstrm_minevio_ivsum_k2}
+\takeaway{Utility and state $\times$ year fixed effects. One percentage point more upstream sulfur means 0.49 fewer upstream mines after 1995.}
 \end{frame}
 
 \begin{frame}{Appendix: residualized first stage}
-\presfig[0.72\textheight]{first_stage_scatter_dwnstrm.png}
+\hypertarget{fsresid}{}
+\presfig[0.68\textheight]{first_stage_scatter_dwnstrm_k2.png}
+\takeaway{Both axes are residuals on utility, year, and state $\times$ year fixed effects. The slope equals the first-stage coefficient.}
 \end{frame}
 
-\begin{frame}{Appendix: sample watersheds}
-\presfig[0.72\textheight]{map_huc12_main_sample.png}
+\begin{frame}{Appendix: instrument balance on intake facilities}
+\hypertarget{exclfacilities}{}
+\presreg[max width=0.75\textwidth]{exclusion_test_num_facilities_k2}
+\takeaway{The instrument does not predict the number of intake facilities a utility operates.}
 \end{frame}
 
+\begin{frame}{Appendix: placebo downstream-sulfur instrument, first stage}
+\hypertarget{overid}{}
+\presreg{fs_dwnstrm_minevio_ivsum_k2overid}
+\takeaway{On its own, downstream sulfur predicts upstream mines. Once upstream sulfur is included, it adds nothing, and the upstream coefficient keeps its size and significance.}
+\end{frame}
+
+% ---------------------------------------------------------------- violations
+\begin{frame}{Appendix: MCL violations}
+\hypertarget{mcl}{}
+\presreg{2sls_dwnstrm_minevio_mcl_ivsum_binvio_k2}
+\takeaway{Only arsenic MCL violations rise (0.22 pp with state $\times$ year fixed effects). Nitrate and IOC MCL effects are small and not significant: MCL violations are very rare in the sample.}
+\end{frame}
+
+\begin{frame}{Appendix: any violation (MR or MCL)}
+\hypertarget{allcat}{}
+\presreg{2sls_dwnstrm_minevio_allcat_ivsum_binvio_k2}
+\takeaway{The combined effect mirrors the MR effect: nitrate 3.9 to 5.1 pp, arsenic 4.0 to 4.9 pp, IOC 3.1 to 4.6 pp, so MR violations drive the whole effect.}
+\end{frame}
+
+\begin{frame}{Appendix: weak-instrument-robust inference, MR violations}
+\hypertarget{armr}{}
+\slidetableinput{\outputdir/reg/ar_dwnstrm_minevio_mr_ivsum_binvio_k2}
+\end{frame}
+
+\begin{frame}{Appendix: MR and MCL effects at other upstream distances}
+\hypertarget{ringmr}{}
+\presfig[0.68\textheight]{k2_ring_coefs_mr_mcl.png}
+\takeaway{Black: mines within two watersheds upstream. Orange: exactly two watersheds upstream. Blue: two or three watersheds upstream. Each is 2SLS with utility and state $\times$ year fixed effects.}
+\end{frame}
+
+\begin{frame}{Appendix: upstream mines versus upstream production, first stage}
+\hypertarget{scaled}{}
+\presfig[0.66\textheight]{k2_scaled_first_stage.png}
+\takeaway{Effect of the instrument on the number of mines and on tons produced. Left: divided by the sample mean. Right: divided by the standard deviation.}
+\end{frame}
+
+\begin{frame}{Appendix: upstream mines versus upstream production, violations}
+\presfig[0.72\textheight]{k2_scaled_compare_violations.png}
+\takeaway{In standard deviation units and as elasticities, the violation effects do not depend on measuring mining by mines or by tons.}
+\end{frame}
+
+% ---------------------------------------------------------------- regulator
+\begin{frame}{Appendix: weak-instrument-robust inference, visits}
+\hypertarget{arvisit}{}
+\slidetableinput{\outputdir/reg/ar_h2_snsv_d12_k2}
+\end{frame}
+
+\begin{frame}{Appendix: visits and enforcement at other upstream distances}
+\hypertarget{ringvisit}{}
+\presfig[0.68\textheight]{k2_ring_coefs_visit_enf.png}
+\takeaway{Black: mines within two watersheds upstream. Orange: exactly two watersheds upstream. Blue: two or three watersheds upstream. Each is 2SLS with utility and state $\times$ year fixed effects.}
+\end{frame}
+
+\begin{frame}{Appendix: upstream mines versus upstream production, visits and enforcement}
+\presfig[0.70\textheight]{k2_scaled_compare_visit_enf.png}
+\takeaway{Converting to standard deviation units or elasticities does not change the sign or significance of the visit and enforcement effects.}
+\end{frame}
+
+% ---------------------------------------------------------------- model
 \begin{frame}{Appendix: Corollary 1, statement and proof}
+\hypertarget{corollary}{}
 \scriptsize
 Write the share of types under-reporting as $h(\theta,m) = 1 - G(c^*(\theta);m)$, with cutoff $c^*(\theta) = t - (r-ps)\,q(a_{SR}(\theta))$, so that
 \[
@@ -727,119 +726,8 @@ since $f(\cdot\,;m)$ is a density for every $m$. Channel A collapses to $-\,\par
 \textbf{Why it matters.} Channel B is the concealment margin: it operates only if contamination reallocates mass toward types whose exceedance risk, and hence whose cutoff, differs. Shut it down and any remaining rise in under-reporting is avoidance of the reporting technology itself. The 50\%-of-MCL nitrate step is the empirical counterpart --- monitoring frequency jumps, the sanction schedule does not, and readings are nowhere near the limit.
 \end{frame}
 
-
-
-\begin{frame}{Does mining increase under-reporting? Instrumenting coal mining}
-\begin{columns}[T]
-\begin{column}{0.44\textwidth}
-\begin{itemize}\small
-
-\item OLS: mining and utility characteristics not random.
-\item Adapt \textcite{stratford2015coalprod} Acid Rain Program (``ARP'') instrument for coal production.
-\item ARP set coal fired power plant SO$_2$ limits.
-\item Low sulfur coal was the main compliance response \parencite{lattanzio2022clean}.
-\item Use coal sulfur \% and the 1995 SO$_2$ power plant compliance deadline.
-
-\end{itemize}
-\end{column}
-\begin{column}{0.54\textwidth}
-\includegraphics[width=\textwidth]{\outputdir/fig/coal_summary_plot.png}
-\end{column}
-\end{columns}
-\end{frame}
-
-
-
-
-% ---------------------------------------------------------------- 24
-\begin{frame}{Upstream mining reduces utilities' self-reporting}
-\presregp{2sls_dwnstrm_minevio_mr_ivsum_binvio_k2}
-\takeaway{Base rates of nitrates, arsenic, and IOC are 5.7\%, 3.7\%, and 4.3\%.
-
-Scaling by 1st stage, a 1-SD decrease in sulfur leads to 0.56 additional mines after 1995, raising nitrate, arsenic, and IOC MR violations by 2.2, 2.1, and 1.7 pp.}
-\end{frame}
-
-% ---------------------------------------------------------------- 29
-\begin{frame}{The regulator increases inspections}
-\presregp{h2_snsv_d12_k2}
-\takeaway{Inspection visits rise significantly ($+$2.1 pp; baseline inspection rate 3.4\%). 
-
-Scaling by 1st stage, a 1-SD decrease in sulfur leads to 0.56 additional mines after 1995, raising inspection visits by 1.2 pp.}
-\end{frame}
-
-% ---------------------------------------------------------------- 28
-\begin{frame}{Despite inspection increase, enforcement does not increase}
-\presregp{h3_inf_formal_d12_k2}
-\takeaway{Baseline enforcement rates: informal 18.3\%, formal 2.9\%. 
-
-One more upstream mine reduces formal enforcement by 3.4 pp with utility and year fixed effects alone.
-
-Scaling by 1st stage, a 1-SD decrease in sulfur leads to 0.47 additional mines after 1995,
-reducing formal enforcement by 1.6 pp.
-
-Inspections would reveal concealment and increase penalties - which we do not see.}
-\end{frame}
-% ---------------------------------------------------------------- 30
-\begin{frame}{Conclusion}
-\begin{itemize}\small
-    \item Contamination reduces self-reporting.
-    \item Contaminant data and increases in inspections without increasing enforcement suggests that under-reporting is not concealing MCLs. 
-    \item Evidence of cost driven under-reporting.
-    \item Regulators' inspection visits substitute for utility self-reporting.
-    \item MR violations are not strongly punished.
-    \item \textbf{Policy:} raising self-reporting penalties or reducing self-reporting costs could reduce under-reporting.
-    
-    %\item \textbf{Policy.} Tightening MCLs does nothing if nobody tests. By Proposition 3 the binding lever is the price of \emph{not} reporting where source water is impaired, and it is not currently being pulled (\cite{malik1993self}; \cite{harford1987self}).
-
-\end{itemize}
-\vfill
-\centering \small ek559@cornell.edu
-\end{frame}
-
-% ================================================================
-% Appendix
-% ================================================================
-\appendix
-\setbeamertemplate{footline}{}
-\begin{frame}
-\vfill
-\centering
-\begin{beamercolorbox}[sep=8pt,center,shadow=true,rounded=true]{title}
-\usebeamerfont{title}Appendix\par
-\end{beamercolorbox}
-\vfill
-\end{frame}
-
-\begin{frame}{Appendix: instrument balance on intake facilities}
-\hypertarget{exclfacilities}{}
-\presreg{exclusion_test_num_facilities_k2}
-\end{frame}
-
-\begin{frame}{Appendix: balance test on utility characteristics}
-\hypertarget{balancetest}{}
-\presreg[max width=\textwidth, max totalheight=0.68\textheight]{pt_balance_6yr_k2}
-\takeaway{Observable characteristics jointly predict continuous upstream production only without state fixed effects (p=0.029) and lose significance once state fixed effects are added (p=0.461), as in the main specification. The joint test on the binary presence of upstream mining stays significant with or without state fixed effects.}
-\end{frame}
-
-\begin{frame}{Appendix: exclusion placebo, MR violations across $k$}
-\hypertarget{kgridmrup}{}
-\presfig[0.66\textheight]{kgrid_mr_upstream_of_mine_coefs.png}
-\takeaway{For utilities upstream of a mine --- where mining cannot reach the intake hydrologically --- OLS estimates on MR violations are positive and significant at every $k$. In the reduced form and 2SLS, nitrate estimates are significant for $k \geq 3$, while arsenic and inorganic chemical estimates are significant only at $k=1$.}
-\end{frame}
-
-\begin{frame}{Appendix: exclusion placebo, visits across $k$}
-\hypertarget{kgridvisitup}{}
-\presfig[0.68\textheight]{kgrid_visit_upstream_of_mine_coefs.png}
-\takeaway{For utilities upstream of a mine, inspection visits rise significantly at nearly every $k$, sanitary visits at $k=1$ and $k \geq 4$, and sample collection visits at several radii; technical assistance and enforcement visits are mostly insignificant.}
-\end{frame}
-
-\begin{frame}{Appendix: exclusion placebo, enforcement across $k$}
-\hypertarget{kgridenfup}{}
-\presfig[0.76\textheight]{kgrid_enf_upstream_of_mine_coefs.png}
-\takeaway{Enforcement actions show no consistent pattern for utilities upstream of a mine at any choice of $k$, supporting the exclusion restriction.}
-\end{frame}
-
 \begin{frame}[allowframebreaks]{References}
+\nospread
 \printbibliography
 \end{frame}
 
