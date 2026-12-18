@@ -233,17 +233,22 @@ Depends on cause of under-reporting: concealing violations or costs
             \item Increases the likelihood of violation (incentive to conceal)
             \item Increases the costs of self-reporting
         \end{itemize}
-        \item Instrumenting local coal production using shifts in national demand for coal characteristics (coal sulfur \%).
+        \item Instrumenting changes in coal production based on coal sulfur \%.
     \end{itemize}
+        \begin{center}
+    \begin{beamercolorbox}[sep=10pt,center,rounded=true,shadow=true]{block body}
+    $\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ $\uparrow$ self-reporting costs \& $\uparrow$ violation likelihood
+    \end{beamercolorbox}
+    \end{center}
 \end{frame}
 
 \begin{frame}{Preview of results}
 \begin{itemize}
-        \item $\uparrow$ mining $\rightarrow$ $\uparrow$ water pollution at utilities
-        \item $\uparrow$ mining $\rightarrow$ $\downarrow$ self-reporting
+        \item $\uparrow$ coal mining $\rightarrow$ $\uparrow$ water pollution at utilities
+        \item $\uparrow$ coal mining $\rightarrow$ $\downarrow$ self-reporting
         \item The cost of self-reporting, not concealment, causes under-reporting %\parencite{naylor5537637strategic, zou2021unwatched}.
-        \item $\uparrow$ mining $\rightarrow$ $\uparrow$ regulator inspection visits
-        \item $\uparrow$ mining is not associated with any change in enforcement
+        \item $\uparrow$ coal mining $\rightarrow$ $\uparrow$ regulator inspection visits
+        \item $\uparrow$ coal mining is not associated with any change in enforcement
         \medskip
         \begin{center}
         \begin{beamercolorbox}[sep=6pt,center,rounded=true]{block body}
@@ -294,9 +299,8 @@ Depends on cause of under-reporting: concealing violations or costs
     \end{itemize}
     \item Self-reporting costs
     \begin{itemize}
-        \item 1976 rules: radioactivity \$10--\$30 per test \parencite{epa1976nipdwr}
-        \item 1991 rule: 0.7 staff-hours per report for inorganic tests (nitrate, barium, selenium); about \$150-\$180 per sample for Volatile Organic Compounds and pesticides \parencite{epa1991phaseii}
-        \item 2001 arsenic rule: \$40 a year, \parencite{epa2001arsenic}
+        \item Per sample radioactivity \$10--\$30 \parencite{epa1976nipdwr}; Volatile Organic Compounds and pesticides \$150-\$180 \parencite{epa1991phaseii}; arsenic \$40 \parencite{epa2001arsenic}
+        \item 1991 rule: 0.7 staff-hours per report for inorganic tests (nitrate, barium, selenium) \parencite{epa1991phaseii}
     \end{itemize}
     \item Administrative and cognitive burden \parencite{oleckno1982national}
 \end{itemize}
@@ -306,42 +310,33 @@ Depends on cause of under-reporting: concealing violations or costs
 \begin{itemize}
     \item Need self-report for MCL
     \item Receive a monitoring and reporting (``MR'') violation when failing to self-report.
-    \item MR violations are punished less severely than MCL violations.
-    \item Informal enforcement: 
-        \begin{itemize}
-            \item letters, notices, compliance plans
-        \end{itemize}
-    \item Formal enforcement: 
-        \begin{itemize}
-            \item consent decrees, fines, prosecution, enforcement visits
-        \end{itemize}
 
 \end{itemize}
 \end{frame}
 
 \begin{frame}{Enforcement after MR and MCL violations}
 \pressum{enforcement_mr_mcl_national}
-\takeaway{All community water systems, 1985--2005. Formal enforcement follows 18.16\% of MCL violation years and 10.91\% of MR violation years; any enforcement follows 81.96\% and 70.55\%. Only penalties and court action are more common after MR violations. \backuplink{enfsum}{enforcement and visit rates}}
 \end{frame}
 
 \begin{frame}{Model: to self-report or not}
 \begin{itemize}
+\item A utility chooses a level of negligence $a$
 \item Self-reporting costs $c$
-\item Probability of a self-report revealing an MCL violation is $q$
+\item Probability of a self-report revealing an MCL violation is $q(a)$
 \item Penalties: 
 \begin{itemize}
     \item $r$ for an MCL
     \item $t$ for an MR
-    \item $s>r$ if an inspection (probability $p$) uncovers a violation
+    \item $s>r$ if an inspection, occurring with a probability $p$, uncovers a violation.
 \end{itemize}
 
 \[
-\underbrace{c + q\,r}_{\text{report}} \;\lessgtr\; \underbrace{t + p\,q\,s}_{\text{under-report}}
+\underbrace{c + q(a)\,r}_{\text{report}} \;\lessgtr\; \underbrace{t + p\,q(a)\,s}_{\text{under-report}}
 \;\Longrightarrow\;
-\text{report iff } c \le \hat c \equiv t - (r-ps)\,q.
+\text{report iff } c \le \hat c \equiv t - (r-ps)\,q(a).
 \]
 \begin{itemize}
-    \item A system with \textbf{zero} violation risk, $q=0$, still stops reporting once $c > t$.
+    \item A system with $q=0$ still stops reporting once $c > t$.
 \end{itemize}
 \end{itemize}
 \end{frame}
@@ -367,9 +362,8 @@ Depends on cause of under-reporting: concealing violations or costs
 \end{frame}
 
 % ---------------------------------------------------------------- 23
-\begin{frame}{Utilities exposure to coal, 1985--2005}
-\presfig[0.70\textheight]{map_east_prod_sulfur_inset.png}
-\takeaway{\backuplink{sulfurmap}{coal sulfur by watershed}}
+\begin{frame}{Map of where utilities in the sample are located}
+    
 \end{frame}
 
 % ================================================================
@@ -384,38 +378,30 @@ Depends on cause of under-reporting: concealing violations or costs
 \[
 \textit{Pol}_{cht}= \beta\cdot\text{UpstreamCoalProd}_{ct} + \rho_c + \text{MajorRiverBasin}_h\cdot\tau_t + \epsilon_{cht}
 \]\par}
-{\footnotesize Data: Six-Year Review readings 1998--2005; ${Pol}_{cht}$ mean annual pollution at utility \backuplink{balancetest}{balance test}\par}
+{\footnotesize ${Pol}_{cht}$ mean annual pollution at utility; SYR2 1998--2005  \backuplink{balancetest}{balance test}\par}
 \smallskip
 \presreg[max width=\textwidth, max totalheight=0.50\textheight]{6yr_huc02fe_inorg_ravalli_2005_annprod_ab}
 \takeaway{Arsenic $+$0.0034 mg/L (1.2$\times$ mean), nitrate $+$0.075 mg/L (10\% of mean). \backuplink{concsum}{concentrations}}
 \end{frame}
 
-
-% ---------------------------------------------------------------- 20
-\begin{frame}{MR violations are common; almost no MCL violations}
-\pressum{violation_binary_days_panels_k2}
-\takeaway{Nitrate MR 5.7\%, arsenic 3.7\%, IOC 4.3\% of utility-years. MCL violations: 12, 5, and 32 utility-years across 1985--2005. An MR violation usually lasts the whole year. \backuplink{enfsum}{enforcement and visit rates}}
-\end{frame}
-
 % ---------------------------------------------------------------- 22
-\begin{frame}{The Acid Rain Program (``ARP'') moved coal production for reasons unrelated to water quality}
-\begin{columns}[T]
-\begin{column}{0.40\textwidth}
+\begin{frame}{Instrumental variable of coal production}
 \begin{itemize}\small
-\item Mines and utilities are not placed at random: adapt the \textcite{stratford2015coalprod} ARP instrument for coal production.
+\item Mines and utilities are not randomly located:
+\begin{itemize}
+    \item Regulator protect vulnerable utilities (OVB)
+    \item Heavily water polluting coal mines shutdown (reverse causality)
+\end{itemize}
+\item Changes in coal production that are as good as random from utility management \textcite{stratford2015coalprod}
 \item 1990 Clean Air Act amendments cap SO$_2$ from power plants; Phase I deadline \textbf{1995}.
-\item Power plants were 90\% of coal demand; switching to low sulfur coal was the main compliance response \parencite{lattanzio2022clean}.
+\item Power plants (90\% of demand) switched to low sulfur coal \parencite{lattanzio2022clean}.
 \item High sulfur mines have limited ability to wash the sulfur out (bound to chemical structure).
 \end{itemize}
-\end{column}
-\begin{column}{0.58\textwidth}
-\includegraphics[width=\textwidth]{\outputdir/fig/coal_summary_plot_mines.png}
-\figcaption{Coal production trends by percent of sulfur in coal by weight, 1983 to 2005.}
-\end{column}
-\end{columns}
 \end{frame}
 
-
+\begin{frame}{Utilities in sample, coal production and characteristics}
+\presfig[0.70\textheight]{map_east_prod_sulfur_inset.png}
+\end{frame}
 % ---------------------------------------------------------------- 24
 \begin{frame}{IV design: compare high- and low-sulfur watersheds, before and after 1995}
 {\small
