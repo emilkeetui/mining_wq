@@ -243,6 +243,7 @@ Depends on cause of under-reporting: concealing violations or costs
         \item $\uparrow$ mining $\rightarrow$ $\downarrow$ self-reporting
         \item The cost of self-reporting, not concealment, causes under-reporting %\parencite{naylor5537637strategic, zou2021unwatched}.
         \item $\uparrow$ mining $\rightarrow$ $\uparrow$ regulator inspection visits
+        \item $\uparrow$ mining is not associated with any change in enforcement
         \medskip
         \begin{center}
         \begin{beamercolorbox}[sep=6pt,center,rounded=true]{block body}
@@ -250,19 +251,6 @@ Depends on cause of under-reporting: concealing violations or costs
         \end{beamercolorbox}
         \end{center}
     \end{itemize}
-\end{frame}
-
-\begin{frame}{What I find}
-\begin{itemize}\small
-    \item $\uparrow$ mining $\rightarrow$ \textbf{no significant change} in MCL violations.
-    \item Formal enforcement: $-$3.4 pp with utility and year fixed effects, $-$1.1 pp (not significant) with state $\times$ year fixed effects, against a base rate of 3\%.
-    \item \textbf{Self-reporting costs, not concealment}: 
-    \begin{itemize}
-        \item When nitrate readings cross 50\% of the MCL $\rightarrow$ monitoring requirements $\uparrow$ (reporting cost $\uparrow$) $\rightarrow$ self-reporting $\downarrow$.
-        \item Sanitary inspections at under-reporting utilities do not discover concealed violations.
-        \item Contaminant concentrations stay below MCL.
-    \end{itemize}
-\end{itemize}
 \end{frame}
 
 \begin{frame}{Contribution}
@@ -286,9 +274,9 @@ Depends on cause of under-reporting: concealing violations or costs
 \begin{frame}{US Drinking Water Utilities}
     \begin{itemize}
         \item Public or privately run
-        \item Supply drinking water by treating surface or groundwater, or purchasing from another utility
+        \item Treat surface or groundwater, or purchasing from another utility
         \item Supply drinking water to 85\% of US households
-        \item Floor of water quality set by the federal Safe Drinking Water Act (SDWA)
+        \item Minimum water quality is regulated by the USEPA with authority from the Safe Drinking Water Act (SDWA)
         \begin{itemize}
             \item 83 unique pollutants (1985-2005) must be below Maximum Contaminant Level (``MCL'')
         \end{itemize}
@@ -298,71 +286,43 @@ Depends on cause of under-reporting: concealing violations or costs
 \begin{frame}{Safe Drinking Water Act: self-reporting}
 
 \begin{itemize}
-    \item Published self-reporting schedule varies by pollutant
-    \item Administrative and cognitive burden \parencite{oleckno1982national}
-    \item What it costs (EPA estimates)
-    \begin{itemize}
-        \item Scale: about 61,000 utilities nationally in 1985 (EPA SDWIS)
-        \item 1976 rules: radioactivity testing \$568K nationally for the first survey, then \$184K a year; \$10--\$30 per test \parencite{epa1976nipdwr}
-        \item 1991 rule: 0.7 staff-hours per report; \$4.5M a year nationally for inorganic tests (nitrate, barium, selenium); about \$150 per sample for VOCs, up to \$180 for pesticides \parencite{epa1991phaseii}
-        \item 2001 arsenic rule: most small utilities pay under \$40 a year, mostly for testing \parencite{epa2001arsenic}
-    \end{itemize}
-    \item Nitrate self-report
+    \item Known self-reporting schedule varies by pollutant
+    \item e.g. Nitrate self-report
     \begin{itemize}
         \item \textbf{Baseline}: once a year, send one sample from every intake to lab
-        \item \textbf{Elevated pollution}: nitrate $\geq$ 5 mg/L, half the MCL, test quarterly
+        \item \textbf{Elevated pollution}: if nitrate $\geq$ 5 mg/L (half the MCL), test quarterly
     \end{itemize}
-    \item Failing to self-report, monitoring and reporting (``MR'') violation
+    \item Self-reporting costs
+    \begin{itemize}
+        \item 1976 rules: radioactivity \$10--\$30 per test \parencite{epa1976nipdwr}
+        \item 1991 rule: 0.7 staff-hours per report for inorganic tests (nitrate, barium, selenium); about \$150-\$180 per sample for Volatile Organic Compounds and pesticides \parencite{epa1991phaseii}
+        \item 2001 arsenic rule: \$40 a year, \parencite{epa2001arsenic}
+    \end{itemize}
+    \item Administrative and cognitive burden \parencite{oleckno1982national}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Safe Drinking Water Act: enforcement and penalties}
+\begin{itemize}
     \item Need self-report for MCL
-\end{itemize}
-\end{frame}
-
-\begin{frame}{Safe Drinking Water Act: penalties and enforcement}
-\begin{itemize}
-\item States primary SDWA enforcers
-\item Visits:
-\begin{itemize}
-    \item Sanitary survey - on-site inspection
-    \item Technical assistance - helps fix problem
-    \item Sampling 
-\end{itemize}
-\item Enforcement remedial rather than punitive, still costly:
-\begin{itemize}
-    \item Informal enforcement
-    \begin{itemize}
-        \item Letters
-        \item Notices
-        \item Compliance plans
-    \end{itemize}
-    \item Formal enforcement
-    \begin{itemize}
-        \item Consent decrees
-        \item Fines
-        \item Prosecution
-        \item Enforcement visits
-    \end{itemize}
-\end{itemize}
+    \item Receive a monitoring and reporting (``MR'') violation when failing to self-report.
     \item MR violations are punished less severely than MCL violations.
+    \item Informal enforcement: 
+        \begin{itemize}
+            \item letters, notices, compliance plans
+        \end{itemize}
+    \item Formal enforcement: 
+        \begin{itemize}
+            \item consent decrees, fines, prosecution, enforcement visits
+        \end{itemize}
+
 \end{itemize}
 \end{frame}
 
-% ---------------------------------------------------------------- 11
-\begin{frame}{Model: Utility characterisistics}
+\begin{frame}{Model: to self-report or not}
 \begin{itemize}
-    \item Utility draws compliance cost type $\theta \sim F(\cdot\,;m)$, worsening in upstream mining $m$.
-    \item Utility chooses negligence $a$, unobserved by regulator, with benefit $\theta b(a)$
-    \begin{itemize}
-       \item Opportunity cost relative to a maximum negligence $\theta b(\bar{a})$. 
-    \end{itemize}
-    
-    \item Utility draws a self-reporting cost $c \sim G(\cdot\,;m)$, worsening in upstream contamination $m$.
-
-    \item A test reveals an MCL with probability $q(a)$, $q'\geq0$.
-\end{itemize}
-\end{frame}
-
-\begin{frame}{Model: the utility's decisions to self-report or under-report}
-\begin{itemize}
+\item Self-reporting costs $c$
+\item Probability of a self-report revealing an MCL violation is $q$
 \item Penalties: 
 \begin{itemize}
     \item $r$ for an MCL
@@ -371,36 +331,15 @@ Depends on cause of under-reporting: concealing violations or costs
 \end{itemize}
 
 \[
-\underbrace{c + q(a)\,r}_{\text{report}} \;\lessgtr\; \underbrace{t + p\,q(a)\,s}_{\text{under-report}}
+\underbrace{c + q\,r}_{\text{report}} \;\lessgtr\; \underbrace{t + p\,q\,s}_{\text{under-report}}
 \;\Longrightarrow\;
-\text{report iff } c \le \hat c(a) \equiv t - (r-ps)\,q(a).
+\text{report iff } c \le \hat c \equiv t - (r-ps)\,q.
 \]
 \begin{itemize}
-    \item A system with \textbf{zero} violation risk still stops reporting once $c > t$.
-\end{itemize}
-
-\[e(a;c) = \min\left\{\, c + q(a)r,\;\; t + \,q(a)ps \,\right\}\]
-\begin{itemize}
-    \item The utility chooses $a$ to maximize $-\theta[b(\bar{a})-b(a)] - e(a; c)$.
+    \item A system with \textbf{zero} violation risk, $q=0$, still stops reporting once $c > t$.
 \end{itemize}
 \end{itemize}
 \end{frame}
-
-% ---------------------------------------------------------------- 12
-\begin{frame}{Model: under-reporting incentives}
-\begin{block}{Proposition 2}
-A type-$\theta$ utility under-reports iff $c > c^*(\theta)$. The share of utilities under-reporting:
-\[
-MR(m) = \int_0^{\bar\theta} \big[\,1 - G(c^*(\theta);m)\,\big]\, f(\theta;m)\, d\theta \;\equiv\; \int_0^{\bar\theta} h(\theta,m)\, f(\theta;m)\, d\theta.
-\]
-Differentiating splits into two channels:
-\[
-\frac{\partial MR}{\partial m} = \ubtext{\int_0^{\bar\theta} \frac{\partial h(\theta,m)}{\partial m}\, f(\theta;m)\, d\theta}{Channel A: cost-distribution shift. Hold $\theta$ distribution fixed and change probability type $\theta$ utilities draw $c$ exceeding $c^*$} \;+\; \ubtext{\int_0^{\bar\theta} h(\theta,m)\, \frac{\partial f(\theta;m)}{\partial m}\, d\theta}{Channel B: type-distribution shift. Hold proportion of type $\theta$ utilities whose cutoff exceeds $c^*$ fixed and change the proportion of utilities of type $\theta$.}\geq 0
-\]
-\end{block}
-\end{frame}
-
-% ---------------------------------------------------------------- 6
 
 % ---------------------------------------------------------------- 13
 \begin{frame}{Data}
@@ -411,13 +350,21 @@ Differentiating splits into two channels:
     \end{itemize}
     \item \textbf{Pollution concentrations} --- EPA Six-Year Review round 2, 1998--2005
     \begin{itemize}
-        \item Pollutants: arsenic, nitrate, barium, selenium -- fixed MCLs 1985--2005
+        \item Pollutants: arsenic, nitrate, barium, selenium -- fixed MCLs
     \end{itemize}
-    \item \textbf{Mines} --- MSHA mine locations matched to EIA annual production
+    \item \textbf{Hydrology} --- NHDPlus watershed boundaries, mean 11 km between watershed centroids
+    \item \textbf{Utility Intake location} --- confidential EPA
+    \item \textbf{Mines} --- MSHA mine locations, EIA annual production
     \item \textbf{Coal sulfur \%} --- USGS COALQUAL mean within 20 km of watershed
-    \item \textbf{Hydrology} --- NHDPlus HUC12 watershed boundaries
+
     \item \textbf{Sample}: Utilities with at least one coal mine within two watersheds upstream of water intake and no coal mine colocated with their intake. 10,641 utility-years, 565 utilities.
 \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- 23
+\begin{frame}{Utilities exposure to coal, 1985--2005}
+\presfig[0.70\textheight]{proportionatecircleprod_diff_allminehuc12_1985_2005.png}
+\takeaway{\backuplink{sulfurmap}{coal sulfur by watershed}}
 \end{frame}
 
 % ================================================================
@@ -426,40 +373,23 @@ Differentiating splits into two channels:
 % No \section dividers here, so the core deck stays at 30 slides.
 % ================================================================
 
-% ---------------------------------------------------------------- 19
-\begin{frame}{Matching intakes to upstream watershed}
-\begin{columns}[T]
-\begin{column}{0.5\textwidth}
-\begin{itemize}\small
-    \item HUC12 is smallest watershed mapped for the US.
-    \item Mean distance between centroids of HUC12s is 11 km.
-    \item Utility treatment = sum of active mines and tons of coal extracted in the HUC12s within two watersheds upstream.
-    \item Utilities with intakes colocated with a mine are excluded.
-\end{itemize}
-\end{column}
-\begin{column}{0.48\textwidth}
-\includegraphics[width=\textwidth]{img/WBD_Base_HUStructure_small.png}
-\end{column}
-\end{columns}
-\backuplink{samplemap}{map of sample watersheds}
+% ---------------------------------------------------------------- 21
+\begin{frame}{Coal mining raises pollution at downstream utilities}
+{\small
+\[
+\textit{Pol}_{cht}= \beta\cdot\text{UpstreamCoalProd}_{ct} + \rho_c + \text{MajorRiverBasin}_h\cdot\tau_t + \epsilon_{cht}
+\]\par}
+{\footnotesize Data: Six-Year Review readings 1998--2005; ${Pol}_{cht}$ mean annual pollution at utility \backuplink{balancetest}{balance test}\par}
+\smallskip
+\presreg[max width=\textwidth, max totalheight=0.50\textheight]{6yr_huc02fe_inorg_ravalli_2005_annprod_ab}
+\takeaway{Arsenic $+$0.0034 mg/L (1.2$\times$ mean), nitrate $+$0.075 mg/L (10\% of mean). \backuplink{concsum}{concentrations}}
 \end{frame}
+
 
 % ---------------------------------------------------------------- 20
 \begin{frame}{MR violations are common; almost no MCL violations}
 \pressum{violation_binary_days_panels_k2}
 \takeaway{Nitrate MR 5.7\%, arsenic 3.7\%, IOC 4.3\% of utility-years. MCL violations: 12, 5, and 32 utility-years across 1985--2005. An MR violation usually lasts the whole year. \backuplink{enfsum}{enforcement and visit rates}}
-\end{frame}
-
-% ---------------------------------------------------------------- 21
-\begin{frame}{Coal mining raises pollution at downstream utilities}
-{\small
-\[
-\textit{Concen}_{cht}= \beta\cdot\text{UpstreamCoalProd}_{ct} + \rho_c + HUC02_h\cdot\tau_t + \epsilon_{cht}
-\]\par}
-{\footnotesize Six-Year Review readings 1998--2005; annual production in millions of short tons; utility and region $\times$ year fixed effects. Descriptive: no instrument, no untreated group. \backuplink{balancetest}{balance test}\par}
-\smallskip
-\presreg[max width=\textwidth, max totalheight=0.50\textheight]{6yr_huc02fe_inorg_ravalli_2005_annprod_ab}
-\takeaway{1M more tons one watershed upstream: arsenic $+$0.0034 mg/L (1.2$\times$ its mean), nitrate $+$0.075 mg/L (10\% of its mean). \textbf{The highest reading of every pollutant stays below its MCL.} \backuplink{concsum}{concentrations} \backuplink{ringsyr2}{other upstream distances}}
 \end{frame}
 
 % ---------------------------------------------------------------- 22
@@ -480,11 +410,6 @@ Differentiating splits into two channels:
 \end{columns}
 \end{frame}
 
-% ---------------------------------------------------------------- 23
-\begin{frame}{Where coal production moved, 1985--2005}
-\presfig[0.70\textheight]{proportionatecircleprod_diff_allminehuc12_1985_2005.png}
-\takeaway{Red: production rose; blue: production fell. Gains and losses sit side by side within the same states, so the variation is not just regional. \backuplink{sulfurmap}{coal sulfur by watershed}}
-\end{frame}
 
 % ---------------------------------------------------------------- 24
 \begin{frame}{IV design: compare high- and low-sulfur watersheds, before and after 1995}
