@@ -363,7 +363,7 @@ Depends on cause of under-reporting: concealing violations or costs
 
 % ---------------------------------------------------------------- 23
 \begin{frame}{Map of where utilities in the sample are located}
-    
+\presfig[0.80\textheight]{map_k2_sample_utilities.png}
 \end{frame}
 
 % ================================================================
@@ -401,7 +401,7 @@ Depends on cause of under-reporting: concealing violations or costs
 
 \begin{frame}{Coal production and sulfur content}
 \presfig[0.70\textheight]{map_east_prod_sulfur_inset.png}
-[link to {scatterhuccoalsulfur_pooled_k2.png} in appendix]
+\takeaway{\backuplink{sulfurscatter}{coal sulfur by number of mines}}
 \end{frame}
 % ---------------------------------------------------------------- 24
 \begin{frame}{IV: The ARP on coal production}
@@ -430,8 +430,8 @@ Second stage:
 
 % ---------------------------------------------------------------- 25
 \begin{frame}{First stage: high-sulfur watersheds lost their mines after 1995}
-PUT FIRST STAGE TABLE HERE
-\takeaway{1 percentage point more upstream sulfur $\rightarrow$ 0.49 fewer upstream mines after 1995 ($F = 49.2$, above the 23.1 critical value of \textcite{montielolea2013robust}). \backuplink{fstable}{first-stage table} \backuplink{fsresid}{residualized first stage}}
+\presreg[width=0.75\textwidth]{fs_dwnstrm_minevio_ivsum_k2}
+\takeaway{1 percentage point more upstream sulfur $\rightarrow$ 0.49 fewer upstream mines after 1995 ($F = 49.2$, above the 23.1 critical value of \textcite{montielolea2013robust}). \backuplink{fsresid}{residualized first stage}}
 \end{frame}
 
 % ---------------------------------------------------------------- 26
@@ -549,6 +549,12 @@ PUT FIRST STAGE TABLE HERE
 \hypertarget{sulfurmap}{}
 \presfig[0.72\textheight]{map_huc12_sulfur.png}
 \takeaway{Sulfur varies within states and between neighboring watersheds, so the instrument does more than compare regions.}
+\end{frame}
+
+\begin{frame}{Appendix: coal sulfur by number of mines}
+\hypertarget{sulfurscatter}{}
+\presfig[0.62\textheight]{scatterhuccoalsulfur_pooled_k2.png}
+\figcaption{Mean coal sulfur by number of mines in a watershed; bars are $\pm$1 SD; lines are linear fits before and after 1995.}
 \end{frame}
 
 \begin{frame}{Appendix: first stage}
