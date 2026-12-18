@@ -394,16 +394,17 @@ Depends on cause of under-reporting: concealing violations or costs
 \end{itemize}
 \item Changes in coal production that are as good as random from utility management \textcite{stratford2015coalprod}
 \item 1990 Clean Air Act amendments cap SO$_2$ from power plants; Phase I deadline \textbf{1995}.
-\item Power plants (90\% of demand) switched to low sulfur coal \parencite{lattanzio2022clean}.
-\item High sulfur mines have limited ability to wash the sulfur out (bound to chemical structure).
+\item Power plants (90\% of demand) switched to low sulfur coal (<2\% sulfur) \parencite{lattanzio2022clean}.
+
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Utilities in sample, coal production and characteristics}
+\begin{frame}{Coal production and sulfur content}
 \presfig[0.70\textheight]{map_east_prod_sulfur_inset.png}
+[link to {scatterhuccoalsulfur_pooled_k2.png} in appendix]
 \end{frame}
 % ---------------------------------------------------------------- 24
-\begin{frame}{IV design: compare high- and low-sulfur watersheds, before and after 1995}
+\begin{frame}{IV: The ARP on coal production}
 {\small
 First stage:
 \begin{equation*}
@@ -421,16 +422,15 @@ Second stage:
 \end{equation*}
 \par}
 \begin{itemize}\small
-    \item Outcome: 1 if the utility had an MR or MCL violation, a regulator visit, or enforcement during the year. Coefficients are in percentage points.
-    \item Sulfur does not change over time, so the utility fixed effect $C_c$ absorbs its level. SEs clustered at the utility level.
+    \item Outcome: 1 if the utility had an MR or MCL violation, a regulator visit, or enforcement during the year
+    \item SEs clustered at the utility level.
     \item The ARP was a national clean-air law, set without reference to any drinking water utility. \backuplink{ivvalidity}{instrument validity}
 \end{itemize}
 \end{frame}
 
 % ---------------------------------------------------------------- 25
 \begin{frame}{First stage: high-sulfur watersheds lost their mines after 1995}
-\presfig[0.58\textheight]{scatterhuccoalsulfur_pooled_k2.png}
-\figcaption{Mean coal sulfur by number of mines in a watershed; bars are $\pm$1 SD; lines are linear fits before and after 1995.}
+PUT FIRST STAGE TABLE HERE
 \takeaway{1 percentage point more upstream sulfur $\rightarrow$ 0.49 fewer upstream mines after 1995 ($F = 49.2$, above the 23.1 critical value of \textcite{montielolea2013robust}). \backuplink{fstable}{first-stage table} \backuplink{fsresid}{residualized first stage}}
 \end{frame}
 
@@ -443,11 +443,11 @@ Second stage:
 % ---------------------------------------------------------------- 27
 \begin{frame}{Reporting cost, not concealment}
 \begin{itemize}\small
-    \item Nitrate rules require \textbf{quarterly instead of annual testing} once a reading exceeds 50\% of the MCL --- a jump in reporting cost $c$, with no MCL violation and no change in the penalty for not reporting.
-    \item Exceedance risk is held fixed (Channel B = 0); only reporting cost rises (Channel A $\geq 0$).
+    \item Nitrate: if nitrate = 50\% of MCL testing increases from annual to quarterly.
+    \item No water quality violation, only increase in reporting costs.
 \end{itemize}
 \presreg[max width=0.75\textwidth]{mr_concentration_lag_ols_k2}
-\takeaway{A reading above half the limit is followed by a 59 pp higher chance of a nitrate MR violation within a year (26 pp within six months). Higher average nitrate on its own has no effect. Descriptive, not causal: read the sign, not the magnitude.}
+\takeaway{Descriptive, not causal: read the sign, not the magnitude.}
 \end{frame}
 
 % ---------------------------------------------------------------- 28
