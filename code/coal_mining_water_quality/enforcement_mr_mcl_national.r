@@ -176,8 +176,7 @@ make_row <- function(r) {
   lab <- r$label
   if (r$bold)   lab <- paste0("\\textbf{", lab, "}")
   if (r$indent) lab <- paste0("\\hspace{1em}", lab)
-  paste0(lab, " & ", fr(r$mr$rate), " & ", fn(r$mr$cnt),
-         " & ", fr(r$mcl$rate), " & ", fn(r$mcl$cnt), " \\\\")
+  paste0(lab, " & ", fr(r$mr$rate), " & ", fr(r$mcl$rate), " \\\\")
 }
 
 table_shell <- function(label, title, total_w, body_lines, note_text) {
@@ -198,19 +197,19 @@ table_shell <- function(label, title, total_w, body_lines, note_text) {
 }
 
 w_label <- 6.2
-w_num   <- 1.6
-total_w <- paste0(round(w_label + 4 * w_num + 2 * 5 * 4 * 2.54 / 72.27, 4), "cm")
+w_num   <- 2.8
+# label + two share columns, plus 2 x 4pt tabcolsep per column
+total_w <- paste0(round(w_label + 2 * w_num + 2 * 3 * 4 * 2.54 / 72.27, 4), "cm")
 col_spec <- paste0(">{\\raggedright\\arraybackslash}p{", w_label, "cm} ",
-                   "*{4}{>{\\raggedleft\\arraybackslash}p{", w_num, "cm}}")
+                   "*{2}{>{\\centering\\arraybackslash}p{", w_num, "cm}}")  # values padded to equal width, so centred = decimal-aligned
 
 body <- c(
   paste0("\\begin{tabular}{", col_spec, "}"),
   "\\toprule",
-  " & \\multicolumn{2}{c}{\\textbf{MR violation years}} & \\multicolumn{2}{c}{\\textbf{MCL violation years}} \\\\",
-  "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}",
-  " & \\textbf{\\%} & \\textbf{N} & \\textbf{\\%} & \\textbf{N} \\\\",
-  "\\midrule",
-  paste0("Utility-years & & ", fn(n_mr), " & & ", fn(n_mcl), " \\\\"),
+  " & \\multicolumn{1}{c}{\\textbf{MR violation years}} & \\multicolumn{1}{c}{\\textbf{MCL violation years}} \\\\",
+  # Denominators shown in the header: shares are % of these utility-years
+  paste0(" & \\multicolumn{1}{c}{\\textbf{\\% of ", fn(n_mr), "}} & \\multicolumn{1}{c}{\\textbf{\\% of ",
+         fn(n_mcl), "}} \\\\"),
   "\\midrule",
   make_row(row_any),
   "\\midrule",
@@ -226,9 +225,9 @@ body <- c(
 note <- paste0(
   "\\textit{Notes:} All community water systems in the United States, 1985--2005, all contaminants. ",
   "A utility-year is an MR (MCL) violation year if the utility had at least one monitoring and ",
-  "reporting (maximum contaminant level) violation beginning that year. The share is the fraction ",
-  "of such utility-years in which at least one of those violations was linked to an enforcement ",
-  "action of the given type; N is the number of such utility-years. Formal and informal enforcement ",
+  "reporting (maximum contaminant level) violation beginning that year. Each entry is the percentage ",
+  "of such utility-years, whose number is given in the column header, in which at least one of those ",
+  "violations was linked to an enforcement action of the given type. Formal and informal enforcement ",
   "follow the EPA classification of each enforcement action, and any enforcement is a utility-year ",
   "with either. The indented rows group actions by type within each class. Some administrative orders ",
   "and court actions are classified by EPA as informal, so these types appear in both panels. Rows ",

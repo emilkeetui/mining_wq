@@ -116,7 +116,7 @@ fmt_interval <- function(ci, digits = 2) {
 
 # ── 3. Table renderer ───────────────────────────────────────────────────────
 render_ar_table_k2 <- function(dat, outcomes, fe_specs, superheader = NULL, title, label,
-                               outfile, depvar_sentence, digits = 2) {
+                               outfile, depvar_sentence, digits = 2, note_body = NULL) {
   n_fe  <- length(fe_specs); n_col <- length(outcomes) * n_fe
   col_oc <- rep(names(outcomes), each = n_fe)
   col_fe <- rep(fe_specs, times = length(outcomes))
@@ -192,8 +192,10 @@ render_ar_table_k2 <- function(dat, outcomes, fe_specs, superheader = NULL, titl
   tw <- table_width(c(label_w_cm, rep(data_w_cm, n_col)))
   if (tw$needs_scale) tab_lines <- c("\\begin{adjustbox}{max width=\\linewidth}", tab_lines, "\\end{adjustbox}")
 
+  # note_body, when given, replaces the default note text (the SE, sample
+  # period, N and stars sentences are still appended by notes_k2())
   note_text <- notes_k2(
-    paste0(depvar_sentence, " Coefficients, standard errors and confidence sets are multiplied ",
+    if (!is.null(note_body)) note_body else paste0(depvar_sentence, " Coefficients, standard errors and confidence sets are multiplied ",
            "by 100 to show percentage point change. ",
            "Upstream coal mines is the number of active coal mines in watersheds within two flow ",
            "steps upstream of the utility's intake, summed across those watersheds. The instrument ",
@@ -225,6 +227,12 @@ specs <- list(
        title = "Anderson--Rubin confidence sets for the effect of coal mines on inorganic chemical MCL violations at utilities")
 )
 depvar_vio <- "Dependent variable equals 1 if the utility had a violation of that type during the year, 0 otherwise."
+# Shorter notes for the three violation (ar_dwnstrm) tables (user request 2026-12-18)
+note_ar_dwnstrm <- paste0(
+  "The Wald confidence interval is the two-stage least squares estimate plus or minus the critical ",
+  "value times its standard error. The Anderson--Rubin confidence set contains every effect size that ",
+  "the Anderson--Rubin test, which uses standard errors clustered at the utility level, does not ",
+  "reject at the stated level; its coverage does not depend on the strength of the instrument.")
 res <- list()
 for (s in specs) {
   cat("\n==", s$sh, "==\n")
@@ -232,7 +240,8 @@ for (s in specs) {
     main_dat, s$oc, FE_TWO, superheader = s$sh, title = s$title,
     label   = paste0("tab:ar_dwnstrm_minevio_", s$stem, "_ivsum_binvio_k2"),
     outfile = paste0("ar_dwnstrm_minevio_", s$stem, "_ivsum_binvio_k2"),
-    depvar_sentence = depvar_vio)
+    depvar_sentence = depvar_vio,
+    note_body = note_ar_dwnstrm)
 }
 
 # ── 5. Regulator visits and enforcement (same specs as the h2/h3 main tables) ─
