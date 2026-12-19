@@ -309,12 +309,8 @@ Depends on cause of under-reporting: concealing violations or costs
 \begin{frame}{Safe Drinking Water Act: enforcement and penalties}
 \begin{itemize}
     \item Need self-report for MCL
-    \item Receive a monitoring and reporting (``MR'') violation when failing to self-report.
-
+    \item No self-report $\rightarrow$ monitoring and reporting (``MR'') violation
 \end{itemize}
-\end{frame}
-
-\begin{frame}{Enforcement after MR and MCL violations}
 \pressum{enforcement_mr_mcl_national}
 \end{frame}
 
@@ -393,8 +389,8 @@ Depends on cause of under-reporting: concealing violations or costs
     \item Heavily water polluting coal mines shutdown (reverse causality)
 \end{itemize}
 \item Changes in coal production that are as good as random from utility management \textcite{stratford2015coalprod}
-\item 1990 Clean Air Act amendments cap SO$_2$ from power plants; Phase I deadline \textbf{1995}.
-\item Power plants (90\% of demand) switched to low sulfur coal (<2\% sulfur) \parencite{lattanzio2022clean}.
+\item 1990 Clean Air Act amendments or the Acid Rain Program (ARP) cap SO$_2$ from power plants; Phase I deadline \textbf{1995}.
+\item Power plants (90\% of demand) switched to low sulfur coal ($<$2\% sulfur) \parencite{lattanzio2022clean}.
 
 \end{itemize}
 \end{frame}
@@ -423,9 +419,13 @@ Second stage:
 \par}
 \begin{itemize}\small
     \item Outcome: 1 if the utility had an MR or MCL violation, a regulator visit, or enforcement during the year
-    \item SEs clustered at the utility level.
-    \item The ARP was a national clean-air law, set without reference to any drinking water utility. \backuplink{ivvalidity}{instrument validity}
+    \item The ARP was a national clean-air law, unrelated drinking water utilities. \backuplink{ivvalidity}{instrument validity}
 \end{itemize}
+    \begin{center}
+    \begin{beamercolorbox}[sep=10pt,center,rounded=true,shadow=true]{block body}
+    $\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ $\uparrow$ self-reporting costs \& $\uparrow$ violation likelihood $\rightarrow$ ? MR
+    \end{beamercolorbox}
+    \end{center}
 \end{frame}
 
 % ---------------------------------------------------------------- 25
@@ -437,7 +437,12 @@ Second stage:
 % ---------------------------------------------------------------- 26
 \begin{frame}{Mining makes utilities stop self-reporting}
 \presreg{2sls_dwnstrm_minevio_mr_ivsum_binvio_k2}
-\takeaway{One more upstream mine raises MR violations by 3.1 to 3.9 pp (state $\times$ year fixed effects), against base rates of 5.7\% (nitrate), 3.7\% (arsenic), and 4.3\% (IOC). A watershed 1 SD lower in sulfur kept 0.56 more mines after 1995: $+$2.2, $+$2.1, and $+$1.7 pp. MCL violations do not rise. \backuplink{mcl}{MCL} \backuplink{armr}{weak-IV-robust} \backuplink{ringmr}{other upstream distances}}
+\takeaway{\begin{itemize}
+    \item Base rates of 5.7\% (nitrate), 3.7\% (arsenic), and 4.3\% (IOC). 
+    \item MCL violations do not rise. \backuplink{mcl}{MCL}
+    \item \textbf{At this stage cannot distinguish MR motivations.}
+\end{itemize}
+ \backuplink{armr}{weak-IV-robust} \backuplink{ringmr}{alt upstream distances}}
 \end{frame}
 
 % ---------------------------------------------------------------- 27
@@ -447,19 +452,25 @@ Second stage:
     \item No water quality violation, only increase in reporting costs.
 \end{itemize}
 \presreg[max width=0.75\textwidth]{mr_concentration_lag_ols_k2}
-\takeaway{Descriptive, not causal: read the sign, not the magnitude.}
+\takeaway{Descriptive, read the sign, not the magnitude.}
 \end{frame}
 
 % ---------------------------------------------------------------- 28
-\begin{frame}{The regulator responds with more inspections}
+\begin{frame}{Missing information induce more inspections}
 \presreg{h2_snsv_d12_k2}
-\takeaway{One more upstream mine raises the chance of an inspection visit by 2.1 pp, 62\% of the 3.4\% base rate (weak-IV-robust 95\% confidence set: 0.17 to 4.58 pp). A watershed 1 SD lower in sulfur: $+$1.2 pp. No significant change in other visit types. \backuplink{arvisit}{weak-IV-robust} \backuplink{ringvisit}{other upstream distances}}
+\takeaway{\begin{itemize}
+    \item Inspection 3.4\% base rate.
+    \item A watershed 1 SD lower in sulfur: $+$1.2 pp.
+\end{itemize}\backuplink{arvisit}{weak-IV-robust} \backuplink{ringvisit}{alt upstream distances}}
 \end{frame}
 
 % ---------------------------------------------------------------- 29
 \begin{frame}{Inspections rise, but enforcement does not}
 \presreg{h3_inf_formal_d12_k2}
-\takeaway{Base rates: informal enforcement 18.2\%, formal 3.0\%. With state $\times$ year fixed effects, no enforcement effect is significant and the point estimates are negative. Formal enforcement falls (3.4 pp) only with year fixed effects. Inspections at under-reporting utilities find nothing to sanction, which is what we expect if they are not hiding MCL violations.}
+\takeaway{\begin{itemize}
+    \item Base rates: informal enforcement 18.2\%, formal 3.0\%. 
+    \item If utilities were concealing we would expect enforcement to follow given inspections increased.
+\end{itemize}}
 \end{frame}
 
 % ---------------------------------------------------------------- 30
@@ -467,14 +478,14 @@ Second stage:
 \begin{itemize}\small
     \item \textbf{Findings}
     \begin{itemize}
-        \item Coal mining raises pollution at downstream utilities, but readings stay below the legal limits.
-        \item One more upstream mine raises under-reporting by 3 to 4 pp. The driver is the cost of reporting, not hiding violations.
+        \item Coal mining increases pollution at downstream utilities.
+        \item One more upstream mine raises under-reporting by 3 to 4 pp due to the cost of reporting, not hiding violations.
         \item Regulators inspect under-reporting utilities more, but do not enforce more: not reporting is cheap.
     \end{itemize}
     \item \textbf{Implications}
     \begin{itemize}
         \item Rules that require more testing as risk rises raise reporting costs exactly where risk is highest. Penalties for not reporting must rise with that burden, or reporting falls.
-        \item Lowering the cost of reporting, e.g.\ regulator-run continuous monitoring, can raise reporting without raising penalties.
+        \item Lowering the cost of reporting, e.g.\ regulator-run continuous monitoring, may increase reporting without raising penalties.
         \item A gap in self-reported data is not, on its own, evidence of a hidden violation.
         \item The same trade-off applies to any self-reporting regime: energy (FERC), financial reporting (SOX), health data (HIPAA), and taxes.
     \end{itemize}
@@ -498,11 +509,6 @@ Second stage:
 \end{frame}
 
 % ---------------------------------------------------------------- data
-\begin{frame}{Appendix: sample watersheds}
-\hypertarget{samplemap}{}
-\presfig[0.70\textheight]{map_huc12_main_sample.png}
-\takeaway{Green: watersheds with coal production upstream of a utility intake. Red: watersheds with coal production and no utility downstream. Most of the sample is in Pennsylvania, Kentucky, and West Virginia.}
-\end{frame}
 
 \begin{frame}{Appendix: enforcement and visits in the panel}
 \hypertarget{enfsum}{}
@@ -539,16 +545,10 @@ Second stage:
 \hypertarget{ivvalidity}{}
 \begin{itemize}\small
     \item \textbf{Relevance.} First stage F-statistic 49.2, above the 23.1 critical value of \textcite{montielolea2013robust}.
-    \item \textbf{Independence.} The ARP is a national clean-air law set by national energy and emissions politics, not by downstream utilities' water quality.
-    \item \textbf{Exclusion.} States did not enforce the ARP, so it does not change state enforcement of the SDWA directly. State $\times$ year fixed effects absorb state-level shocks such as lost mining income. The instrument does not predict utility intake facilities \backuplink{exclfacilities}{table}, and a placebo downstream-sulfur instrument adds no predictive power \backuplink{overid}{table}.
+    \item \textbf{Independence.} The ARP is a national clean-air law set by national energy and emissions politics, not to address drinking water quality or drinking water utilities.
+    \item \textbf{Exclusion.} States did not enforce the ARP, so it does not change state enforcement of the SDWA directly. State $\times$ year fixed effects absorb state-level shocks such as lost mining income. The instrument does not predict utility intake facilities \backuplink{exclfacilities}{table}, placebo downstream-sulfur instrument adds no predictive power to upstream coal production\backuplink{overid}{table}.
     \item \textbf{Monotonicity.} A defier is a high-sulfur watershed that expanded \emph{because} its coal was high sulfur. Scrubber adoption costs more likely lead to lost rather than gained market share; low-cost high-sulfur regions that expand anyway are never-takers.
 \end{itemize}
-\end{frame}
-
-\begin{frame}{Appendix: watershed coal sulfur content}
-\hypertarget{sulfurmap}{}
-\presfig[0.72\textheight]{map_huc12_sulfur.png}
-\takeaway{Sulfur varies within states and between neighboring watersheds, so the instrument does more than compare regions.}
 \end{frame}
 
 \begin{frame}{Appendix: coal sulfur by number of mines}
