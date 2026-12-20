@@ -42,3 +42,12 @@ Restructure the national MR vs MCL enforcement table: drop "Any, excluding no-ac
 - Note "[link to scatterhuccoalsulfur_pooled_k2.png in appendix]": new appendix frame "coal sulfur by number of mines" (hypertarget sulfurscatter, figure + old caption), linked via \backuplink from "Coal production and sulfur content".
 - Note "PUT FIRST STAGE TABLE HERE": \presreg[width=0.75\textwidth]{fs_dwnstrm_minevio_ivsum_k2} (same table as appendix fstable); dropped the now-redundant "first-stage table" backuplink, kept the appendix frame.
 - Kept file LF line endings to match Overleaf. Deck compiles, 27 main slides; only error is the Overleaf-relative hmrc image path.
+
+## Remove count columns
+- enforcement_mr_mcl_national.r: dropped both N columns and the Utility-years row; denominators moved into the column header ("% of 176,597", "% of 60,126"); notes reworded (no "N is ..."). Share columns centred (values phantom-padded to equal width, so still decimal-aligned). Cache parquet rewritten with identical content.
+- Deck compiles; slide 14 checked.
+
+## AR MR table notes
+- run_k2_ar_tables.r: new note_body arg on render_ar_table_k2(); MR table (ar_dwnstrm_minevio_mr_ivsum_binvio_k2) notes now only the Wald/AR sentences + shared SE/sample/N/stars tail, per user's pasted text. Other 4 AR tables byte-identical. Dropped from MR notes (user's choice): dep-var definition, x100 pp scaling sentence, regressor and instrument definitions.
+- Extended to all three ar_dwnstrm tables (allcat, mr, mcl); ar_h2/ar_h3 unchanged. job_app_jmp.tex compiles.
+- Pulled user's Overleaf slide edits (df101a6 / overleaf 2f60b16): enforcement table moved onto 'SDWA: enforcement and penalties' slide, two appendix map slides removed (no dangling links), takeaways rewritten. IV slide overfull ~22pt (user content, flagged).
