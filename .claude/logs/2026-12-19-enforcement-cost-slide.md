@@ -50,3 +50,12 @@ Plan: ~/.claude/plans/synthetic-coalescing-patterson-of-f8829aa1-d688-42ed-80db-
 ## Post-flight (CoVe) â€” PARTIAL -> fixed
 - 7 claims checked: 6 PASS, 1 PARTIAL (CCR rule start page 44511 is the cover page; corrected to 63 FR 44512, pp. 44512-44536). No FAIL.
 - Caveats noted: PN costs cover all PWS types with violations (FY1998); CCR $20.8M excludes California; 3,433 treating systems and FRFA 3,907 small systems are not to be combined.
+
+---
+**[COMPACTION NOTE — 2026-12-20T00:05:25Z]**  
+Auto-compact triggered. Active plan: `none`.  
+Resume by reading CLAUDE.md + most recent plan + `git log --oneline -5`.
+---
+
+## Follow-up: note years (user request)
+- Upper-panel note now says federal fiscal years 1985--2005 (Oct 1984--Sep 2005), names ECHO enforcement case data as source, and says SDWIS records action type but not penalty amounts. Script re-run exit 0; slide (_present) table unchanged since it has no notes.

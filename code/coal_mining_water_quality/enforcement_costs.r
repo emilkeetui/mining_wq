@@ -167,8 +167,9 @@ body <- c(
 note <- paste0(
   "\\textit{Notes:} All amounts are in 2005 dollars, deflated with the consumer price index for ",
   "all urban consumers. The upper panel covers federal civil cases against public water systems ",
-  "concluded between 1985 and 2005 \\parencite{epaicisfec}; states bring most enforcement actions ",
-  "and do not report penalty amounts. Actions counts the case conclusions with a positive amount, ",
+  "settled in federal fiscal years 1985--2005 (October 1984--September 2005), from EPA's ECHO ",
+  "enforcement case data \\parencite{epaicisfec}; SDWIS records the type of enforcement action but ",
+  "not penalty amounts. States bring most enforcement actions and do not report penalty amounts. Actions counts the case conclusions with a positive amount, ",
   "and the mean is taken over those conclusions. Cost to comply is the estimated cost of the work a ",
   "case requires, such as new monitoring or treatment. A compliance order is classified by the ",
   "violations the case cites. In the lower panel, the mean is the average across systems and the ",
