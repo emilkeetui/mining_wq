@@ -34,3 +34,12 @@ put it in the notes. If it varies, put it in the table.
   h3_inf_formal_d12_k2_2sls_present.tex. Both scripts exit 0. A scratch copy of the talk compiles with the
   new tables. brattle_job_talk.tex itself is not edited yet.
 - brattle_job_talk.tex lines 483/492 now use the _2sls tables; talk compiles (only the pre-existing figure-path errors).
+
+## Commit / merge
+- Branch brattle-talk-table-n: ef7ec74 (this session + enforcement cost-column removal), merged origin/master
+  4d1ba64 (6067716). Conflicts on the h2/h3 frames: kept the user's new titles plus the _2sls tables.
+  Local master fast-forwarded to 6067716. Not pushed (awaiting user).
+- Added \usepackage[normalem]{ulem} to brattle_job_talk.tex for \sout (from the 4d1ba64 Overleaf edit).
+  Uncommitted. Talk compiles with 0 errors apart from 6 image errors: 5 images (one used twice) whose
+  paths are written from the repo root. The files exist in img/; they resolve on Overleaf but not in a
+  local build run from the writeup folder.
