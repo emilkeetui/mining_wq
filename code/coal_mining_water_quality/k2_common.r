@@ -350,6 +350,16 @@ n_block <- function(n_obs, n_utils) {
   list(rows = rows, note = note)
 }
 
+# Presentation notes with N: when the sample size is uniform across columns,
+# insert the n_block() sentence right after "\textit{Notes:}". When it varies,
+# n_block() already put Observations/Utilities rows in the table body, so the
+# notes are returned unchanged.
+add_n_to_present <- function(notes_present, n_note) {
+  if (is.null(notes_present) || is.null(n_note)) return(notes_present)
+  body <- sub("^\\\\textit\\{Notes:\\}\\s*", "", notes_present)
+  paste0("\\textit{Notes:} ", n_note, " ", body)
+}
+
 # Float shell: centered table, caption and notes in minipages of table width.
 table_shell <- function(label, title, total_w, body_lines, note_text) {
   c(
@@ -460,7 +470,12 @@ render_panel_k2 <- function(dat, outcomes, fe_specs, dict,
                              instr_str = "post95:sulfur_mean0",
                              title, label, outfile,
                              depvar_sentence, extra_note = NULL, superheader = NULL,
-                             notes_present = NULL, digits = 2, compact_layout = FALSE) {
+                             notes_present = NULL, digits = 2, compact_layout = FALSE,
+                             present_n = FALSE, present_2sls_only = FALSE) {
+  # present_n = TRUE: the _present.tex notes also report N when it is the same
+  # in every column (with compact_layout, a varying N is already a table row).
+  # present_2sls_only = TRUE: also write <outfile>_2sls_present.tex, a slide
+  # version with the OLS and RF rows removed (needs notes_present).
   # compact_layout = TRUE: first-stage F-statistic as a table row (not in the
   # notes), N and number of utilities in the notes (not as table rows), and
   # decimal-aligned figures with no gap between "(" and the standard error.
@@ -652,10 +667,40 @@ render_panel_k2 <- function(dat, outcomes, fe_specs, dict,
   # table-notes-conventions.md Rule 7 the present notes say nothing about FE
   # either -- see .claude/logs/2026-08-31-presentation-notes-tables.md).
   if (!is.null(notes_present)) {
+    if (present_n && compact_layout) notes_present <- add_n_to_present(notes_present, n_block(n_obs, n_utils)$note)
     table_lines_present <- build_table_lines(notes_present)
     out_path_present <- file.path(ROOT, "output/reg", paste0(outfile, "_present.tex"))
     writeLines(table_lines_present, out_path_present)
     cat("  k2 panel presentation table written to:", out_path_present, "\n")
+
+    # 2SLS-only presentation companion (<outfile>_2sls_present.tex): same
+    # header, 2SLS coefficient rows, and the FE / N / F-statistic rows that
+    # close panel_rf; the OLS and RF rows are dropped.
+    if (present_2sls_only) {
+      panel_iv_only <- wrap_panel(c(
+        paste0("\\begin{tabular}{", col_spec, "}"),
+        "\\toprule",
+        superheader_lines,
+        header_block,
+        "\\hline",
+        title_row("2SLS"),
+        coef_line(iv_cells, coal_lab),
+        se_line(iv_cells),
+        "\\hline",
+        fe_rows_out,
+        if (compact_layout) c(n_block(n_obs, n_utils)$rows, f_stat_row) else c(n_util_row, n_obs_row),
+        "\\bottomrule",
+        "\\end{tabular}"
+      ))
+      lines_2sls <- build_table_lines(notes_present)
+      i0 <- which(lines_2sls == "{\\setlength{\\tabcolsep}{4pt}%")
+      i1 <- which(lines_2sls == "}")[1]
+      lines_2sls <- c(lines_2sls[1:i0], panel_iv_only, lines_2sls[i1:length(lines_2sls)])
+      lines_2sls <- sub(paste0("\\label{", label, "}"), paste0("\\label{", label, "_2sls}"), lines_2sls, fixed = TRUE)
+      out_path_2sls <- file.path(ROOT, "output/reg", paste0(outfile, "_2sls_present.tex"))
+      writeLines(lines_2sls, out_path_2sls)
+      cat("  k2 2SLS-only presentation table written to:", out_path_2sls, "\n")
+    }
   }
 
   invisible(list(f_vals = f_vals, n_utils = n_utils, n_obs = n_obs,
@@ -673,7 +718,10 @@ render_coef_table_k2 <- function(rows, col_headers, superheader = NULL, colnums 
                                  n_obs, n_utils, label, title, outfile,
                                  note_text_fn, notes_present = NULL,
                                  label_w_cm = 6.5, data_w_cm = 2.5, digits = 2,
-                                 group_headers = NULL, stat_lines = NULL) {
+                                 group_headers = NULL, stat_lines = NULL,
+                                 present_n = FALSE) {
+  # present_n = TRUE: the _present.tex notes also report N when it is the same
+  # in every column (a varying N is already a table row via n_block()).
   # group_headers: list of list(label, span) drawn above the column numbers
   # with a \cmidrule under each group; stat_lines: pre-formatted rows appended
   # after the F-statistic rows.
@@ -731,6 +779,7 @@ render_coef_table_k2 <- function(rows, col_headers, superheader = NULL, colnums 
   }
   write_one(note_text_fn(extra), file.path(ROOT, "output/reg", paste0(outfile, ".tex")))
   if (!is.null(notes_present))
-    write_one(notes_present, file.path(ROOT, "output/reg", paste0(outfile, "_present.tex")))
+    write_one(if (present_n) add_n_to_present(notes_present, nb$note) else notes_present,
+              file.path(ROOT, "output/reg", paste0(outfile, "_present.tex")))
   invisible(tw)
 }
