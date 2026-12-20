@@ -198,7 +198,7 @@ render_coef_table_k2(
   title       = "First stage: effect of the instrument on the number of upstream coal mines, 1985--2005",
   outfile     = "fs_dwnstrm_minevio_ivsum_k2",
   note_text_fn = fs_notes_fn, notes_present = notes_present_panel,
-  data_w_cm   = 3
+  data_w_cm   = 3, present_n = TRUE
 )
 
 # ── 4.5 Exclusion-restriction falsification test ─────────────────────────
@@ -289,7 +289,8 @@ render_panel_k2(
   outfile    = paste0("h2_snsv_d12", SFX),
   depvar_sentence = depvar_visit_short,
   compact_layout = TRUE,
-  notes_present = notes_present_panel
+  notes_present = notes_present_panel,
+  present_n = TRUE, present_2sls_only = TRUE
 )
 
 # ── 4.7 Enforcement types ──────────────────────────────────────────────────
@@ -324,7 +325,8 @@ r47 <- render_panel_k2(
   depvar_sentence = depvar_enf_short,
   compact_layout = TRUE,
   superheader = "Enforcement",
-  notes_present = notes_present_panel
+  notes_present = notes_present_panel,
+  present_n = TRUE, present_2sls_only = TRUE
 )
 
 stopifnot(length(unique(r47$n_obs)) == 1, length(unique(r47$n_utils)) == 1)

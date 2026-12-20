@@ -83,8 +83,7 @@ cat("Panel B models
 # Concentration outcome: coefficients and SEs carry 2 significant figures and
 # are decimal-aligned within each column with fixed-width integer/fraction boxes.
 note_reg_present <- paste0(
-  "\\textit{Notes:} All specifications include utility and HUC02 $\\times$ year ",
-  "fixed effects. Standard errors clustered at the utility level. ",
+  "\\textit{Notes:} SYR2 1998--2005. Standard errors clustered at the utility level. ",
   "*** p$<$0.01, ** p$<$0.05, * p$<$0.1."
 )
 note_reg <- paste0(

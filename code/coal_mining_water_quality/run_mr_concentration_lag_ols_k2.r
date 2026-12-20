@@ -150,7 +150,7 @@ if (!is.null(fwd) && !is.null(fwd6mon)) {
     title       = "Nitrate MR violations following a reading above 50\\% of the MCL",
     outfile     = "mr_concentration_lag_ols_k2",
     note_text_fn = note_k2_fn, notes_present = note_k2_present,
-    label_w_cm  = 5, data_w_cm = 2.5
+    label_w_cm  = 5, data_w_cm = 2.5, present_n = TRUE
   )
   for (f in c("mr_concentration_lag_ols_k2.tex", "mr_concentration_lag_ols_k2_present.tex")) {
     p <- file.path(ROOT, "output/reg", f)
