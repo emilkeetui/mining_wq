@@ -169,26 +169,6 @@ citestyle=bwl-FU
 \end{columns}
 \end{frame}
 
-\begin{frame}{Reducing under-reporting}
-\begin{columns}[T]
-\begin{column}{0.5\textwidth}
-\begin{itemize}
-\item Penalties for under-reporting
-        \item Inspections
-        \begin{itemize}
-            \item Higher penalty for a discovered hidden violation
-        \end{itemize}
-    \end{itemize}
-\end{column}
-\begin{column}{0.48\textwidth}
-\includegraphics[width=\textwidth]{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/self report punishments.png}
-\figcaption{Jay Clayton, US attorney for the Southern District of New York: ‘If you don’t report and we find it, we’re going to kill you’ \copyright Ted Shaffrey/AP}
-
-\end{column}
-\end{columns}
-Depends on cause of under-reporting: concealing violations or costs
-\end{frame}
-
 \begin{frame}{Inducing self-reporting}
 \begin{itemize}
 \item Penalties for under-reporting
@@ -400,7 +380,7 @@ Depends on cause of under-reporting: concealing violations or costs
 \]\par}
 \smallskip
 \presreg[max width=\textwidth, max totalheight=0.50\textheight]{6yr_huc02fe_inorg_ravalli_2005_annprod_ab}
-\takeaway{\textbf{Increase without exceeding the MCL violation} \backuplink{concsum}{concentrations}}
+\takeaway{\textbf{Increase without exceeding the MCL violation} \backuplink{concsum}{summary stats}}
 
     \begin{center}
     \begin{beamercolorbox}[sep=10pt,center,rounded=true,shadow=true]{block body}
@@ -464,12 +444,12 @@ Second stage:
 \end{itemize}
     \begin{center}
     \begin{beamercolorbox}[sep=10pt,center,rounded=true,shadow=true]{block body}
-    $\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ $\uparrow$ self-reporting costs $\rightarrow$ $\uparrow$ MR
+    $\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ $\downarrow$ self-reporting
     \end{beamercolorbox}
     \end{center}
 \end{frame}
 % ---------------------------------------------------------------- 26
-\begin{frame}{$\uparrow$ mining $\rightarrow$ $\downarrow$ self-reporting}
+\begin{frame}{$\uparrow$ upstream mining $\rightarrow$ $\downarrow$ self-reporting}
 \presreg{2sls_dwnstrm_minevio_mr_ivsum_binvio_k2}
 \takeaway{\begin{itemize}
     \item MR base rates of 5.7\% (nitrate), 3.7\% (arsenic), and 4.3\% (IOC). 
