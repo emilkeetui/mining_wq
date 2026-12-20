@@ -27,3 +27,8 @@ Plan: ~/.claude/plans/enforcement-table-with-mean-costs.md
 ## Open Questions
 - Penalties row uses penalty + cost to comply (MR $32,385, MCL $37,995); penalty only would be $2,293 / $4,577.
 - Court action MCL mean ($135.9M) is dominated by the NYC decree.
+
+## Follow-up: informal rows (user request)
+- No data separates formal vs informal costs: informal "administrative orders" are show-cause hearings / proposed AOs (SFN, EF!, EFN); informal "court action" is mostly state default judgments (SFS: 47 actions, 19 CWS, NC/WI), hook-up bans, injunctions. ECHO has zero PWS default orders; SDWIS has no dollar fields.
+- User chose option 2: informal court action = federal consent decree penalty only, excluding NYC Croton (MR $63,756, MCL $65,930), footnote c. Informal administrative orders = "--". Removed "same cost for formal and informal" from the note.
+- Slide 13 recompiled and checked; fits. New overfull vbox (70pt) at talk line 361 is the Model slide from the Overleaf edit, not this table.

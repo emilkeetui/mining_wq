@@ -61,20 +61,34 @@ echo_mean <- function(act, hb) fec_pos[action == act & health_based == hb, mean(
 cpi <- fread("clean_data/cpi_u_annual.csv")
 pn_mean <- 329.08 * cpi[year == 2005, cpi_u] / cpi[year == 2000, cpi_u]  # 65 FR 25982, 2000 $
 
-# group index -> list(mr, mcl, src); src "a" = ECHO, "b" = EPA estimate
-cost_map <- list(
-  "2" = list(mr = pn_mean, mcl = pn_mean, src = "b"),
+# Stand-in for informal court action (mostly state default judgments, which carry
+# no recorded amounts): federal consent decree penalty only, excluding the NYC
+# filtration decree, whose scale is unlike a small-system default judgment
+jdc_pen <- fec[action == "Judicial consent decree" & CASE_NUMBER != "02-1997-0043" &
+                 !is.na(health_based) & fed_penalty_2005 > 0]
+proxy_mean <- function(hb) jdc_pen[health_based == hb, mean(fed_penalty_2005)]
+
+# group index -> list(mr, mcl, src), separately by panel;
+# src "a" = ECHO, "b" = EPA estimate, "c" = federal stand-in for an informal action.
+# Informal administrative orders (show-cause hearings, proposed orders) get no cost.
+pn_cost <- list(mr = pn_mean, mcl = pn_mean, src = "b")
+cost_map_formal <- list(
+  "2" = pn_cost,
   "6" = list(mr = echo_mean("Administrative compliance order", FALSE),
              mcl = echo_mean("Administrative compliance order", TRUE), src = "a"),
   "7" = list(mr = echo_mean("Administrative penalty order", FALSE),
              mcl = echo_mean("Administrative penalty order", TRUE), src = "a"),
   "8" = list(mr = echo_mean("Judicial consent decree", FALSE),
              mcl = echo_mean("Judicial consent decree", TRUE), src = "a"))
+cost_map_informal <- list(
+  "2" = pn_cost,
+  "8" = list(mr = proxy_mean(FALSE), mcl = proxy_mean(TRUE), src = "c"))
 
 # ── 3. Sanity checks against known values ────────────────────────────────────
-stopifnot(round(cost_map[["6"]]$mr) == 18388, round(cost_map[["6"]]$mcl) == 103706,
-          round(cost_map[["7"]]$mr) == 32385, round(cost_map[["7"]]$mcl) == 37995,
-          round(cost_map[["8"]]$mr) == 70051, round(cost_map[["8"]]$mcl) == 135950192,
+stopifnot(round(cost_map_formal[["6"]]$mr) == 18388, round(cost_map_formal[["6"]]$mcl) == 103706,
+          round(cost_map_formal[["7"]]$mr) == 32385, round(cost_map_formal[["7"]]$mcl) == 37995,
+          round(cost_map_formal[["8"]]$mr) == 70051, round(cost_map_formal[["8"]]$mcl) == 135950192,
+          round(cost_map_informal[["8"]]$mr) == 63756, round(cost_map_informal[["8"]]$mcl) == 65930,
           round(pn_mean) == 373)
 stopifnot(round(rate("f_any", "MR"), 1) == 70.5,      round(rate("f_any", "MCL"), 1) == 82.0,
           round(rate("f_formal", "MR"), 1) == 10.9,   round(rate("f_formal", "MCL"), 1) == 18.2,
@@ -83,19 +97,19 @@ cat("Sanity checks passed (cost means and shares match expected values)\n")
 
 # ── 4. Rows ──────────────────────────────────────────────────────────────────
 pct_digits <- 1
-mk_row <- function(label, flag, idx = NA, bold = FALSE, indent = FALSE)
-  list(label = label, flag = flag, idx = idx, bold = bold, indent = indent,
+mk_row <- function(label, flag, idx = NA, cmap = NULL, bold = FALSE, indent = FALSE)
+  list(label = label, flag = flag, idx = idx, cmap = cmap, bold = bold, indent = indent,
        mr = rate(flag, "MR"), mcl = rate(flag, "MCL"))
-sub_rows <- function(cols) {
+sub_rows <- function(cols, cmap) {
   rs <- lapply(seq_along(group_levels), function(i)
-    mk_row(group_levels[i], cols[i], idx = i, indent = TRUE))
+    mk_row(group_levels[i], cols[i], idx = i, cmap = cmap, indent = TRUE))
   Filter(function(r) max(round(r$mr, pct_digits), round(r$mcl, pct_digits)) > 0, rs)
 }
 row_any      <- mk_row("Any enforcement",      "f_any",      bold = TRUE)
 row_formal   <- mk_row("Formal enforcement",   "f_formal",   bold = TRUE)
 row_informal <- mk_row("Informal enforcement", "f_informal", bold = TRUE)
-rows_formal   <- sub_rows(grp_cols_f)
-rows_informal <- sub_rows(grp_cols_i)
+rows_formal   <- sub_rows(grp_cols_f, cost_map_formal)
+rows_informal <- sub_rows(grp_cols_i, cost_map_informal)
 
 # ── 5. LaTeX ─────────────────────────────────────────────────────────────────
 fn <- function(x) format(as.integer(x), big.mark = ",")
@@ -108,7 +122,7 @@ fr <- function(x) {
 dash <- "\\multicolumn{1}{c}{--}"
 mean_cell <- function(r, which) {
   if (is.na(r$idx)) return("")                       # total rows: no mean
-  cm <- cost_map[[as.character(r$idx)]]
+  cm <- r$cmap[[as.character(r$idx)]]
   if (is.null(cm)) return(dash)                      # no dollar amount in ECHO or EPA estimates
   paste0(formatC(round(cm[[which]]), format = "d", big.mark = ","), "$^{", cm$src, "}$")
 }
@@ -143,7 +157,8 @@ body <- c(
 
 legend_short <- paste0(
   "Mean is the average cost in 2005 dollars of an action with a positive amount; -- means no cost is available. ",
-  "$^{a}$ ECHO federal enforcement cases. $^{b}$ EPA rule estimate.")
+  "$^{a}$ ECHO federal enforcement cases. $^{b}$ EPA rule estimate. ",
+  "$^{c}$ Federal consent decree penalty as a stand-in; no costs are recorded for state default judgments.")
 note <- paste0(
   "\\textit{Notes:} All community water systems in the United States, 1985--2005, all contaminants. ",
   "A utility-year is an MR (MCL) violation year if the utility had at least one monitoring and ",
@@ -153,7 +168,7 @@ note <- paste0(
   "follow the EPA classification of each enforcement action, and any enforcement is a utility-year ",
   "with either. Rows may overlap, because one utility-year can receive several action types. ",
   "Mean is the average cost, in 2005 dollars, of an action of that type with a positive amount, ",
-  "shown separately for MR and MCL cases; the same cost applies to the formal and informal rows of a type. ",
+  "shown separately for MR and MCL cases. ",
   "$^{a}$ Federal civil cases against public water systems settled in federal fiscal years 1985--2005, ",
   "from EPA's ECHO enforcement case data: administrative orders are the compliance cost ",
   "of administrative compliance orders, penalties are the penalty plus compliance cost of ",
@@ -161,7 +176,11 @@ note <- paste0(
   "consent decrees. Cases are classified as MCL if they cite a health-based violation, and a ",
   "consent decree over a failure to filter a surface water supply is classified as MCL. ",
   "$^{b}$ EPA estimate of the cost per system with a violation of public notification. ",
-  "-- indicates that no cost is available. ",
+  "$^{c}$ Informal court actions are mostly state default judgments, for which no amounts are ",
+  "recorded; the mean shown is the penalty alone in the federal consent decrees above, excluding one ",
+  "filtration consent decree against a large city system. ",
+  "Informal administrative orders are show-cause hearings and proposed orders, which carry no cost ",
+  "to comply of their own. -- indicates that no cost is available. ",
   "State enforcement actions are not recorded with costs. ",
   "Notices of violation include reminder notices. Court action covers civil and criminal cases, ",
   "consent decrees, judgments, and injunctions. No action taken records intentional no-action, ",
