@@ -32,3 +32,4 @@ Plan: ~/.claude/plans/enforcement-table-with-mean-costs.md
 - No data separates formal vs informal costs: informal "administrative orders" are show-cause hearings / proposed AOs (SFN, EF!, EFN); informal "court action" is mostly state default judgments (SFS: 47 actions, 19 CWS, NC/WI), hook-up bans, injunctions. ECHO has zero PWS default orders; SDWIS has no dollar fields.
 - User chose option 2: informal court action = federal consent decree penalty only, excluding NYC Croton (MR $63,756, MCL $65,930), footnote c. Informal administrative orders = "--". Removed "same cost for formal and informal" from the note.
 - Slide 13 recompiled and checked; fits. New overfull vbox (70pt) at talk line 361 is the Model slide from the Overleaf edit, not this table.
+- Header Mean -> Mean (2005 $); dropped 'Mean is the average cost...' clause from slide legend (user request). Full-table note sentence defining Mean kept.

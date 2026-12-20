@@ -142,7 +142,7 @@ body <- c(
   "\\toprule",
   " & \\multicolumn{2}{c}{\\textbf{MR violations}} & \\multicolumn{2}{c}{\\textbf{MCL violations}} \\\\",
   "\\cmidrule(lr){2-3} \\cmidrule(lr){4-5}",
-  " & \\multicolumn{1}{c}{\\textbf{\\%}} & \\multicolumn{1}{c}{\\textbf{Mean}} & \\multicolumn{1}{c}{\\textbf{\\%}} & \\multicolumn{1}{c}{\\textbf{Mean}} \\\\",
+  " & \\multicolumn{1}{c}{\\textbf{\\%}} & \\multicolumn{1}{c}{\\textbf{Mean (2005 \\$)}} & \\multicolumn{1}{c}{\\textbf{\\%}} & \\multicolumn{1}{c}{\\textbf{Mean (2005 \\$)}} \\\\",
   "\\midrule",
   make_row(row_any),
   "\\midrule",
@@ -156,7 +156,7 @@ body <- c(
 )
 
 legend_short <- paste0(
-  "Mean is the average cost in 2005 dollars of an action with a positive amount; -- means no cost is available. ",
+  "-- means no cost is available. ",
   "$^{a}$ ECHO federal enforcement cases. $^{b}$ EPA rule estimate. ",
   "$^{c}$ Federal consent decree penalty as a stand-in; no costs are recorded for state default judgments.")
 note <- paste0(
