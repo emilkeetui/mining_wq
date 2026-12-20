@@ -212,7 +212,13 @@ Depends on cause of under-reporting: concealing violations or costs
 
     \begin{center}
     \begin{beamercolorbox}[sep=10pt,center,rounded=true,shadow=true]{block body}
-    \large Can we distinguish the cause: concealment or reporting costs?
+    \large Are self-reporting costs or concealment the cause?
+    \end{beamercolorbox}
+    \end{center}
+
+    \begin{center}
+    \begin{beamercolorbox}[sep=10pt,center,rounded=true,shadow=true]{block body}
+    \large Application: US drinking water utilities self-reporting pollution
     \end{beamercolorbox}
     \end{center}
 \end{frame}
@@ -229,15 +235,11 @@ Depends on cause of under-reporting: concealing violations or costs
             \item Self-reporting is costly \parencite{oleckno1982national}
         \end{itemize}
         \item Upstream coal mining as an exogenous source of water pollution.
-        \begin{itemize}
-            \item Increases the likelihood of violation (incentive to conceal)
-            \item Increases the costs of self-reporting
-        \end{itemize}
         \item Instrumenting changes in coal production based on coal sulfur \%.
     \end{itemize}
-        \begin{center}
+    \begin{center}
     \begin{beamercolorbox}[sep=10pt,center,rounded=true,shadow=true]{block body}
-    $\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ $\uparrow$ self-reporting costs \& $\uparrow$ violation likelihood
+    $\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ $\uparrow$ self-reporting costs + $\uparrow$ violation likelihood $\rightarrow$ $\downarrow$ self-reporting
     \end{beamercolorbox}
     \end{center}
 \end{frame}
@@ -281,7 +283,7 @@ Depends on cause of under-reporting: concealing violations or costs
         \item Public or privately run
         \item Treat surface or groundwater, or purchasing from another utility
         \item Supply drinking water to 85\% of US households
-        \item Minimum water quality is regulated by the USEPA with authority from the Safe Drinking Water Act (SDWA)
+        \item Minimum water quality is regulated and enforced by the USEPA with authority from the Safe Drinking Water Act (SDWA)
         \begin{itemize}
             \item 83 unique pollutants (1985-2005) must be below Maximum Contaminant Level (``MCL'')
         \end{itemize}
@@ -291,7 +293,7 @@ Depends on cause of under-reporting: concealing violations or costs
 \begin{frame}{Safe Drinking Water Act: self-reporting}
 
 \begin{itemize}
-    \item Known self-reporting schedule varies by pollutant
+    \item Need self-report for MCL
     \item e.g. Nitrate self-report
     \begin{itemize}
         \item \textbf{Baseline}: once a year, send one sample from every intake to lab
@@ -308,30 +310,22 @@ Depends on cause of under-reporting: concealing violations or costs
 
 \begin{frame}{Safe Drinking Water Act: enforcement and penalties}
 \begin{itemize}
-    \item Need self-report for MCL
     \item No self-report $\rightarrow$ monitoring and reporting (``MR'') violation
 \end{itemize}
 \pressum{enforcement_mr_mcl_national_costs}
 \end{frame}
 
-\begin{frame}{What enforcement costs a utility (2005 \$)}
-\begin{itemize}
-    \item Penalties are rare and small: median administrative penalty \$1,193; statutory maximum \$25,000 per day of violation \parencite{sdwa1986}.
-    \item An MCL order means new treatment: \$104,000 to comply on average, \$60,000 per system per year for arsenic. An MR order costs \$18,000.
-    \item Public notification costs \$373 to send, but disclosure cut violations 30--44\% \parencite{bennear2008impacts}: its real cost is reputational.
-\end{itemize}
-\end{frame}
-
 \begin{frame}{Model: to self-report or not}
 \begin{itemize}
-\item A utility chooses a level of negligence $a$
+\item A utility chooses negligence $a$
 \item Self-reporting costs $c$
-\item Probability of a self-report revealing an MCL violation is $q(a)$
-\item Penalties: 
+\item Probability self-report reveals MCL violation $q(a)$
+\item Enforcement/penalties: 
 \begin{itemize}
-    \item $r$ for an MCL
-    \item $t$ for an MR
-    \item $s>r$ if an inspection, occurring with a probability $p$, uncovers a violation.
+    \item $r$ for an MCL violation
+    \item $s>r$ if an inspection, occurring with a probability $p$, uncovers MCL violation
+    \item $t$ for an MR violation
+\end{itemize}
 \end{itemize}
 
 	\begin{align*}
@@ -339,25 +333,31 @@ Depends on cause of under-reporting: concealing violations or costs
 		\text{under-report:} \quad & t + p\left[q(a)\,s\right]
 	\end{align*}
 
-    \begin{itemize}
-        \item If under-reporting we can expect:
-        \begin{itemize}
-            \item Inspections
-            \item s (large type) penalties if concealing
-            \item t (small type) penalties if not concealing
-        \end{itemize}\
-        \item If not concealing then cost driving under-reporting
-    \end{itemize}
+\end{frame}
+
+\begin{frame}{Model: concealment or cost?}
 
 \[
 \underbrace{c + q(a)\,r}_{\text{report}} \;\lessgtr\; \underbrace{t + p\,q(a)\,s}_{\text{under-report}}
 \;\Longrightarrow\;
 \text{report iff } c \le \hat c \equiv t - (r-ps)\,q(a).
 \]
-\begin{itemize}
-    \item A system with $q=0$ still stops reporting once $c > t$.
-\end{itemize}
-\end{itemize}
+
+        \begin{itemize}
+        \item A system with no MCL violation ($q=0$) stops reporting once $c > t$.
+        \end{itemize}
+
+    \begin{center}
+    \begin{beamercolorbox}[sep=10pt,center,rounded=true,shadow=true]{block body}
+    \begin{flushleft}
+        \normalsize Under-reporting to conceal: $s$ (large type) penalties and inspections ($p$)    
+
+
+    
+        Under-reporting due to self-reporting costs: $t$ (small type) penalties and inspections ($p$)
+    \end{flushleft}
+    \end{beamercolorbox}
+    \end{center}
 \end{frame}
 
 % ---------------------------------------------------------------- 13
@@ -381,7 +381,7 @@ Depends on cause of under-reporting: concealing violations or costs
 \end{frame}
 
 % ---------------------------------------------------------------- 23
-\begin{frame}{Map of where utilities in the sample are located}
+\begin{frame}{Map of sample utilities}
 \presfig[0.80\textheight]{map_k2_sample_utilities.png}
 \end{frame}
 
@@ -392,15 +392,20 @@ Depends on cause of under-reporting: concealing violations or costs
 % ================================================================
 
 % ---------------------------------------------------------------- 21
-\begin{frame}{Coal mining raises pollution at downstream utilities}
+\begin{frame}{\textbf{$\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution}}
 {\small
 \[
 \textit{Pol}_{cht}= \beta\cdot\text{UpstreamCoalProd}_{ct} + \rho_c + \text{MajorRiverBasin}_h\cdot\tau_t + \epsilon_{cht}
 \]\par}
-{\footnotesize ${Pol}_{cht}$ mean annual pollution at utility; SYR2 1998--2005  \backuplink{balancetest}{balance test}\par}
 \smallskip
 \presreg[max width=\textwidth, max totalheight=0.50\textheight]{6yr_huc02fe_inorg_ravalli_2005_annprod_ab}
-\takeaway{Arsenic $+$0.0034 mg/L (1.2$\times$ mean), nitrate $+$0.075 mg/L (10\% of mean). \backuplink{concsum}{concentrations}}
+\takeaway{\textbf{Increase without exceeding the MCL violation} \backuplink{concsum}{concentrations}}
+
+    \begin{center}
+    \begin{beamercolorbox}[sep=10pt,center,rounded=true,shadow=true]{block body}
+    $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ $\uparrow$ self-reporting costs + \sout{$\uparrow$ violation likelihood}  
+    \end{beamercolorbox}
+    \end{center}
 \end{frame}
 
 % ---------------------------------------------------------------- 22
@@ -408,23 +413,26 @@ Depends on cause of under-reporting: concealing violations or costs
 \begin{itemize}\small
 \item Mines and utilities are not randomly located:
 \begin{itemize}
-    \item Regulator protect vulnerable utilities (OVB)
-    \item Heavily water polluting coal mines shutdown (reverse causality)
+    \item Regulator prevents mines upstream of vulnerable utilities (OVB)
+    \item Utilities detecting high pollution shutdown upstream coal mines (reverse causality)
 \end{itemize}
-\item Changes in coal production that are as good as random from utility management \textcite{stratford2015coalprod}
-\item 1990 Clean Air Act amendments or the Acid Rain Program (ARP) cap SO$_2$ from power plants; Phase I deadline \textbf{1995}.
-\item Power plants (90\% of demand) switched to low sulfur coal ($<$2\% sulfur) \parencite{lattanzio2022clean}.
+\item 1990 Acid Rain Program (ARP) capped SO$_2$ from power plants; Phase I deadline 1995.
+\item Power plants (90\% of coal demand) switched to low sulfur coal ($<$2\% sulfur) \parencite{lattanzio2022clean}.
+\item As good as random changes in coal production \parencite{stratford2015coalprod}
 
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Coal production and sulfur content}
+\begin{frame}{$\downarrow$ coal sulfur $\rightarrow$ $\uparrow$ mining}
 \presfig[0.70\textheight]{map_east_prod_sulfur_inset.png}
 \takeaway{\backuplink{sulfurscatter}{coal sulfur by number of mines}}
 \end{frame}
 % ---------------------------------------------------------------- 24
-\begin{frame}{IV: The ARP on coal production}
-{\small
+
+
+% ---------------------------------------------------------------- 25
+\begin{frame}{\textbf{$\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining}}
+
 First stage:
 \begin{equation*}
 \begin{split}
@@ -432,6 +440,15 @@ First stage:
 &\quad + \alpha_2(\text{Post1995}_t \times \text{UpstreamSulfur\%}_c) + S_s \times Y_t + C_c + \nu_{ct}
 \end{split}
 \end{equation*}
+
+\presreg[width=0.75\textwidth]{fs_dwnstrm_minevio_ivsum_k2}
+\takeaway{1 percentage point more upstream sulfur $\rightarrow$ 0.49 fewer upstream mines after 1995. \backuplink{fsresid}{residualized first stage}}
+
+\end{frame}
+
+\begin{frame}{IV: The ARP on coal production}
+{\small
+
 Second stage:
 \begin{equation*}
 \begin{split}
@@ -441,45 +458,56 @@ Second stage:
 \end{equation*}
 \par}
 \begin{itemize}\small
-    \item Outcome: 1 if the utility had an MR or MCL violation, a regulator visit, or enforcement during the year
-    \item The ARP was a national clean-air law, unrelated drinking water utilities. \backuplink{ivvalidity}{instrument validity}
+    \item Outcome: 1 if utility had MR/MCL, regulator visit, or enforcement in year $t$.
+    \item The ARP was a national clean-air law, unrelated to drinking water utilities. \backuplink{ivvalidity}{instrument validity}
 \end{itemize}
     \begin{center}
     \begin{beamercolorbox}[sep=10pt,center,rounded=true,shadow=true]{block body}
-    $\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ $\uparrow$ self-reporting costs \& $\uparrow$ violation likelihood $\rightarrow$ ? MR
+    $\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ $\uparrow$ self-reporting costs $\rightarrow$ $\uparrow$ MR
     \end{beamercolorbox}
     \end{center}
 \end{frame}
-
-% ---------------------------------------------------------------- 25
-\begin{frame}{First stage: high-sulfur watersheds lost their mines after 1995}
-\presreg[width=0.75\textwidth]{fs_dwnstrm_minevio_ivsum_k2}
-\takeaway{1 percentage point more upstream sulfur $\rightarrow$ 0.49 fewer upstream mines after 1995 ($F = 49.2$, above the 23.1 critical value of \textcite{montielolea2013robust}). \backuplink{fsresid}{residualized first stage}}
-\end{frame}
-
 % ---------------------------------------------------------------- 26
-\begin{frame}{Mining makes utilities stop self-reporting}
+\begin{frame}{$\uparrow$ mining $\rightarrow$ $\downarrow$ self-reporting}
 \presreg{2sls_dwnstrm_minevio_mr_ivsum_binvio_k2}
 \takeaway{\begin{itemize}
-    \item Base rates of 5.7\% (nitrate), 3.7\% (arsenic), and 4.3\% (IOC). 
+    \item MR base rates of 5.7\% (nitrate), 3.7\% (arsenic), and 4.3\% (IOC). 
     \item MCL violations do not rise. \backuplink{mcl}{MCL}
-    \item \textbf{At this stage cannot distinguish MR motivations.}
 \end{itemize}
  \backuplink{armr}{weak-IV-robust} \backuplink{ringmr}{alt upstream distances}}
 \end{frame}
 
 % ---------------------------------------------------------------- 27
-\begin{frame}{Reporting cost, not concealment}
+\begin{frame}{$\uparrow$ self-reporting costs $\rightarrow$ $\downarrow$ self-reporting}
 \begin{itemize}\small
-    \item Nitrate: if nitrate = 50\% of MCL testing increases from annual to quarterly.
-    \item No water quality violation, only increase in reporting costs.
+    \item Nitrate: if nitrate $\geq$ 50\% of MCL testing increases from annual to quarterly.
+    \item if 50\% of MCL $\leq$ nitrate $<$ MCL, violation likelihood $= 0$.
 \end{itemize}
 \presreg[max width=0.75\textwidth]{mr_concentration_lag_ols_k2}
-\takeaway{Descriptive, read the sign, not the magnitude.}
+
+    \begin{center}
+    \begin{beamercolorbox}[sep=10pt,center,rounded=true,shadow=true]{block body}
+    $\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ $\uparrow$ self-reporting costs $\rightarrow$ $\downarrow$ self-reporting 
+    \end{beamercolorbox}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Distinguishing between self-reporting costs and concealment}
+    \begin{center}
+    \begin{beamercolorbox}[sep=10pt,center,rounded=true,shadow=true]{block body}
+    \begin{flushleft}
+        \normalsize Under-reporting to conceal: inspections ($p$) and $s$ (large type) penalties     
+
+
+    
+        Under-reporting due to self-reporting costs: inspections ($p$) and $t$ (small type) penalties 
+    \end{flushleft}
+    \end{beamercolorbox}
+    \end{center}
 \end{frame}
 
 % ---------------------------------------------------------------- 28
-\begin{frame}{Missing information induce more inspections}
+\begin{frame}{Under-reporting increases inspections}
 \presreg{h2_snsv_d12_k2}
 \takeaway{\begin{itemize}
     \item Inspection 3.4\% base rate.
@@ -488,7 +516,7 @@ Second stage:
 \end{frame}
 
 % ---------------------------------------------------------------- 29
-\begin{frame}{Inspections rise, but enforcement does not}
+\begin{frame}{Under-reporting does not lead to high penalties}
 \presreg{h3_inf_formal_d12_k2}
 \takeaway{\begin{itemize}
     \item Base rates: informal enforcement 18.2\%, formal 3.0\%. 
@@ -502,14 +530,17 @@ Second stage:
     \item \textbf{Findings}
     \begin{itemize}
         \item Coal mining increases pollution at downstream utilities.
-        \item One more upstream mine raises under-reporting by 3 to 4 pp due to the cost of reporting, not hiding violations.
-        \item Regulators inspect under-reporting utilities more, but do not enforce more: not reporting is cheap.
+        \item A mine raises under-reporting by 3-4 pp due to the cost of reporting.
+        \item Inspections increase at under-reporting utilities, but not enforcement.
     \end{itemize}
     \item \textbf{Implications}
     \begin{itemize}
-        \item Rules that require more testing as risk rises raise reporting costs exactly where risk is highest. Penalties for not reporting must rise with that burden, or reporting falls.
-        \item Lowering the cost of reporting, e.g.\ regulator-run continuous monitoring, may increase reporting without raising penalties.
-        \item A gap in self-reported data is not, on its own, evidence of a hidden violation.
+        \item Rules increasing testing as pollution rises reduce reporting where pollution is increasing. 
+        \item Reduce under-reporting by:
+        \begin{itemize}
+            \item Increasing penalties for under-reporting
+            \item Lowering the cost of reporting
+        \end{itemize}
         \item The same trade-off applies to any self-reporting regime: energy (FERC), financial reporting (SOX), health data (HIPAA), and taxes.
     \end{itemize}
 \end{itemize}
