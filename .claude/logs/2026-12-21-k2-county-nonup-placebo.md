@@ -1,0 +1,21 @@
+# Session: 2026-12-21 — k2 county non-upstream mines exogeneity placebo
+
+## Objective
+Test whether Post-1995 x upstream sulfur affects outcomes only via upstream mines, by adding coal mines in intake counties that are not upstream (shared local-economy channel, no water channel).
+
+## Changes Made
+- build_county_nonup_instruments.py (new): county<->HUC12 overlay (>=1% area), county sulfur, per PWSID-year C set for excl = k2 / allup. Outputs: clean_data/county_huc12_overlay.parquet, huc_sulfur_county.parquet, cws_data/county_nonup_instruments.parquet (24,998 rows; 666 PWSIDs). Sulfur cross-check vs huc_sulfur_extended: max diff 0.
+- k2_common.r: f_clustered() got `instr` argument (default unchanged); render_panel_k2 passes instr_str. Main F still 49.20.
+- run_k2_county_tables.r (new): 36 .tex (18 + _present) in output/reg/*_k2cnty2 / *_k2cntyall.
+
+## Design Decisions / Corrections
+- First python edit of f_clustered missed the hard-coded coef lookups (CRLF); alone-spec F was NA. Fixed, reran.
+
+## Results
+- Anchor gate passed (565 / 10,641). Alone first stage F 26.0 (k2) / 27.6 (allup), sign negative as expected.
+- Alone 2SLS county coef: positive and significant in MR columns (e.g. inorg. MR 1.16 (0.39) util+yr; 0.84 (0.48) st x yr), 11/23 columns p<0.10 (k2), 9/23 (allup). Not null.
+- Joint: corr(z_up, z_cnty)=0.95 (partial 0.88 after FE), SW F ~0.1 -> weak; joint coefs have SEs 10-100x larger, none significant. Joint is uninformative.
+- Interpretation: county sulfur is ~0.92 correlated with upstream sulfur, so the alone spec likely proxies the upstream effect rather than testing exclusion. Needs user decision.
+
+## Open Questions
+- Alternative: partial out upstream sulfur / use county-only (non-overlapping) sulfur variation, or a pre-1995 timing placebo.

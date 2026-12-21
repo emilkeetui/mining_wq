@@ -1,0 +1,49 @@
+\begin{table}[htbp]
+\centering
+\begin{minipage}{\linewidth}
+\caption{\label{tab:2sls_dwnstrm_minevio_mr_ivsum_binvio_k2cntyall_alone} Effect of county coal mines outside upstream watersheds on inorganic chemical violations at utilities}
+\end{minipage}
+\small
+{\setlength{\tabcolsep}{4pt}%
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{p{5.5cm}>{\raggedleft\arraybackslash}p{1.75cm}>{\raggedleft\arraybackslash}p{1.75cm}>{\raggedleft\arraybackslash}p{1.75cm}>{\raggedleft\arraybackslash}p{1.75cm}>{\raggedleft\arraybackslash}p{1.75cm}>{\raggedleft\arraybackslash}p{1.75cm}}
+\toprule
+ & \multicolumn{6}{c}{Monitoring and reporting (MR) violation} \\
+ & \multicolumn{2}{c}{Nitrates} & \multicolumn{2}{c}{Arsenic} & \multicolumn{2}{c}{Inorganic chemicals} \\
+ & \multicolumn{1}{>{\centering\arraybackslash}p{1.75cm}}{(1)} & \multicolumn{1}{>{\centering\arraybackslash}p{1.75cm}}{(2)} & \multicolumn{1}{>{\centering\arraybackslash}p{1.75cm}}{(3)} & \multicolumn{1}{>{\centering\arraybackslash}p{1.75cm}}{(4)} & \multicolumn{1}{>{\centering\arraybackslash}p{1.75cm}}{(5)} & \multicolumn{1}{>{\centering\arraybackslash}p{1.75cm}}{(6)} \\
+\hline
+\multicolumn{7}{l}{OLS} \\
+County coal mines outside upstream watersheds (sum) & 0.30$^{***}$ & 0.31$^{***}$ & 0.31$^{***}$ & 0.30$^{***}$ & 0.29$^{***}$ & 0.26$^{**\phantom{*}}$ \\
+ & \makebox[0pt][r]{(}0.11\makebox[0pt][l]{)}\phantom{$^{***}$} & \makebox[0pt][r]{(}0.12\makebox[0pt][l]{)}\phantom{$^{***}$} & \makebox[0pt][r]{(}0.10\makebox[0pt][l]{)}\phantom{$^{***}$} & \makebox[0pt][r]{(}0.11\makebox[0pt][l]{)}\phantom{$^{***}$} & \makebox[0pt][r]{(}0.10\makebox[0pt][l]{)}\phantom{$^{***}$} & \makebox[0pt][r]{(}0.11\makebox[0pt][l]{)}\phantom{$^{***}$} \\
+\end{tabular}
+\end{adjustbox}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{p{5.5cm}>{\raggedleft\arraybackslash}p{1.75cm}>{\raggedleft\arraybackslash}p{1.75cm}>{\raggedleft\arraybackslash}p{1.75cm}>{\raggedleft\arraybackslash}p{1.75cm}>{\raggedleft\arraybackslash}p{1.75cm}>{\raggedleft\arraybackslash}p{1.75cm}}
+\hline
+\multicolumn{7}{l}{2SLS} \\
+County coal mines outside upstream watersheds (sum) & 1.29$^{***}$ & 1.19$^{**\phantom{*}}$ & 1.21$^{***}$ & 1.06$^{**\phantom{*}}$ & 1.17$^{***}$ & 0.88$^{*\phantom{*}\phantom{*}}$ \\
+ & \makebox[0pt][r]{(}0.41\makebox[0pt][l]{)}\phantom{$^{***}$} & \makebox[0pt][r]{(}0.51\makebox[0pt][l]{)}\phantom{$^{***}$} & \makebox[0pt][r]{(}0.37\makebox[0pt][l]{)}\phantom{$^{***}$} & \makebox[0pt][r]{(}0.45\makebox[0pt][l]{)}\phantom{$^{***}$} & \makebox[0pt][r]{(}0.38\makebox[0pt][l]{)}\phantom{$^{***}$} & \makebox[0pt][r]{(}0.47\makebox[0pt][l]{)}\phantom{$^{***}$} \\
+\end{tabular}
+\end{adjustbox}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{p{5.5cm}>{\raggedleft\arraybackslash}p{1.75cm}>{\raggedleft\arraybackslash}p{1.75cm}>{\raggedleft\arraybackslash}p{1.75cm}>{\raggedleft\arraybackslash}p{1.75cm}>{\raggedleft\arraybackslash}p{1.75cm}>{\raggedleft\arraybackslash}p{1.75cm}}
+\hline
+\multicolumn{7}{l}{RF} \\
+Post-1995 $\times$ County sulfur \% outside upstream watersheds & \makebox[0pt][r]{-}2.16$^{***}$ & \makebox[0pt][r]{-}2.13$^{**\phantom{*}}$ & \makebox[0pt][r]{-}2.01$^{***}$ & \makebox[0pt][r]{-}1.90$^{**\phantom{*}}$ & \makebox[0pt][r]{-}1.95$^{***}$ & \makebox[0pt][r]{-}1.58$^{**\phantom{*}}$ \\
+ & \makebox[0pt][r]{(}0.65\makebox[0pt][l]{)}\phantom{$^{***}$} & \makebox[0pt][r]{(}0.84\makebox[0pt][l]{)}\phantom{$^{***}$} & \makebox[0pt][r]{(}0.59\makebox[0pt][l]{)}\phantom{$^{***}$} & \makebox[0pt][r]{(}0.75\makebox[0pt][l]{)}\phantom{$^{***}$} & \makebox[0pt][r]{(}0.62\makebox[0pt][l]{)}\phantom{$^{***}$} & \makebox[0pt][r]{(}0.80\makebox[0pt][l]{)}\phantom{$^{***}$} \\
+\hline
+Utility fixed effects & \multicolumn{1}{>{\centering\arraybackslash}p{1.75cm}}{$\checkmark$} & \multicolumn{1}{>{\centering\arraybackslash}p{1.75cm}}{$\checkmark$} & \multicolumn{1}{>{\centering\arraybackslash}p{1.75cm}}{$\checkmark$} & \multicolumn{1}{>{\centering\arraybackslash}p{1.75cm}}{$\checkmark$} & \multicolumn{1}{>{\centering\arraybackslash}p{1.75cm}}{$\checkmark$} & \multicolumn{1}{>{\centering\arraybackslash}p{1.75cm}}{$\checkmark$} \\
+Year fixed effects & \multicolumn{1}{>{\centering\arraybackslash}p{1.75cm}}{$\checkmark$} &  & \multicolumn{1}{>{\centering\arraybackslash}p{1.75cm}}{$\checkmark$} &  & \multicolumn{1}{>{\centering\arraybackslash}p{1.75cm}}{$\checkmark$} &  \\
+State $\times$ year fixed effects &  & \multicolumn{1}{>{\centering\arraybackslash}p{1.75cm}}{$\checkmark$} &  & \multicolumn{1}{>{\centering\arraybackslash}p{1.75cm}}{$\checkmark$} &  & \multicolumn{1}{>{\centering\arraybackslash}p{1.75cm}}{$\checkmark$} \\
+First-stage F-statistic & 36.07\phantom{$^{***}$} & 27.57\phantom{$^{***}$} & 36.07\phantom{$^{***}$} & 27.57\phantom{$^{***}$} & 36.07\phantom{$^{***}$} & 27.57\phantom{$^{***}$} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+}
+\begin{minipage}{\linewidth}
+\vspace{4pt}
+\footnotesize
+\raggedright
+\textit{Notes:} Standard errors clustered at the utility level. *** p$<$0.01, ** p$<$0.05, * p$<$0.1.
+\end{minipage}
+\end{table}

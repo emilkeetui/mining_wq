@@ -407,15 +407,15 @@ get_term <- function(model, term) {
 # Explicit (coef/se)^2 on post95:sulfur_mean0, exactly as
 # run_step_instrument_grid.r:88-99. `endog` is the instrumented regressor
 # (default: upstream mine count, so existing callers are unchanged).
-f_clustered <- function(dat, fe_str, endog = "num_coal_mines_linked_sum") {
+f_clustered <- function(dat, fe_str, endog = "num_coal_mines_linked_sum", instr = "post95:sulfur_mean0") {
   fs <- tryCatch(
-    fixest::feols(as.formula(paste0(endog, " ~ post95:sulfur_mean0 + num_facilities | ", fe_str)),
+    fixest::feols(as.formula(paste0(endog, " ~ ", instr, " + num_facilities | ", fe_str)),
                   data = dat, cluster = ~PWSID, warn = FALSE, notes = FALSE),
     error = function(e) NULL
   )
-  if (is.null(fs) || !("post95:sulfur_mean0" %in% names(coef(fs)))) return(NA_real_)
-  fs_coef <- coef(fs)["post95:sulfur_mean0"]
-  fs_se   <- fixest::se(fs)["post95:sulfur_mean0"]
+  if (is.null(fs) || !(instr %in% names(coef(fs)))) return(NA_real_)
+  fs_coef <- coef(fs)[instr]
+  fs_se   <- fixest::se(fs)[instr]
   round((fs_coef / fs_se)^2, 2)
 }
 
@@ -503,7 +503,7 @@ render_panel_k2 <- function(dat, outcomes, fe_specs, dict,
     ols_list[[j]] <- fixest::feols(f_ols, data = dat_y, cluster = ~PWSID, warn = FALSE, notes = FALSE)
     rf_list[[j]]  <- fixest::feols(f_rf,  data = dat_y, cluster = ~PWSID, warn = FALSE, notes = FALSE)
     iv_list[[j]]  <- fixest::feols(f_iv,  data = dat_y, cluster = ~PWSID, warn = FALSE, notes = FALSE)
-    f_vals[j]     <- f_clustered(dat_y, fe, endog = coalvar)
+    f_vals[j]     <- f_clustered(dat_y, fe, endog = coalvar, instr = instr_str)
     n_utils[j]    <- length(fixest::fixef(iv_list[[j]])$PWSID)
     n_obs[j]      <- nobs(iv_list[[j]])
   }
