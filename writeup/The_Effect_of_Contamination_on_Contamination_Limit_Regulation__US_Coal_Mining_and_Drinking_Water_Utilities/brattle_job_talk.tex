@@ -359,13 +359,15 @@ citestyle=bwl-FU
 \begin{frame}{Data}
 \vfill
 {\small
-\renewcommand{\arraystretch}{1.35}
+\renewcommand{\arraystretch}{1.0}
+% thin grey rule between data sources
+\newcommand{\datarule}{\noalign{\vskip 2pt{\color{gray!45}\hrule height 0.4pt}\vskip 2pt}}
 \begin{tabular}{@{}>{\raggedright\arraybackslash\bfseries}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.66\textwidth}@{}}
-    Violations, enforcement, visits & SDWIS/ECHO = 1 if any at utility in year \newline {\footnotesize Universe of utilities 1985--2005} \\
-    Pollution concentrations & EPA Six-Year Review round 2, 1998--2005 \newline {\footnotesize Pollutants: arsenic, nitrate, barium, selenium -- fixed MCLs} \\
-    Hydrology & NHDPlus watershed boundaries, mean 11 km between watershed centroids \\
-    Utility Intake location & confidential EPA \\
-    Mines & MSHA mine locations, EIA annual production \\
+    Violations, enforcement, visits & SDWIS/ECHO = 1 if any at utility in year \newline {\footnotesize Universe of utilities 1985--2005} \\ \datarule
+    Pollution concentrations & EPA Six-Year Review round 2, 1998--2005 \newline {\footnotesize Pollutants: arsenic, nitrate, barium, selenium -- fixed MCLs} \\ \datarule
+    Hydrology & NHDPlus watershed boundaries, mean 11 km between watershed centroids \\ \datarule
+    Utility Intake location & confidential EPA \\ \datarule
+    Mines & MSHA mine locations, EIA annual production \\ \datarule
     Coal sulfur \% & USGS COALQUAL mean within 20 km of watershed \\
 \end{tabular}
 \par}
@@ -470,9 +472,9 @@ Second stage:
 \begin{frame}{$\uparrow$ self-reporting costs $\rightarrow$ $\downarrow$ self-reporting}
 \begin{center}
 \adjustbox{max width=\textwidth}{\small
-\begin{tabular}{@{}l l l@{}}
-    Nitrate: & if nitrate $\geq$ 50\% of MCL & testing increases from annual to quarterly. \\[2pt]
-             & if 50\% of MCL $\leq$ nitrate $<$ MCL, & violation likelihood $= 0$.
+\begin{tabular}{@{}l l@{}}
+    Nitrate: & if nitrate $\geq$ 50\% of MCL testing increases from annual to quarterly. \\[2pt]
+             & if 50\% of MCL $\leq$ nitrate $<$ MCL, violation likelihood $= 0$.
 \end{tabular}}
 \end{center}
 \presreg[width=0.68\textwidth]{mr_concentration_lag_ols_k2}
@@ -494,7 +496,7 @@ Second stage:
 \takeaway{\begin{itemize}
     \item Inspection 3.4\% base rate.
     \item A watershed 1 SD lower in sulfur: $+$1.2 pp.
-\end{itemize}\backuplink{arvisit}{weak-IV-robust} \backuplink{ringvisit}{alt upstream distances}}
+\end{itemize}\backuplink{h2full}{OLS, 2SLS, and RF} \backuplink{arvisit}{weak-IV-robust} \backuplink{ringvisit}{alt upstream distances}}
 \end{frame}
 
 % ---------------------------------------------------------------- 29
@@ -503,7 +505,7 @@ Second stage:
 \takeaway{\begin{itemize}
     \item Base rates: informal enforcement 18.2\%, formal 3.0\%. 
     \item If utilities were concealing we would expect enforcement to follow given inspections increased.
-\end{itemize}}
+\end{itemize}\backuplink{h3full}{OLS, 2SLS, and RF}}
 \end{frame}
 
 % ---------------------------------------------------------------- 30
@@ -653,6 +655,16 @@ Second stage:
 \end{frame}
 
 % ---------------------------------------------------------------- regulator
+\begin{frame}{Appendix: regulator visits, OLS, 2SLS, and reduced form}
+\hypertarget{h2full}{}
+\presreg{h2_snsv_d12_k2}
+\end{frame}
+
+\begin{frame}{Appendix: enforcement, OLS, 2SLS, and reduced form}
+\hypertarget{h3full}{}
+\presreg{h3_inf_formal_d12_k2}
+\end{frame}
+
 \begin{frame}{Appendix: weak-instrument-robust inference, visits}
 \hypertarget{arvisit}{}
 \slidetableinput{\outputdir/reg/ar_h2_snsv_d12_k2}
