@@ -73,6 +73,30 @@ citestyle=bwl-FU
 % the paragraph inherits the outer font's baselineskip on its first line.
 \newcommand{\takeaway}[1]{\par\medskip{\footnotesize #1\par}}
 
+% Causal-chain box (the arrow chains that recur through the talk). One size and
+% padding everywhere so the chain looks the same on every slide it appears on.
+\newcommand{\chainbox}[1]{%
+  \par\medskip
+  \begin{center}
+  \begin{beamercolorbox}[sep=6pt,center,rounded=true,shadow=true]{block body}
+  \small #1
+  \end{beamercolorbox}
+  \end{center}}
+
+% Concealment-vs-cost box (model slide and its recap). The two causes sit side
+% by side, bold heading over its penalty description, split by a rule.
+% [#1] = font size, #2 = conceal text, #3 = self-reporting-cost text.
+\newcommand{\reportingbox}[3][\normalsize]{%
+  \begin{center}
+  \begin{beamercolorbox}[sep=10pt,center,rounded=true,shadow=true]{block body}
+  #1%
+  \begin{tabular}{@{}>{\centering\arraybackslash}p{0.42\textwidth}|>{\centering\arraybackslash}p{0.42\textwidth}@{}}
+  \textbf{Under-reporting to conceal:} & \textbf{Under-reporting due to self-reporting costs:} \\[6pt]
+  #2 & #3
+  \end{tabular}
+  \end{beamercolorbox}
+  \end{center}}
+
 % In-text link to a backup/appendix slide. #1 = \hypertarget name on the
 % backup frame, #2 = short description of what the link shows.
 \newcommand{\backuplink}[2]{\hyperlink{#1}{\footnotesize(#2 $\rightarrow$)}}
@@ -170,38 +194,40 @@ citestyle=bwl-FU
 \end{frame}
 
 \begin{frame}{Inducing self-reporting}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
 \begin{itemize}
 \item Penalties for under-reporting
         \item Inspections
         \begin{itemize}
             \item Higher penalty for a discovered hidden violation
-            \includegraphics[width=0.6\textwidth]{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/self report punishments.png}
-\figcaption{Jay Clayton, US attorney for the Southern District of New York: ‘If you don’t report and we find it, we’re going to kill you’ \copyright Ted Shaffrey/AP}
         \end{itemize}
 
 \item Reducing under-reporting should depend on the cause: concealing violations or costs
 \end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\includegraphics[width=\textwidth]{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/self report punishments.png}
+\figcaption{Jay Clayton, US attorney for the Southern District of New York: ‘If you don’t report and we find it, we’re going to kill you’ \copyright Ted Shaffrey/AP}
+\end{column}
+\end{columns}
 \end{frame}
 % ---------------------------------------------------------------- 4
 
 \begin{frame}{Research question}
-    \begin{center}
-    \begin{beamercolorbox}[sep=10pt,center,rounded=true,shadow=true]{block body}
-    \large When do firms choose to not self-report?
+    \vfill
+    \begin{beamercolorbox}[sep=12pt,center,rounded=true,shadow=true]{block body}
+    \Large When do firms choose to not self-report?
     \end{beamercolorbox}
-    \end{center}
-
-    \begin{center}
-    \begin{beamercolorbox}[sep=10pt,center,rounded=true,shadow=true]{block body}
-    \large Are self-reporting costs or concealment the cause?
+    \vfill
+    \begin{beamercolorbox}[sep=12pt,center,rounded=true,shadow=true]{block body}
+    \Large Are self-reporting costs or concealment the cause?
     \end{beamercolorbox}
-    \end{center}
-
-    \begin{center}
-    \begin{beamercolorbox}[sep=10pt,center,rounded=true,shadow=true]{block body}
-    \large Application: US drinking water utilities self-reporting pollution
+    \vfill
+    \begin{beamercolorbox}[sep=8pt,center,rounded=true,shadow=true]{block title}
+    \normalsize Application: US drinking water utilities self-reporting pollution
     \end{beamercolorbox}
-    \end{center}
+    \vfill
 \end{frame}
 
         %\item Drinking water utilities provide treated water to 85\% of US households.
@@ -218,11 +244,7 @@ citestyle=bwl-FU
         \item Upstream coal mining as an exogenous source of water pollution.
         \item Instrumenting changes in coal production based on coal sulfur \%.
     \end{itemize}
-    \begin{center}
-    \begin{beamercolorbox}[sep=10pt,center,rounded=true,shadow=true]{block body}
-    $\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ $\uparrow$ self-reporting costs + $\uparrow$ violation likelihood $\rightarrow$ $\downarrow$ self-reporting
-    \end{beamercolorbox}
-    \end{center}
+    \chainbox{$\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ $\uparrow$ self-reporting costs + $\uparrow$ violation likelihood $\rightarrow$ $\downarrow$ self-reporting}
 \end{frame}
 
 \begin{frame}{Preview of results}
@@ -293,7 +315,8 @@ citestyle=bwl-FU
 \begin{itemize}
     \item No self-report $\rightarrow$ monitoring and reporting (``MR'') violation
 \end{itemize}
-\pressum{enforcement_mr_mcl_national_costs}
+\smallskip
+\pressum[max width=\textwidth, max totalheight=0.75\textheight]{enforcement_mr_mcl_national_costs}
 \end{frame}
 
 \begin{frame}{Model: to self-report or not}
@@ -317,7 +340,7 @@ citestyle=bwl-FU
 \end{frame}
 
 \begin{frame}{Model: concealment or cost?}
-
+\vfill
 \[
 \underbrace{c + q(a)\,r}_{\text{report}} \;\lessgtr\; \underbrace{t + p\,q(a)\,s}_{\text{under-report}}
 \;\Longrightarrow\;
@@ -327,38 +350,30 @@ citestyle=bwl-FU
         \begin{itemize}
         \item A system with no MCL violation ($q=0$) stops reporting once $c > t$.
         \end{itemize}
-
-    \begin{center}
-    \begin{beamercolorbox}[sep=10pt,center,rounded=true,shadow=true]{block body}
-    \begin{flushleft}
-        \normalsize Under-reporting to conceal: $s$ (large type) penalties and inspections ($p$)    
-
-
-    
-        Under-reporting due to self-reporting costs: $t$ (small type) penalties and inspections ($p$)
-    \end{flushleft}
-    \end{beamercolorbox}
-    \end{center}
+\vfill
+    \reportingbox{$s$ (large type) penalties and inspections ($p$)}{$t$ (small type) penalties and inspections ($p$)}
+\vfill
 \end{frame}
 
 % ---------------------------------------------------------------- 13
 \begin{frame}{Data}
-\begin{itemize}\small
-    \item \textbf{Violations, enforcement, visits} SDWIS/ECHO = 1 if any at utility in year
-    \begin{itemize}
-        \item Universe of utilities 1985--2005
-    \end{itemize}
-    \item \textbf{Pollution concentrations} --- EPA Six-Year Review round 2, 1998--2005
-    \begin{itemize}
-        \item Pollutants: arsenic, nitrate, barium, selenium -- fixed MCLs
-    \end{itemize}
-    \item \textbf{Hydrology} --- NHDPlus watershed boundaries, mean 11 km between watershed centroids
-    \item \textbf{Utility Intake location} --- confidential EPA
-    \item \textbf{Mines} --- MSHA mine locations, EIA annual production
-    \item \textbf{Coal sulfur \%} --- USGS COALQUAL mean within 20 km of watershed
-
-    \item \textbf{Sample}: Utilities with at least one coal mine within two watersheds upstream of water intake and no coal mine colocated with their intake. 10,641 utility-years, 565 utilities.
-\end{itemize}
+\vfill
+{\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}>{\raggedright\arraybackslash\bfseries}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.66\textwidth}@{}}
+    Violations, enforcement, visits & SDWIS/ECHO = 1 if any at utility in year \newline {\footnotesize Universe of utilities 1985--2005} \\
+    Pollution concentrations & EPA Six-Year Review round 2, 1998--2005 \newline {\footnotesize Pollutants: arsenic, nitrate, barium, selenium -- fixed MCLs} \\
+    Hydrology & NHDPlus watershed boundaries, mean 11 km between watershed centroids \\
+    Utility Intake location & confidential EPA \\
+    Mines & MSHA mine locations, EIA annual production \\
+    Coal sulfur \% & USGS COALQUAL mean within 20 km of watershed \\
+\end{tabular}
+\par}
+\vfill
+\begin{beamercolorbox}[sep=8pt,rounded=true,shadow=true]{block body}
+\small \textbf{Sample}: Utilities with at least one coal mine within two watersheds upstream of water intake and no coal mine colocated with their intake. 10,641 utility-years, 565 utilities.
+\end{beamercolorbox}
+\vfill
 \end{frame}
 
 % ---------------------------------------------------------------- 23
@@ -376,17 +391,12 @@ citestyle=bwl-FU
 \begin{frame}{\textbf{$\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution}}
 {\small
 \[
-\textit{Pol}_{cht}= \beta\cdot\text{UpstreamCoalProd}_{ct} + \rho_c + \text{MajorRiverBasin}_h\cdot\tau_t + \epsilon_{cht}
+\text{Pol}_{cht}= \beta\cdot\text{UpstreamCoalProd}_{ct} + \rho_c + \text{MajorRiverBasin}_h\cdot\tau_t + \epsilon_{cht}
 \]\par}
-\smallskip
-\presreg[max width=\textwidth, max totalheight=0.50\textheight]{6yr_huc02fe_inorg_ravalli_2005_annprod_ab}
+\presreg[max width=\textwidth, max totalheight=0.40\textheight]{6yr_huc02fe_inorg_ravalli_2005_annprod_ab}
 \takeaway{\textbf{Increase without exceeding the MCL violation} \backuplink{concsum}{summary stats}}
 
-    \begin{center}
-    \begin{beamercolorbox}[sep=10pt,center,rounded=true,shadow=true]{block body}
-    $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ $\uparrow$ self-reporting costs + \sout{$\uparrow$ violation likelihood}  
-    \end{beamercolorbox}
-    \end{center}
+    \chainbox{$\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ $\uparrow$ self-reporting costs + \mbox{\sout{$\uparrow$ violation likelihood}}}
 \end{frame}
 
 % ---------------------------------------------------------------- 22
@@ -414,6 +424,7 @@ citestyle=bwl-FU
 % ---------------------------------------------------------------- 25
 \begin{frame}{\textbf{$\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining}}
 
+{\small
 First stage:
 \begin{equation*}
 \begin{split}
@@ -421,6 +432,7 @@ First stage:
 &\quad + \alpha_2(\text{Post1995}_t \times \text{UpstreamSulfur\%}_c) + S_s \times Y_t + C_c + \nu_{ct}
 \end{split}
 \end{equation*}
+\par}
 
 \presreg[width=0.75\textwidth]{fs_dwnstrm_minevio_ivsum_k2}
 \takeaway{1 percentage point more upstream sulfur $\rightarrow$ 0.49 fewer upstream mines after 1995. \backuplink{fsresid}{residualized first stage}}
@@ -442,11 +454,7 @@ Second stage:
     \item Outcome: 1 if utility had MR/MCL, regulator visit, or enforcement in year $t$.
     \item The ARP was a national clean-air law, unrelated to drinking water utilities. \backuplink{ivvalidity}{instrument validity}
 \end{itemize}
-    \begin{center}
-    \begin{beamercolorbox}[sep=10pt,center,rounded=true,shadow=true]{block body}
-    $\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ $\downarrow$ self-reporting
-    \end{beamercolorbox}
-    \end{center}
+    \chainbox{$\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ $\downarrow$ self-reporting}
 \end{frame}
 % ---------------------------------------------------------------- 26
 \begin{frame}{$\uparrow$ upstream mining $\rightarrow$ $\downarrow$ self-reporting}
@@ -460,32 +468,25 @@ Second stage:
 
 % ---------------------------------------------------------------- 27
 \begin{frame}{$\uparrow$ self-reporting costs $\rightarrow$ $\downarrow$ self-reporting}
-\begin{itemize}\small
-    \item Nitrate: if nitrate $\geq$ 50\% of MCL testing increases from annual to quarterly.
-    \item if 50\% of MCL $\leq$ nitrate $<$ MCL, violation likelihood $= 0$.
-\end{itemize}
-\presreg[max width=0.75\textwidth]{mr_concentration_lag_ols_k2}
+\begin{center}
+\adjustbox{max width=\textwidth}{\small
+\begin{tabular}{@{}l l l@{}}
+    Nitrate: & if nitrate $\geq$ 50\% of MCL & testing increases from annual to quarterly. \\[2pt]
+             & if 50\% of MCL $\leq$ nitrate $<$ MCL, & violation likelihood $= 0$.
+\end{tabular}}
+\end{center}
+\presreg[width=0.68\textwidth]{mr_concentration_lag_ols_k2}
 
-    \begin{center}
-    \begin{beamercolorbox}[sep=10pt,center,rounded=true,shadow=true]{block body}
-    $\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ $\uparrow$ self-reporting costs $\rightarrow$ $\downarrow$ self-reporting 
-    \end{beamercolorbox}
-    \end{center}
+    \chainbox{$\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ $\uparrow$ self-reporting costs $\rightarrow$ $\downarrow$ self-reporting}
 \end{frame}
 
+{\setbeamerfont{frametitle}{size=\large}
 \begin{frame}{Distinguishing between self-reporting costs and concealment}
-    \begin{center}
-    \begin{beamercolorbox}[sep=10pt,center,rounded=true,shadow=true]{block body}
-    \begin{flushleft}
-        \normalsize Under-reporting to conceal: inspections ($p$) and $s$ (large type) penalties     
-
-
-    
-        Under-reporting due to self-reporting costs: inspections ($p$) and $t$ (small type) penalties 
-    \end{flushleft}
-    \end{beamercolorbox}
-    \end{center}
+\vfill
+    \reportingbox{inspections ($p$) and $s$ (large type) penalties}{inspections ($p$) and $t$ (small type) penalties}
+\vfill
 \end{frame}
+}
 
 % ---------------------------------------------------------------- 28
 \begin{frame}{Under-reporting increases inspections}
