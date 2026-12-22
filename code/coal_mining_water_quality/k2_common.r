@@ -811,6 +811,7 @@ render_slide_table_k2 <- function(blocks, col_headers, superheader = NULL, stat_
            character(1), USE.NAMES = FALSE))
   tab_lines <- c(paste0("\\begin{tabular}{", col_spec, "}"), "\\toprule",
                  if (!is.null(superheader)) paste0(" & \\multicolumn{", n_col, "}{c}{", superheader, "} \\\\"),
+                 if (!is.null(superheader)) paste0("\\cmidrule(lr){2-", n_col + 1, "}"),
                  paste0(" & ", paste(col_headers, collapse = " & "), " \\\\"),
                  body, stat, "\\bottomrule", "\\end{tabular}")
   tw <- table_width(c(label_w_cm, rep(data_w_cm, n_col)), tabcolsep_pt = tabcolsep_pt)
