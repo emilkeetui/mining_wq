@@ -25,3 +25,4 @@ Auto-compact triggered. Active plan: `none`.
 Resume by reading CLAUDE.md + most recent plan + `git log --oneline -5`.
 ---
 - User asked for both versions in the deck: 4 slides inserted after the conclusion, before the appendix, case URLs as % comments. Full deck compiles in scratch; no new warnings. Not committed.
+- Enforcement slide table: dropped no-action and informal court rows; renamed admin/court rows by SDWIS code content (final vs proposed orders). Full tables unchanged. User approved.
