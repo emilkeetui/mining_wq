@@ -98,6 +98,15 @@ citestyle=bwl-FU
   \end{beamercolorbox}
   \end{center}}
 
+% Self-reporting-cost half of \reportingbox on its own. #1 = penalty text.
+\newcommand{\costbox}[1]{%
+  \begin{center}
+  \begin{beamercolorbox}[sep=5pt,center,rounded=true,shadow=true]{block body}
+  \small\textbf{Under-reporting due to self-reporting costs:}\\[2pt]
+  #1
+  \end{beamercolorbox}
+  \end{center}}
+
 % In-text link to a backup/appendix slide. #1 = \hypertarget name on the
 % backup frame, #2 = short description of what the link shows.
 \newcommand{\backuplink}[2]{\hypertarget{from-#1}{}\hyperlink{#1}{\tiny(#2 \ldots)}}
@@ -135,6 +144,23 @@ citestyle=bwl-FU
   \let\@listii\jt@listii@orig\let\@listiii\jt@listiii@orig}
 \makeatother
 
+% Two-expert dialogue on the application slides: icons and speech boxes.
+\usepackage{tikz}
+\definecolor{oppclr}{RGB}{213,94,0}
+\definecolor{ourclr}{RGB}{0,125,90}
+% \person{color}: head-and-shoulders icon
+\newcommand{\person}[1]{\begin{tikzpicture}[baseline=-2pt]
+  \fill[#1] (0,0.36) circle (0.19);
+  \fill[#1] (-0.33,-0.3) arc (180:0:0.33 and 0.42) -- cycle;
+  \end{tikzpicture}}
+% \bubble{color}{speaker}{text}
+\newcommand{\bubble}[3]{\begin{tikzpicture}[baseline=(b.center)]
+  \node[fill=#1!12,rounded corners=5pt,inner sep=6pt,text width=0.70\textwidth,align=left](b)
+  {{\scriptsize\bfseries\color{#1}\MakeUppercase{#2}}\\[1pt]\small #3};\end{tikzpicture}}
+\newcommand{\saysleft}[3]{\noindent\person{#1}\hspace{6pt}\bubble{#1}{#2}{#3}\hfill\null\par}
+\newcommand{\saysright}[3]{\noindent\null\hfill\bubble{#1}{#2}{#3}\hspace{6pt}\person{#1}\par}
+\newcommand{\scenario}[1]{{\centering\structure{\textbf{\underline{#1}}}\par}}
+
 \AtBeginSection[]{
   \begin{frame}
   \vfill
@@ -170,36 +196,37 @@ citestyle=bwl-FU
         \item Public companies' SOX self-report financial statements
         \item Drinking water utilities' water quality (this project)
     \end{itemize}
+    \item A firm decides to under-report or self-report by comparing their costs
     \end{itemize}
 \end{frame}
 
-\begin{frame}{Reasons to under-report: concealment}
+\begin{frame}{Under-reporting to avoid a penalty for a violation}
 
 \begin{columns}[T]
 \begin{column}{0.5\textwidth}
-\includegraphics[width=\textwidth]{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/hundreds settle with hmrc.png}
-\figcaption{Individuals have to report crypto trading profits to tax authority, many tried to conceal gains to avoid taxes.}
+\includegraphics[width=\textwidth]{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/ft credit suisse hiding taxes.png}
+\figcaption{Credit Suisse hid income from the IRS allowing tax filers to under-report taxes.}
 \end{column}
 \begin{column}{0.48\textwidth}
-\includegraphics[width=\textwidth]{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/dozens of financial groups to pay.png}
-\figcaption{Financial groups have to keep records of communications. Off-record communications may conceal violations.}
+\includegraphics[width=\textwidth]{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/ft nvidia finds.png}
+\figcaption{Nvidia did not complete their financial reports leading to concern they violated regulation.}
 \end{column}
 \end{columns}
 \end{frame}
 
-\begin{frame}{Reasons to under-report: cost of reporting}
+\begin{frame}{Under-reporting to avoid the cost of reporting}
 \begin{columns}[T]
 \begin{column}{0.5\textwidth}
+\includegraphics[width=\textwidth]{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/fortune taxes.png}
+\end{column}
+\begin{column}{0.48\textwidth}
 \includegraphics[width=\textwidth]{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/trump calls for us companies to ditch quarterly reporting.png}
 \figcaption{Trump calls to reduce reporting frequency partly to reduce costs.}
 \end{column}
-\begin{column}{0.48\textwidth}
-\includegraphics[width=\textwidth]{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/fortune taxes.png}
-\end{column}
 \end{columns}
 \end{frame}
 
-\begin{frame}{Inducing self-reporting}
+\begin{frame}{Enforcement against under-reporting and violations}
 \begin{columns}[c]
 \begin{column}{0.5\textwidth}
 \begin{itemize}
@@ -219,6 +246,12 @@ citestyle=bwl-FU
 \end{columns}
 \end{frame}
 % ---------------------------------------------------------------- 4
+
+\begin{frame}{How common is under-reporting?}
+    \begin{itemize}
+        \item 
+    \end{itemize}
+\end{frame}
 
 \begin{frame}{Research question}
     \vfill
@@ -310,8 +343,7 @@ citestyle=bwl-FU
     \end{itemize}
     \item Self-reporting costs
     \begin{itemize}
-        \item Per sample (2005 \$): radioactivity \$34--\$103 \parencite{epa1976nipdwr}; Volatile Organic Compounds and pesticides \$215--\$258 \parencite{epa1991phaseii}; arsenic \$47 \parencite{epa2001arsenic}
-        \item 1991 rule: 0.7 staff-hours per report for inorganic tests (nitrate, barium, selenium) \parencite{epa1991phaseii}
+        \item Monitoring cost the median utility about \$9,000 a year in 1993--2005 (2025 dollars; author's calculation from \citeauthor{cbo1995sdwa} \citeyear{cbo1995sdwa}) \backuplink{reportcost}{cost by utility size}
     \end{itemize}
     \item Administrative and cognitive burden \parencite{oleckno1982national}
 \end{itemize}
@@ -322,7 +354,7 @@ citestyle=bwl-FU
     \item No self-report $\rightarrow$ monitoring and reporting (``MR'') violation
 \end{itemize}
 \smallskip
-\pressum[max width=\textwidth, max totalheight=0.75\textheight]{enforcement_mr_mcl_national_costs}
+\pressum[max width=\textwidth, max totalheight=0.75\textheight]{enforcement_mr_mcl_national_costs_slide}
 \end{frame}
 
 \begin{frame}{Model: motivation}
@@ -531,7 +563,7 @@ Second stage:
 \presreg[max width=1.1\textwidth]{h2_snsv_d12_k2_2sls}
 \takeaway{\begin{itemize}
     \item Inspection 3.4\% base rate.
-    \item A watershed 1 SD lower in sulfur (1.13 \%) $\rightarrow$ 0.56 additional mines $\rightarrow$ $+$1.2 pp in inspections.
+    \item A watershed 1 SD lower in sulfur (1.13 pp) $\rightarrow$ 0.56 additional mines $\rightarrow$ $+$1.2 pp in inspections.
 \end{itemize}\backuplink{h2full}{OLS, 2SLS, and RF} \backuplink{arvisit}{weak-IV-robust} \backuplink{ringvisit}{alt upstream distances}}
 \end{frame}
 
@@ -541,7 +573,8 @@ Second stage:
 \takeaway{\begin{itemize}
     \item Base rates: informal enforcement 18.2\%, formal 3.0\%. 
 \end{itemize}
-\reportingbox{inspections ($p$) and $t$ (small type) penalties}\backuplink{h3full}{OLS, 2SLS, and RF}}
+\costbox{inspections ($p$) and $t$ (small type) penalties}
+\backuplink{h3full}{OLS, 2SLS, and RF}}
 \end{frame}
 
 % ---------------------------------------------------------------- 30
@@ -568,6 +601,88 @@ Second stage:
 \centering \small ek559@cornell.edu
 \end{frame}
 
+% ---------------------------------------------------------------- applications to Brattle work, version 1 (environmental)
+\begin{frame}{Application: penalties for missing reports}
+\nospread
+\begin{itemize}
+    \item Is a missing report a \structure{\textbf{hidden violation}} or an \structure{\textbf{avoided cost}}?
+    \begin{itemize}
+        % https://www.brattle.com/work/data-analysis-in-hazardous-waste-disposal-compliance-investigation/
+        \item \textbf{Stericycle}: late and inaccurate hazardous waste records
+        % https://www.brattle.com/work/analysis-for-municipalities-in-californias-south-bay/
+        \item \textbf{South Bay cities}: Clean Water Act penalty calculations
+    \end{itemize}
+\end{itemize}
+\vfill
+\scenario{Scenario 1: Challenge the opposing side's inference}
+\vfill
+\saysleft{oppclr}{Plaintiff's expert}{The reports are missing when pollution is high. The firm was \textbf{hiding violations}, so the penalty should be large.}
+\vfill
+\saysright{ourclr}{Defendant's expert --- our analysis}{Reports also go missing when pollution rises but stays \textbf{below the limit}. Test for concealment before pricing it: the benefit may be only the \textbf{avoided cost of reporting}.}
+\vfill
+\end{frame}
+
+\begin{frame}{Application: contamination when reports are missing}
+\nospread
+\begin{itemize}
+    \item Did the conduct contaminate the water, and \structure{\textbf{who was exposed}}?
+    \begin{itemize}
+        % https://www.brattle.com/work/property-diminution-from-pfas/
+        \item \textbf{PFAS}: groundwater contamination and home prices
+        % https://www.brattle.com/work/pcb-contamination-of-surface-water/
+        \item \textbf{PCBs}: residents' exposure through surface water
+    \end{itemize}
+\end{itemize}
+\vfill
+\scenario{Scenario 2: Defend our estimates}
+\vfill
+\saysright{oppclr}{Defendant's expert}{Local utilities reported \textbf{no violations}. Any pollution reflects where the site is, not what our client did.}
+\vfill
+\saysleft{ourclr}{Plaintiff's expert --- our analysis}{\textbf{No report is not a clean report}: each upstream mine raises missed reporting by 3--4 pp. An \textbf{outside shock} to production separates the conduct from the location.}
+\vfill
+\end{frame}
+
+% ---------------------------------------------------------------- applications to Brattle work, version 2 (SEC)
+\begin{frame}{Application: incomplete disclosure}
+\nospread
+\begin{itemize}
+    \item Is a missing disclosure \structure{\textbf{concealment}} or a \structure{\textbf{cost of reporting}}?
+    \begin{itemize}
+        % https://www.brattle.com/work/accounting-and-internal-controls/
+        \item \textbf{SEC enforcement}: undisclosed weakness in internal controls
+        % https://www.brattle.com/work/data-analysis-in-hazardous-waste-disposal-compliance-investigation/
+        \item \textbf{Stericycle}: late and inaccurate hazardous waste records
+    \end{itemize}
+\end{itemize}
+\vfill
+\scenario{Scenario 1: Test the opposing side's explanation}
+\vfill
+\saysright{oppclr}{Defendant's expert}{Reporting is \textbf{costly and complex}. The disclosure was incomplete because of the burden, not because anyone was hiding a problem.}
+\vfill
+\saysleft{ourclr}{Regulator's expert --- our analysis}{That can be \textbf{tested}. If cost is the cause, reports go missing even with \textbf{nothing to hide}. If they go missing only when there is bad news, that points to \textbf{concealment}.}
+\vfill
+\end{frame}
+
+\begin{frame}{Application: damages from misreporting}
+\nospread
+\begin{itemize}
+    \item How much of the loss did the \structure{\textbf{misreporting}} cause?
+    \begin{itemize}
+        % https://www.brattle.com/work/adjusting-alleged-inflation-for-confounding-effects/
+        \item \textbf{Steel and auto company}: price inflation before a restatement
+        % https://www.brattle.com/work/financial-reporting-of-a-student-lender/
+        \item \textbf{Student lender}: alleged misstatement of loan losses
+    \end{itemize}
+\end{itemize}
+\vfill
+\scenario{Scenario 2: Raise concerns about the opposing side's estimates}
+\vfill
+\saysleft{oppclr}{Plaintiff's expert}{The share price fell when the restatement was announced. The misreporting caused \textbf{the whole loss}.}
+\vfill
+\saysright{ourclr}{Defendant's expert --- our analysis}{Other news moved the price too. Correlation can mislead: in my paper, a mine's effect on missed nitrate reports is \textbf{0.55 pp} in OLS but \textbf{3.94 pp} using an \textbf{outside shock}.}
+\vfill
+\end{frame}
+
 % ================================================================
 % Appendix (backup slides; footline page numbers turned off)
 % ================================================================
@@ -583,6 +698,11 @@ Second stage:
 \end{frame}
 
 % ---------------------------------------------------------------- data
+
+\begin{frame}{Appendix: annual self-reporting cost by utility size}
+\hypertarget{reportcost}{}\backto{reportcost}
+\pressum{self_reporting_cost_by_size}
+\end{frame}
 
 \begin{frame}{Appendix: enforcement and visits in the panel}
 \hypertarget{enfsum}{}

@@ -787,7 +787,10 @@ slide_cells <- function(terms_by_row, digits = 2) {
 render_slide_table_k2 <- function(blocks, col_headers, superheader = NULL, stat_rows = NULL,
                                   notes = character(0), label, title, outfile,
                                   label_w_cm = 5.5, data_w_cm = 2.5, digits = 2,
-                                  font_size = "\\small", tabcolsep_pt = 4) {
+                                  font_size = "\\small", tabcolsep_pt = 4,
+                                  se_own_line = FALSE) {
+  # se_own_line = TRUE: clustering sentence and stars legend share one unbroken
+  # line at the end of the notes.
   # Writes output/reg/<outfile>_present.tex only (no paper version).
   n_col    <- length(col_headers)
   col_spec <- paste0(">{\\raggedright\\arraybackslash}p{", label_w_cm, "cm}",
@@ -816,8 +819,9 @@ render_slide_table_k2 <- function(blocks, col_headers, superheader = NULL, stat_
                  body, stat, "\\bottomrule", "\\end{tabular}")
   tw <- table_width(c(label_w_cm, rep(data_w_cm, n_col)), tabcolsep_pt = tabcolsep_pt)
   stopifnot(!tw$needs_scale)
-  note <- paste("\\textit{Notes:}", paste(c(notes, "Standard errors clustered at the utility level."), collapse = " "),
-                STARS_LEGEND_MBOX)
+  se_note <- paste("Standard errors clustered at the utility level.", STARS_LEGEND_MBOX)
+  if (se_own_line) se_note <- paste0("\\newline \\mbox{", se_note, "}")
+  note <- paste(c("\\textit{Notes:}", notes, se_note), collapse = " ")
   path <- file.path(ROOT, "output/reg", paste0(outfile, "_present.tex"))
   writeLines(table_shell(label, title, tw$total_w, tab_lines, note,
                          font_size = font_size, tabcolsep_pt = tabcolsep_pt), path)

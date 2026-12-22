@@ -377,11 +377,10 @@ if (!IS_NEAREST) {
   render_slide_table_k2(
     blocks      = list(list(title = "2SLS", rows = panel_rows(r46$iv_list))),
     col_headers = c("Sanitary", "Technical assistance", "Enforcement", "Sample collection", "Inspection"),
-    stat_rows   = list("First-stage F-statistic" = fmt_fixed(r46$f_vals)),
-    notes = slide_n, label = "tab:h2_snsv_d12_k2_2sls",
+    notes = c(slide_n, slide_fe, slide_f), label = "tab:h2_snsv_d12_k2_2sls",
     title = "Effect of coal mining on regulator visit probability by visit type",
     outfile = "h2_snsv_d12_k2_2sls", label_w_cm = 3.6, data_w_cm = 1.5,
-    font_size = "\\scriptsize", tabcolsep_pt = 2)
+    font_size = "\\scriptsize", tabcolsep_pt = 2, se_own_line = TRUE)
 
   # Slide 26: enforcement, 2SLS
   render_slide_table_k2(
