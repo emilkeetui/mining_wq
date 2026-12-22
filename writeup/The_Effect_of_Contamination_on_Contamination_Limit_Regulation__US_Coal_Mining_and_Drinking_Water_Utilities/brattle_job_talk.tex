@@ -168,7 +168,7 @@ citestyle=bwl-FU
         \item Healthcare HIPAA violation disclosure
         \item Energy firms self-report anti-competitiveness/negligence to the Federal Energy Regulatory Commission
         \item Public companies' SOX self-report financial statements
-        \item Drinking water utilities' water quality
+        \item Drinking water utilities' water quality (this project)
     \end{itemize}
     \end{itemize}
 \end{frame}
@@ -414,10 +414,22 @@ $\text{Pol}_{cht}= \beta\cdot\text{UpstreamCoalProd}_{ct} + \rho_c + \text{Major
 {\footnotesize \textbf{Increase without exceeding the MCL violation} \backuplink{concsum}{summary stats}\par}
 \vspace{2pt}
 \begin{beamercolorbox}[sep=4pt,center,rounded=true,shadow=true]{block body}
-\scriptsize $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ $\uparrow$ self-reporting costs + \mbox{\sout{$\uparrow$ violation likelihood}}
+$\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ $\uparrow$ self-reporting costs + \mbox{\sout{$\uparrow$ violation likelihood}}
 \end{beamercolorbox}
 \end{frame}
 
+\begin{frame}{Cost changes outside utility control}
+    \begin{itemize}
+        \item Need changes in water pollution outside of utility control to study firm's self-reporting responses
+        \item Coal mining is mainly outside of utility control
+        \item Large change to the location of coal production occurred after the Acid Rain Program (ARP) in 1995
+        \begin{itemize}
+            \item Outside of utility control
+            \item Changes water pollution and self-reporting/under-reporting costs
+            \item Provides an instrumental variable for coal production
+        \end{itemize}
+    \end{itemize}
+\end{frame}
 % ---------------------------------------------------------------- 22
 \begin{frame}{Instrumental variable of coal production}
 \begin{itemize}\small
@@ -429,7 +441,6 @@ $\text{Pol}_{cht}= \beta\cdot\text{UpstreamCoalProd}_{ct} + \rho_c + \text{Major
 \item 1990 Acid Rain Program (ARP) capped SO$_2$ from power plants; Phase I deadline 1995
 \item Power plants (90\% of coal demand) switched to low sulfur coal ($<$2\% sulfur) \parencite{lattanzio2022clean}
 \item As good as random changes in coal production \parencite{stratford2015coalprod}
-
 \end{itemize}
 \end{frame}
 
