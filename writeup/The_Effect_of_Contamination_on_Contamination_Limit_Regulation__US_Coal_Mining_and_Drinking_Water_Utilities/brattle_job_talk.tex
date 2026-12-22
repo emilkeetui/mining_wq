@@ -98,6 +98,15 @@ citestyle=bwl-FU
   \end{beamercolorbox}
   \end{center}}
 
+% Self-reporting-cost half of \reportingbox on its own. #1 = penalty text.
+\newcommand{\costbox}[1]{%
+  \begin{center}
+  \begin{beamercolorbox}[sep=5pt,center,rounded=true,shadow=true]{block body}
+  \small\textbf{Under-reporting due to self-reporting costs:}\\[2pt]
+  #1
+  \end{beamercolorbox}
+  \end{center}}
+
 % In-text link to a backup/appendix slide. #1 = \hypertarget name on the
 % backup frame, #2 = short description of what the link shows.
 \newcommand{\backuplink}[2]{\hypertarget{from-#1}{}\hyperlink{#1}{\tiny(#2 \ldots)}}
@@ -541,7 +550,8 @@ Second stage:
 \takeaway{\begin{itemize}
     \item Base rates: informal enforcement 18.2\%, formal 3.0\%. 
 \end{itemize}
-\reportingbox{inspections ($p$) and $t$ (small type) penalties}\backuplink{h3full}{OLS, 2SLS, and RF}}
+\costbox{inspections ($p$) and $t$ (small type) penalties}
+\backuplink{h3full}{OLS, 2SLS, and RF}}
 \end{frame}
 
 % ---------------------------------------------------------------- 30
