@@ -380,7 +380,7 @@ if (!IS_NEAREST) {
     notes = c(slide_n, slide_fe, slide_f), label = "tab:h2_snsv_d12_k2_2sls",
     title = "Effect of coal mining on regulator visit probability by visit type",
     outfile = "h2_snsv_d12_k2_2sls", label_w_cm = 3.6, data_w_cm = 1.5,
-    font_size = "\\scriptsize", tabcolsep_pt = 2)
+    font_size = "\\scriptsize", tabcolsep_pt = 2, se_own_line = TRUE)
 
   # Slide 26: enforcement, 2SLS
   render_slide_table_k2(
