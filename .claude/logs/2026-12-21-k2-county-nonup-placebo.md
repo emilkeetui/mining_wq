@@ -30,3 +30,10 @@ Test whether Post-1995 x upstream sulfur affects outcomes only via upstream mine
 Auto-compact triggered. Active plan: `none`.  
 Resume by reading CLAUDE.md + most recent plan + `git log --oneline -5`.
 ---
+
+## Borehole-disjoint county sulfur (user request: "do the cleaner fix")
+- build_county_bhx_sulfur.py (new): coal sample counts for county sulfur only if not within 20 km of any intake or excluded upstream HUC. Outputs clean_data/huc_borehole_county.parquet, cws_data/county_nonup_bhx_sulfur.parquet (24,998 rows). Cross-checks: no-drop per-HUC sulfur and county instrument reproduce exactly (diff 0). Samples kept: 58% (allup), 65% (k2).
+- run_k2_county_tables.r: WQ_CNTY_SULF=bhx mode, suffix *bhx; 36 new .tex.
+- allup: corr(up, county sulfur) 0.91 -> 0.81, partial 0.86 -> 0.72; SW F 0.01 -> 7.97 (up) / 5.90 (county), still < 10.
+- Joint allup: county 2SLS ~0 in 22/23 columns (inorg MR -0.38 (1.02) util+yr, -0.27 (0.81) st x yr); upstream coef 6.19 (4.78) / 4.01 (3.50) vs main 4.66 / 3.06 — same size, ~3x SE.
+- Alone still positive (inorg MR 0.84 (0.30)): omits upstream mines, county sulfur still 0.81 correlated with upstream -> proxy, not an exclusion test.

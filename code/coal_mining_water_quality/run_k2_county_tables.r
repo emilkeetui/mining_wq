@@ -17,6 +17,10 @@
 #   output/reg/2sls_dwnstrm_minevio_{mr,mcl}_ivsum_binvio<SFX>_{alone,joint}.tex
 #   output/reg/h2_snsv_d12<SFX>_{alone,joint}.tex
 #   output/reg/h3_inf_formal_d12<SFX>_{alone,joint}.tex
+# Mode: env WQ_CNTY_SULF=bhx replaces county sulfur with the borehole-disjoint
+#   version (clean_data/cws_data/county_nonup_bhx_sulfur.parquet: no coal
+#   sample within 20 km of an intake or excluded upstream watershed) and
+#   appends "bhx" to SFX (_k2cnty2bhx, _k2cntyallbhx). Default mode unchanged.
 # Author: EK  Date: 2026-12-21
 # ============================================================
 
@@ -66,6 +70,18 @@ f_main_chk <- f_clustered(main_dat[!is.na(main_dat$inorganic_chemicals_MR_bin), 
 cat(sprintf("f_clustered main-instrument F (state x year FE, MR): %.2f\n", f_main_chk))
 
 cnty_all <- read_parquet(file.path(ROOT, "clean_data/cws_data/county_nonup_instruments.parquet"))
+IS_BHX <- identical(Sys.getenv("WQ_CNTY_SULF"), "bhx")
+if (IS_BHX) {
+  # Borehole-disjoint county sulfur: overwrite the county instrument column in memory only.
+  bhx <- read_parquet(file.path(ROOT, "clean_data/cws_data/county_nonup_bhx_sulfur.parquet"))
+  stopifnot(is.character(bhx$PWSID), !any(duplicated(bhx[, c("PWSID", "year", "excl")])))
+  n0 <- nrow(cnty_all)
+  cnty_all <- cnty_all %>% dplyr::inner_join(bhx, by = c("PWSID", "year", "excl"))
+  stopifnot(nrow(cnty_all) == n0, !anyNA(cnty_all$sulfur_cnty_bhx_mean0))
+  cnty_all$sulfur_cnty_nonup_mean0_orig <- cnty_all$sulfur_cnty_nonup_mean0
+  cnty_all$sulfur_cnty_nonup_mean0 <- cnty_all$sulfur_cnty_bhx_mean0
+  cat("MODE bhx: county sulfur uses only coal samples not within 20 km of intake/excluded upstream watersheds.\n")
+}
 stopifnot(is.character(cnty_all$PWSID), is.integer(cnty_all$year) || is.numeric(cnty_all$year))
 
 sw_f <- function(dat, x1, x2, zs, fe) {
@@ -309,7 +325,10 @@ county_sentence <- function(excl, joint) {
     if (excl == "k2") "within two flow steps upstream of it" else "upstream of it",
     ", summed across those watersheds; ",
     if (joint) "the second instrument" else "the instrument",
-    " interacts the post-1995 indicator with the average coal sulfur content of those watersheds. "
+    " interacts the post-1995 indicator with the average coal sulfur content of those watersheds",
+    if (IS_BHX) paste0(", measured only from coal samples more than 20 kilometers from the intake ",
+                       "watershed and from the excluded upstream watersheds") else "",
+    ". "
   )
 }
 first_instr_sentence <- paste0(
@@ -350,7 +369,7 @@ summ_all <- list()
 weak_warn <- character(0)
 
 for (EXCL in c("k2", "allup")) {
-  SFX <- c(k2 = "_k2cnty2", allup = "_k2cntyall")[[EXCL]]
+  SFX <- paste0(c(k2 = "_k2cnty2", allup = "_k2cntyall")[[EXCL]], if (IS_BHX) "bhx" else "")
   cat(sprintf("\n################ VARIANT excl = %s (suffix %s) ################\n", EXCL, SFX))
 
   ci <- cnty_all %>% dplyr::filter(excl == EXCL) %>%
