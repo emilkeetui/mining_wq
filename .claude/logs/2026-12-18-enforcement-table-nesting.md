@@ -51,3 +51,9 @@ Restructure the national MR vs MCL enforcement table: drop "Any, excluding no-ac
 - run_k2_ar_tables.r: new note_body arg on render_ar_table_k2(); MR table (ar_dwnstrm_minevio_mr_ivsum_binvio_k2) notes now only the Wald/AR sentences + shared SE/sample/N/stars tail, per user's pasted text. Other 4 AR tables byte-identical. Dropped from MR notes (user's choice): dep-var definition, x100 pp scaling sentence, regressor and instrument definitions.
 - Extended to all three ar_dwnstrm tables (allcat, mr, mcl); ar_h2/ar_h3 unchanged. job_app_jmp.tex compiles.
 - Pulled user's Overleaf slide edits (df101a6 / overleaf 2f60b16): enforcement table moved onto 'SDWA: enforcement and penalties' slide, two appendix map slides removed (no dangling links), takeaways rewritten. IV slide overfull ~22pt (user content, flagged).
+
+---
+**[COMPACTION NOTE — 2026-12-19T01:28:11Z]**  
+Auto-compact triggered. Active plan: `none`.  
+Resume by reading CLAUDE.md + most recent plan + `git log --oneline -5`.
+---

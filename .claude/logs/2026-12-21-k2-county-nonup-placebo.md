@@ -19,3 +19,14 @@ Test whether Post-1995 x upstream sulfur affects outcomes only via upstream mine
 
 ## Open Questions
 - Alternative: partial out upstream sulfur / use county-only (non-overlapping) sulfur variation, or a pre-1995 timing placebo.
+
+## Follow-up verification (independent rebuild, scratchpad verify_cnty.py)
+- Rebuilt main 2-step upstream set reproduces step_instruments upstream mines exactly (diff 0). County sets (both variants) share 0 HUCs with it and 0 with intakes; parquet mines/sulfur reproduced (diff 0).
+- k2 variant still contains upstream HUCs 3+ steps up (71% of PWSID-years; 8.0% of county mine-years). allup variant: 0.
+- Shared boreholes: 20 km buffer means 83% (median 100%) of the boreholes behind upstream sulfur also enter county sulfur (allup). Explains corr 0.92: overlap is in the data, not in the HUC sets.
+
+---
+**[COMPACTION NOTE — 2026-12-22T01:18:02Z]**  
+Auto-compact triggered. Active plan: `none`.  
+Resume by reading CLAUDE.md + most recent plan + `git log --oneline -5`.
+---
