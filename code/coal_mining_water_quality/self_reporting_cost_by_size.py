@@ -53,7 +53,16 @@ df["row"] = df["size_class"].where(~df["size_class"].isin(CLASSES[6:]), TOP)
 tab = df.groupby("row")["annual_cost"].agg(["size", "mean"]).reindex(CLASSES[:6] + [TOP])
 assert tab["size"].sum() == len(df)
 fmt = lambda x: f"{round(x, -2):,.0f}"
-body = [f"{r} & {int(t['size'])} & {100 * t['size'] / len(df):.1f} & {fmt(t['mean'])} \\\\"
+def pad(x, widest):
+    """Pad with invisible leading characters so centred numbers stay digit-aligned."""
+    lead = widest[:len(widest) - len(x)]
+    return (r"\phantom{" + lead + "}" if lead else "") + x
+
+
+n_cell = lambda n: pad(str(int(n)), "000")
+pct_cell = lambda n: pad(f"{100 * n / len(df):.1f}", "000.0")
+cost_cell = lambda c: pad(fmt(c), "00,000")
+body = [f"{r} & {n_cell(t['size'])} & {pct_cell(t['size'])} & {cost_cell(t['mean'])} \\\\"
         for r, t in tab.iterrows()]
 head = lambda s: r"\multicolumn{1}{>{\centering\arraybackslash}p{2.6cm}}{\textbf{" + s + "}}"
 notes = (r"\textit{Notes:} Average annual cost of required water quality monitoring per utility, "
@@ -67,13 +76,15 @@ lines = [
     r"\begin{table}[htbp]", r"\centering",
     r"\caption{\label{tab:self_reporting_cost_by_size} Annual self-reporting cost by utility size}",
     r"\small",
-    r"\begin{tabular}{>{\raggedright\arraybackslash}p{3.6cm} *{3}{>{\raggedleft\arraybackslash}p{2.6cm}}}",
+    r"\begin{tabular}{>{\raggedright\arraybackslash}p{3.6cm} *{3}{>{\centering\arraybackslash}p{2.6cm}}}",
     r"\toprule",
     " & ".join([r"\textbf{People served}", head("Utilities"), head(r"Share of utilities (\%)"),
                 head(r"Cost per year (2025 \$)")]) + r" \\",
     r"\midrule", *body, r"\midrule",
-    rf"Mean utility & {len(df)} & 100.0 & {fmt(df['annual_cost'].mean())} \\",
-    rf"Median utility & & & {fmt(df['annual_cost'].median())} \\",
+    rf"All utilities & {n_cell(len(df))} & {pct_cell(len(df))} & \\",
+    r"\midrule",
+    rf"Mean cost per utility & & & {cost_cell(df['annual_cost'].mean())} \\",
+    rf"Median cost per utility & & & {cost_cell(df['annual_cost'].median())} \\",
     r"\bottomrule", r"\end{tabular}", r"\par\smallskip",
     r"\begin{minipage}{12.6cm}\scriptsize\raggedright " + notes + r"\end{minipage}",
     r"\end{table}"]
