@@ -20,6 +20,10 @@
 #   output/reg/exclusion_test_num_facilities_k2.tex (+ _present.tex)
 #   output/reg/h2_snsv_d12_k2.tex (+ _present.tex)
 #   output/reg/h3_inf_formal_d12_k2.tex (+ _present.tex)
+#   output/reg/fs_dwnstrm_minevio_ivsum_k2_slide_present.tex
+#   output/reg/2sls_dwnstrm_minevio_mr_ivsum_binvio_k2_slide_present.tex
+#   output/reg/h2_snsv_d12_k2_2sls_present.tex
+#   output/reg/h3_inf_formal_d12_k2_2sls_present.tex
 #   With WQ_SAMPLE=step23 or step2 (k2_common.r): only the 2sls allcat/mr/mcl, h2 and
 #   h3 tables, written with suffix `_step23`/`_step2` (+ _present.tex); 4.4-4.5 skipped.
 # Author: EK  Date: 2026-09-14
@@ -277,7 +281,7 @@ depvar_visit_short <- if (IS_NEAREST) depvar_visit else paste0(
   "Dependent variable equals 1 if the utility received a regulator visit of that type ",
   "during the year, 0 otherwise; ", pp_sentence, trimws(treat_sentence)
 )
-render_panel_k2(
+r46 <- render_panel_k2(
   dat        = main_dat,
   outcomes   = c(any_snsv = "Sanitary", any_tech = "Technical assistance",
                  any_enfvisit = "Enforcement", any_smpl = "Sample collection",
@@ -290,7 +294,7 @@ render_panel_k2(
   depvar_sentence = depvar_visit_short,
   compact_layout = TRUE,
   notes_present = notes_present_panel,
-  present_n = TRUE, present_2sls_only = TRUE
+  present_n = TRUE
 )
 
 # ── 4.7 Enforcement types ──────────────────────────────────────────────────
@@ -326,11 +330,64 @@ r47 <- render_panel_k2(
   compact_layout = TRUE,
   superheader = "Enforcement",
   notes_present = notes_present_panel,
-  present_n = TRUE, present_2sls_only = TRUE
+  present_n = TRUE
 )
 
 stopifnot(length(unique(r47$n_obs)) == 1, length(unique(r47$n_utils)) == 1)
 cat(sprintf("Enforcement stable-sample gate PASSED: %s utilities / %s obs in every column.\n",
             format(r47$n_utils[1], big.mark = ","), format(r47$n_obs[1], big.mark = ",")))
+
+# ── 5. Slide tables for brattle_job_talk.tex (state x year FE columns only) ──
+if (!IS_NEAREST) {
+  coalvar    <- "num_coal_mines_linked_sum"
+  coal_lab   <- k2_dict[[coalvar]]
+  slide_fe   <- "All specifications include utility and state-by-year fixed effects."
+  slide_n    <- n_block(r42$n_obs, r42$n_utils)$note
+  slide_f    <- paste0("First-stage F-statistic: ", fmt_fixed(f_val_main), ".")
+  sy         <- c(2, 4, 6)  # state x year columns of the two-FE tables
+  panel_rows <- function(models) list(list(label = coal_lab, terms = lapply(models, get_term, term = coalvar)))
+  # one N and one F must describe every column shown
+  stopifnot(length(unique(c(r42$n_obs, r46$n_obs, r47$n_obs, nobs(fs_m)))) == 1,
+            all(abs(c(r42$f_vals[sy], r46$f_vals, r47$f_vals[sy]) - f_val_main) < 0.01))
+
+  # Slide 20: first stage, with estimation-sample means
+  est_dat <- main_dat[fixest::obs(fs_m), ]
+  render_slide_table_k2(
+    blocks      = list(list(rows = list(list(label = fs_label, terms = list(get_term(fs_m, "post95:sulfur_mean0")))))),
+    col_headers = "Upstream coal mines (sum)",
+    stat_rows   = list("First-stage F-statistic"   = fmt_fixed(f_val_main),
+                       "Mean upstream sulfur (\\%)" = fmt_fixed(mean(est_dat$sulfur_mean0)),
+                       "Mean upstream coal mines"   = fmt_fixed(mean(est_dat[[coalvar]]))),
+    notes = slide_n, label = "tab:fs_dwnstrm_minevio_ivsum_k2_slide",
+    title = "First stage: effect of the instrument on the number of upstream coal mines, 1985--2005",
+    outfile = "fs_dwnstrm_minevio_ivsum_k2_slide", label_w_cm = 6.5, data_w_cm = 4.5)
+
+  # Slide 22: MR violations, OLS and 2SLS
+  render_slide_table_k2(
+    blocks      = list(list(title = "OLS",  rows = panel_rows(r42$ols_list[sy])),
+                       list(title = "2SLS", rows = panel_rows(r42$iv_list[sy]))),
+    col_headers = c("Nitrates", "Arsenic", "Inorganic chemicals"),
+    superheader = "Monitoring and reporting (MR) violation",
+    notes = c(slide_n, slide_fe, slide_f), label = "tab:2sls_dwnstrm_minevio_mr_ivsum_binvio_k2_slide",
+    title = "Effect of coal mines on inorganic chemical violations at utilities",
+    outfile = "2sls_dwnstrm_minevio_mr_ivsum_binvio_k2_slide", data_w_cm = 3)
+
+  # Slide 25: regulator visits, 2SLS
+  render_slide_table_k2(
+    blocks      = list(list(title = "2SLS", rows = panel_rows(r46$iv_list))),
+    col_headers = c("Sanitary", "Technical assistance", "Enforcement", "Sample collection", "Inspection"),
+    stat_rows   = list("First-stage F-statistic" = fmt_fixed(r46$f_vals)),
+    notes = slide_n, label = "tab:h2_snsv_d12_k2_2sls",
+    title = "Effect of coal mining on regulator visit probability by visit type",
+    outfile = "h2_snsv_d12_k2_2sls", label_w_cm = 4.6, data_w_cm = 2)
+
+  # Slide 26: enforcement, 2SLS
+  render_slide_table_k2(
+    blocks      = list(list(title = "2SLS", rows = panel_rows(r47$iv_list[sy]))),
+    col_headers = c("Informal", "Formal", "None"), superheader = "Enforcement",
+    notes = c(slide_n, slide_fe, slide_f), label = "tab:h3_inf_formal_d12_k2_2sls",
+    title = "Effect of coal mining on enforcement actions by type",
+    outfile = "h3_inf_formal_d12_k2_2sls", data_w_cm = 3)
+}
 
 cat("\n=== run_k2_main_tables.r DONE ===\n")

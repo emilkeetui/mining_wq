@@ -17,6 +17,7 @@
 \usepackage{array}
 \usepackage{adjustbox}
 \usepackage{varwidth}
+\usepackage[absolute,overlay]{textpos}  % fixed-position back links on appendix slides
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage[normalem]{ulem}  % \sout (strike-through); normalem keeps \emph italic
@@ -99,7 +100,12 @@ citestyle=bwl-FU
 
 % In-text link to a backup/appendix slide. #1 = \hypertarget name on the
 % backup frame, #2 = short description of what the link shows.
-\newcommand{\backuplink}[2]{\hyperlink{#1}{\footnotesize(#2 $\rightarrow$)}}
+\newcommand{\backuplink}[2]{\hypertarget{from-#1}{}\hyperlink{#1}{\tiny(#2 \ldots)}}
+
+% Return link, bottom right of an appendix slide, to the slide whose
+% \backuplink{#1}{...} points here. Fixed position, so it takes no slide space.
+\newcommand{\backto}[1]{%
+  \begin{textblock*}{2cm}(10.5cm,9.15cm)\raggedleft\hyperlink{from-#1}{\tiny(back \ldots)}\end{textblock*}}
 
 % Underbrace whose label wraps to the width of the braced math, so long labels
 % sit under their own term instead of running across the slide.
@@ -436,7 +442,7 @@ First stage:
 \end{equation*}
 \par}
 
-\presreg[width=0.75\textwidth]{fs_dwnstrm_minevio_ivsum_k2}
+\presreg[width=0.75\textwidth]{fs_dwnstrm_minevio_ivsum_k2_slide}
 \takeaway{1 percentage point more upstream sulfur $\rightarrow$ 0.49 fewer upstream mines after 1995. \backuplink{fsresid}{residualized first stage}}
 
 \end{frame}
@@ -456,16 +462,16 @@ Second stage:
     \item Outcome: 1 if utility had MR/MCL, regulator visit, or enforcement in year $t$.
     \item The ARP was a national clean-air law, unrelated to drinking water utilities. \backuplink{ivvalidity}{instrument validity}
 \end{itemize}
-    \chainbox{$\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ $\downarrow$ self-reporting}
+    \chainbox{$\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ \mbox{$\downarrow$ self-reporting}}
 \end{frame}
 % ---------------------------------------------------------------- 26
 \begin{frame}{$\uparrow$ upstream mining $\rightarrow$ $\downarrow$ self-reporting}
-\presreg{2sls_dwnstrm_minevio_mr_ivsum_binvio_k2}
+\presreg{2sls_dwnstrm_minevio_mr_ivsum_binvio_k2_slide}
 \takeaway{\begin{itemize}
     \item MR base rates of 5.7\% (nitrate), 3.7\% (arsenic), and 4.3\% (IOC). 
     \item MCL violations do not rise. \backuplink{mcl}{MCL}
 \end{itemize}
- \backuplink{armr}{weak-IV-robust} \backuplink{ringmr}{alt upstream distances}}
+ \backuplink{mrfull}{OLS, 2SLS, and RF} \backuplink{armr}{weak-IV-robust} \backuplink{ringmr}{alt upstream distances}}
 \end{frame}
 
 % ---------------------------------------------------------------- 27
@@ -484,9 +490,9 @@ Second stage:
 \end{minipage}
 \par\medskip
 \vspace{0pt plus 1fill}
-\presreg[width=0.85\textwidth]{mr_concentration_lag_ols_k2}
+\presreg[width=0.85\textwidth]{mr_concentration_lag_ols_k2_slide}
 \vspace{0pt plus 1fill}
-    \chainbox{$\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ $\uparrow$ self-reporting costs $\rightarrow$ $\downarrow$ self-reporting}
+    \chainbox{$\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ \mbox{$\uparrow$ self-reporting costs} $\rightarrow$ \mbox{$\downarrow$ self-reporting}}
 \vspace{0pt plus 1fill}
 \end{frame}
 
@@ -563,7 +569,7 @@ Second stage:
 \end{frame}
 
 \begin{frame}{Appendix: pollution concentrations}
-\hypertarget{concsum}{}
+\hypertarget{concsum}{}\backto{concsum}
 \pressum{6yr_huc02fe_inorg_val_sumstats_ravalli_2005_k2}
 \takeaway{The highest reading of every pollutant is below its MCL. The arsenic maximum (0.011 mg/L) is below the pre-2006 MCL of 0.05 mg/L but above the 0.010 mg/L MCL that took effect in 2006.}
 \end{frame}
@@ -586,7 +592,7 @@ Second stage:
 
 % ---------------------------------------------------------------- IV
 \begin{frame}{Appendix: instrument validity}
-\hypertarget{ivvalidity}{}
+\hypertarget{ivvalidity}{}\backto{ivvalidity}
 \begin{itemize}\small
     \item \textbf{Relevance.} First stage F-statistic 49.2, above the 23.1 critical value of \textcite{montielolea2013robust}.
     \item \textbf{Independence.} The ARP is a national clean-air law whose timing and provisions were set by national energy and emissions politics, not to address drinking water quality or drinking water utilities.
@@ -596,7 +602,7 @@ Second stage:
 \end{frame}
 
 \begin{frame}{Appendix: coal sulfur by number of mines}
-\hypertarget{sulfurscatter}{}
+\hypertarget{sulfurscatter}{}\backto{sulfurscatter}
 \presfig[0.62\textheight]{scatterhuccoalsulfur_pooled_k2.png}
 \figcaption{Mean coal sulfur by number of mines in a watershed; bars are $\pm$1 SD; lines are linear fits before and after 1995.}
 \end{frame}
@@ -608,25 +614,30 @@ Second stage:
 \end{frame}
 
 \begin{frame}{Appendix: residualized first stage}
-\hypertarget{fsresid}{}
+\hypertarget{fsresid}{}\backto{fsresid}
 \presfig[0.68\textheight]{first_stage_scatter_dwnstrm_k2.png}
 \takeaway{Both axes are residuals on utility, year, and state $\times$ year fixed effects. The slope equals the first-stage coefficient.}
 \end{frame}
 
 \begin{frame}{Appendix: instrument balance on intake facilities}
-\hypertarget{exclfacilities}{}
+\hypertarget{exclfacilities}{}\backto{exclfacilities}
 \presreg[max width=0.75\textwidth]{exclusion_test_num_facilities_k2}
 \takeaway{The instrument does not predict the number of intake facilities a utility operates.}
 \end{frame}
 
 \begin{frame}{Appendix: placebo downstream-sulfur instrument, first stage}
-\hypertarget{overid}{}
+\hypertarget{overid}{}\backto{overid}
 \presreg{fs_dwnstrm_minevio_ivsum_k2overid}
 \end{frame}
 
 % ---------------------------------------------------------------- violations
+\begin{frame}{Appendix: MR violations, OLS, 2SLS, and reduced form}
+\hypertarget{mrfull}{}\backto{mrfull}
+\presreg{2sls_dwnstrm_minevio_mr_ivsum_binvio_k2}
+\end{frame}
+
 \begin{frame}{Appendix: MCL violations}
-\hypertarget{mcl}{}
+\hypertarget{mcl}{}\backto{mcl}
 \presreg{2sls_dwnstrm_minevio_mcl_ivsum_binvio_k2}
 \takeaway{Only arsenic MCL violations rise (0.22 pp with state $\times$ year fixed effects). Nitrate and IOC MCL effects are small and not significant: MCL violations are very rare in the sample.}
 \end{frame}
@@ -637,12 +648,12 @@ Second stage:
 \end{frame}
 
 \begin{frame}{Appendix: weak-instrument-robust inference, MR violations}
-\hypertarget{armr}{}
+\hypertarget{armr}{}\backto{armr}
 \slidetableinput{\outputdir/reg/ar_dwnstrm_minevio_mr_ivsum_binvio_k2}
 \end{frame}
 
 \begin{frame}{Appendix: MR and MCL effects at other upstream distances}
-\hypertarget{ringmr}{}
+\hypertarget{ringmr}{}\backto{ringmr}
 \presfig[0.68\textheight]{k2_ring_coefs_mr_mcl.png}
 \end{frame}
 
@@ -659,23 +670,23 @@ Second stage:
 
 % ---------------------------------------------------------------- regulator
 \begin{frame}{Appendix: regulator visits, OLS, 2SLS, and reduced form}
-\hypertarget{h2full}{}
+\hypertarget{h2full}{}\backto{h2full}
 \presreg{h2_snsv_d12_k2}
 \end{frame}
 
 \begin{frame}{Appendix: enforcement, OLS, 2SLS, and reduced form}
-\hypertarget{h3full}{}
+\hypertarget{h3full}{}\backto{h3full}
 \presreg{h3_inf_formal_d12_k2}
 \end{frame}
 
 \begin{frame}{Appendix: weak-instrument-robust inference, visits}
-\hypertarget{arvisit}{}
+\hypertarget{arvisit}{}\backto{arvisit}
 \slidetableinput{\outputdir/reg/ar_h2_snsv_d12_k2}
 \end{frame}
 
 \begin{frame}{Appendix: visits and enforcement at other upstream distances}
-\hypertarget{ringvisit}{}
-\presfig[0.68\textheight]{k2_ring_coefs_visit_enf.png}
+\hypertarget{ringvisit}{}\backto{ringvisit}
+\presfig[0.62\textheight]{k2_ring_coefs_visit_enf.png}
 \takeaway{Black: mines within two watersheds upstream. Orange: exactly two watersheds upstream. Blue: two or three watersheds upstream. Each is 2SLS with utility and state $\times$ year fixed effects.}
 \end{frame}
 
