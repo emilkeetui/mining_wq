@@ -250,7 +250,7 @@ citestyle=bwl-FU
         \item Upstream coal mining as an exogenous source of water pollution
         \item Instrumenting changes in coal production based on coal sulfur \%
     \end{itemize}
-    \chainbox{$\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ $\uparrow$ self-reporting costs + $\uparrow$ violation likelihood $\rightarrow$ $\downarrow$ self-reporting}
+    \chainbox{$\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ \mbox{$\uparrow$ self-reporting costs} + $\uparrow$ violation likelihood $\rightarrow$ $\downarrow$ self-reporting}
 \end{frame}
 
 \begin{frame}{Preview of results}
@@ -397,14 +397,17 @@ citestyle=bwl-FU
 
 % ---------------------------------------------------------------- 21
 \begin{frame}{\textbf{$\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution}}
-{\small
-\[
-\text{Pol}_{cht}= \beta\cdot\text{UpstreamCoalProd}_{ct} + \rho_c + \text{MajorRiverBasin}_h\cdot\tau_t + \epsilon_{cht}
-\]\par}
-\presreg[max width=\textwidth, max totalheight=0.40\textheight]{6yr_huc02fe_inorg_ravalli_2005_annprod_ab}
-\takeaway{\textbf{Increase without exceeding the MCL violation} \backuplink{concsum}{summary stats}}
-
-    \chainbox{$\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ $\uparrow$ self-reporting costs + \mbox{\sout{$\uparrow$ violation likelihood}}}
+\vspace{-4pt}
+{\small\centering
+$\text{Pol}_{cht}= \beta\cdot\text{UpstreamCoalProd}_{ct} + \rho_c + \text{MajorRiverBasin}_h\cdot\tau_t + \epsilon_{cht}$\par}
+\vspace{5pt}
+\presreg[max width=\textwidth, max totalheight=0.60\textheight]{6yr_huc02fe_inorg_ravalli_2005_annprod_ab}
+\par\vspace{6pt}
+{\footnotesize \textbf{Increase without exceeding the MCL violation} \backuplink{concsum}{summary stats}\par}
+\vspace{2pt}
+\begin{beamercolorbox}[sep=4pt,center,rounded=true,shadow=true]{block body}
+\scriptsize $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ $\uparrow$ self-reporting costs + \mbox{\sout{$\uparrow$ violation likelihood}}
+\end{beamercolorbox}
 \end{frame}
 
 % ---------------------------------------------------------------- 22
@@ -490,7 +493,7 @@ Second stage:
 \end{minipage}
 \par\medskip
 \vspace{0pt plus 1fill}
-\presreg[width=0.85\textwidth]{mr_concentration_lag_ols_k2_slide}
+\presreg{mr_concentration_lag_ols_k2_slide}
 \vspace{0pt plus 1fill}
     \chainbox{$\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ \mbox{$\uparrow$ self-reporting costs} $\rightarrow$ \mbox{$\downarrow$ self-reporting}}
 \vspace{0pt plus 1fill}
@@ -506,7 +509,7 @@ Second stage:
 
 % ---------------------------------------------------------------- 28
 \begin{frame}{Under-reporting increases inspections}
-\presreg{h2_snsv_d12_k2_2sls}
+\presreg[max width=1.1\textwidth]{h2_snsv_d12_k2_2sls}
 \takeaway{\begin{itemize}
     \item Inspection 3.4\% base rate.
     \item A watershed 1 SD lower in sulfur: $+$1.2 pp.

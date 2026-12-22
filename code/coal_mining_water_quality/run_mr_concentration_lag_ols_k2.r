@@ -164,7 +164,8 @@ if (!is.null(fwd) && !is.null(fwd6mon)) {
               "All specifications include utility and year fixed effects."),
     label = "tab:mr_concentration_lag_ols_k2_slide",
     title = "Nitrate MR violations following a reading above 50\\% of the MCL",
-    outfile = "mr_concentration_lag_ols_k2_slide", label_w_cm = 5, data_w_cm = 3.2)
+    outfile = "mr_concentration_lag_ols_k2_slide", label_w_cm = 3.9, data_w_cm = 3,
+    font_size = "\\footnotesize")
   for (f in c("mr_concentration_lag_ols_k2.tex", "mr_concentration_lag_ols_k2_present.tex")) {
     p <- file.path(ROOT, "output/reg", f)
     cat(sprintf("Output verified: %s exists=%s size=%d\n", p, file.exists(p), file.size(p)))
