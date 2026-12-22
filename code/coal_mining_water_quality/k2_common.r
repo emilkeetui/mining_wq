@@ -361,15 +361,16 @@ add_n_to_present <- function(notes_present, n_note) {
 }
 
 # Float shell: centered table, caption and notes in minipages of table width.
-table_shell <- function(label, title, total_w, body_lines, note_text) {
+table_shell <- function(label, title, total_w, body_lines, note_text,
+                        font_size = "\\small", tabcolsep_pt = 4) {
   c(
     "\\begin{table}[htbp]",
     "\\centering",
     paste0("\\begin{minipage}{", total_w, "}"),
     paste0("\\caption{\\label{", label, "} ", title, "}"),
     "\\end{minipage}",
-    "\\small",
-    "{\\setlength{\\tabcolsep}{4pt}%",
+    font_size,
+    paste0("{\\setlength{\\tabcolsep}{", tabcolsep_pt, "pt}%"),
     body_lines,
     "}",
     if (!is.null(note_text)) c(
@@ -407,15 +408,15 @@ get_term <- function(model, term) {
 # Explicit (coef/se)^2 on post95:sulfur_mean0, exactly as
 # run_step_instrument_grid.r:88-99. `endog` is the instrumented regressor
 # (default: upstream mine count, so existing callers are unchanged).
-f_clustered <- function(dat, fe_str, endog = "num_coal_mines_linked_sum") {
+f_clustered <- function(dat, fe_str, endog = "num_coal_mines_linked_sum", instr = "post95:sulfur_mean0") {
   fs <- tryCatch(
-    fixest::feols(as.formula(paste0(endog, " ~ post95:sulfur_mean0 + num_facilities | ", fe_str)),
+    fixest::feols(as.formula(paste0(endog, " ~ ", instr, " + num_facilities | ", fe_str)),
                   data = dat, cluster = ~PWSID, warn = FALSE, notes = FALSE),
     error = function(e) NULL
   )
-  if (is.null(fs) || !("post95:sulfur_mean0" %in% names(coef(fs)))) return(NA_real_)
-  fs_coef <- coef(fs)["post95:sulfur_mean0"]
-  fs_se   <- fixest::se(fs)["post95:sulfur_mean0"]
+  if (is.null(fs) || !(instr %in% names(coef(fs)))) return(NA_real_)
+  fs_coef <- coef(fs)[instr]
+  fs_se   <- fixest::se(fs)[instr]
   round((fs_coef / fs_se)^2, 2)
 }
 
@@ -501,7 +502,7 @@ render_panel_k2 <- function(dat, outcomes, fe_specs, dict,
     ols_list[[j]] <- fixest::feols(f_ols, data = dat_y, cluster = ~PWSID, warn = FALSE, notes = FALSE)
     rf_list[[j]]  <- fixest::feols(f_rf,  data = dat_y, cluster = ~PWSID, warn = FALSE, notes = FALSE)
     iv_list[[j]]  <- fixest::feols(f_iv,  data = dat_y, cluster = ~PWSID, warn = FALSE, notes = FALSE)
-    f_vals[j]     <- f_clustered(dat_y, fe, endog = coalvar)
+    f_vals[j]     <- f_clustered(dat_y, fe, endog = coalvar, instr = instr_str)
     n_utils[j]    <- length(fixest::fixef(iv_list[[j]])$PWSID)
     n_obs[j]      <- nobs(iv_list[[j]])
   }
@@ -785,7 +786,8 @@ slide_cells <- function(terms_by_row, digits = 2) {
 
 render_slide_table_k2 <- function(blocks, col_headers, superheader = NULL, stat_rows = NULL,
                                   notes = character(0), label, title, outfile,
-                                  label_w_cm = 5.5, data_w_cm = 2.5, digits = 2) {
+                                  label_w_cm = 5.5, data_w_cm = 2.5, digits = 2,
+                                  font_size = "\\small", tabcolsep_pt = 4) {
   # Writes output/reg/<outfile>_present.tex only (no paper version).
   n_col    <- length(col_headers)
   col_spec <- paste0(">{\\raggedright\\arraybackslash}p{", label_w_cm, "cm}",
@@ -811,12 +813,13 @@ render_slide_table_k2 <- function(blocks, col_headers, superheader = NULL, stat_
                  if (!is.null(superheader)) paste0(" & \\multicolumn{", n_col, "}{c}{", superheader, "} \\\\"),
                  paste0(" & ", paste(col_headers, collapse = " & "), " \\\\"),
                  body, stat, "\\bottomrule", "\\end{tabular}")
-  tw <- table_width(c(label_w_cm, rep(data_w_cm, n_col)))
+  tw <- table_width(c(label_w_cm, rep(data_w_cm, n_col)), tabcolsep_pt = tabcolsep_pt)
   stopifnot(!tw$needs_scale)
   note <- paste("\\textit{Notes:}", paste(c(notes, "Standard errors clustered at the utility level."), collapse = " "),
                 STARS_LEGEND_MBOX)
   path <- file.path(ROOT, "output/reg", paste0(outfile, "_present.tex"))
-  writeLines(table_shell(label, title, tw$total_w, tab_lines, note), path)
+  writeLines(table_shell(label, title, tw$total_w, tab_lines, note,
+                         font_size = font_size, tabcolsep_pt = tabcolsep_pt), path)
   cat("  Slide table written:", path, "\n")
   invisible(path)
 }

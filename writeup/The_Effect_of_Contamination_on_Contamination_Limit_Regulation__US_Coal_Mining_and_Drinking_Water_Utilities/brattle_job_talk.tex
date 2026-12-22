@@ -168,7 +168,7 @@ citestyle=bwl-FU
         \item Healthcare HIPAA violation disclosure
         \item Energy firms self-report anti-competitiveness/negligence to the Federal Energy Regulatory Commission
         \item Public companies' SOX self-report financial statements
-        \item Drinking water utilities' water quality
+        \item Drinking water utilities' water quality (this project)
     \end{itemize}
     \end{itemize}
 \end{frame}
@@ -250,7 +250,7 @@ citestyle=bwl-FU
         \item Upstream coal mining as an exogenous source of water pollution
         \item Instrumenting changes in coal production based on coal sulfur \%
     \end{itemize}
-    \chainbox{$\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ $\uparrow$ self-reporting costs + $\uparrow$ violation likelihood $\rightarrow$ $\downarrow$ self-reporting}
+    \chainbox{$\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ \mbox{$\uparrow$ self-reporting costs} + $\uparrow$ violation likelihood $\rightarrow$ $\downarrow$ self-reporting}
 \end{frame}
 
 \begin{frame}{Preview of results}
@@ -317,12 +317,20 @@ citestyle=bwl-FU
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Safe Drinking Water Act: enforcement and penalties}
+\begin{frame}{Safe Drinking Water Act: enforcement under-reporting and quality violations}
 \begin{itemize}
     \item No self-report $\rightarrow$ monitoring and reporting (``MR'') violation
 \end{itemize}
 \smallskip
 \pressum[max width=\textwidth, max totalheight=0.75\textheight]{enforcement_mr_mcl_national_costs}
+\end{frame}
+
+\begin{frame}{Model: motivation}
+    \begin{itemize}
+        \item Cannot distinguish cause of under-reporting by observing water quality
+        \item If regulator follows up/investigates then I infer firm behavior
+        \item Model firm and regulator behavior that produces empirical tests that distinguish under-reporting due to costs vs concealment
+    \end{itemize}
 \end{frame}
 
 \begin{frame}{Model: self-reporting/under-reporting costs}
@@ -345,7 +353,7 @@ citestyle=bwl-FU
 
 \end{frame}
 
-\begin{frame}{Model: concealment or cost?}
+\begin{frame}{Model: inferring hidden behavior from regulator action}
 \vfill
 \[
 \underbrace{c + q(a)\,r}_{\text{report}} \;\lessgtr\; \underbrace{t + p\,q(a)\,s}_{\text{under-report}}
@@ -397,16 +405,31 @@ citestyle=bwl-FU
 
 % ---------------------------------------------------------------- 21
 \begin{frame}{\textbf{$\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution}}
-{\small
-\[
-\text{Pol}_{cht}= \beta\cdot\text{UpstreamCoalProd}_{ct} + \rho_c + \text{MajorRiverBasin}_h\cdot\tau_t + \epsilon_{cht}
-\]\par}
-\presreg[max width=\textwidth, max totalheight=0.40\textheight]{6yr_huc02fe_inorg_ravalli_2005_annprod_ab}
-\takeaway{\textbf{Increase without exceeding the MCL violation} \backuplink{concsum}{summary stats}}
-
-    \chainbox{$\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ $\uparrow$ self-reporting costs + \mbox{\sout{$\uparrow$ violation likelihood}}}
+\vspace{-4pt}
+{\small\centering
+$\text{Pol}_{cht}= \beta\cdot\text{UpstreamCoalProd}_{ct} + \rho_c + \text{MajorRiverBasin}_h\cdot\tau_t + \epsilon_{cht}$\par}
+\vspace{5pt}
+\presreg[max width=\textwidth, max totalheight=0.60\textheight]{6yr_huc02fe_inorg_ravalli_2005_annprod_ab}
+\par\vspace{6pt}
+{\footnotesize \textbf{Increase without exceeding the MCL violation} \backuplink{concsum}{summary stats}\par}
+\vspace{2pt}
+\begin{beamercolorbox}[sep=4pt,center,rounded=true,shadow=true]{block body}
+$\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ $\uparrow$ self-reporting costs + \mbox{\sout{$\uparrow$ violation likelihood}}
+\end{beamercolorbox}
 \end{frame}
 
+\begin{frame}{Cost changes outside utility control}
+    \begin{itemize}
+        \item Need changes in water pollution outside of utility control to study firm's self-reporting responses
+        \item Coal mining is mainly outside of utility control
+        \item Large change to the location of coal production occurred after the Acid Rain Program (ARP) in 1995
+        \begin{itemize}
+            \item Outside of utility control
+            \item Changes water pollution and self-reporting/under-reporting costs
+            \item Provides an instrumental variable for coal production
+        \end{itemize}
+    \end{itemize}
+\end{frame}
 % ---------------------------------------------------------------- 22
 \begin{frame}{Instrumental variable of coal production}
 \begin{itemize}\small
@@ -418,7 +441,6 @@ citestyle=bwl-FU
 \item 1990 Acid Rain Program (ARP) capped SO$_2$ from power plants; Phase I deadline 1995
 \item Power plants (90\% of coal demand) switched to low sulfur coal ($<$2\% sulfur) \parencite{lattanzio2022clean}
 \item As good as random changes in coal production \parencite{stratford2015coalprod}
-
 \end{itemize}
 \end{frame}
 
@@ -490,7 +512,7 @@ Second stage:
 \end{minipage}
 \par\medskip
 \vspace{0pt plus 1fill}
-\presreg[width=0.85\textwidth]{mr_concentration_lag_ols_k2_slide}
+\presreg{mr_concentration_lag_ols_k2_slide}
 \vspace{0pt plus 1fill}
     \chainbox{$\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ \mbox{$\uparrow$ self-reporting costs} $\rightarrow$ \mbox{$\downarrow$ self-reporting}}
 \vspace{0pt plus 1fill}
@@ -506,7 +528,7 @@ Second stage:
 
 % ---------------------------------------------------------------- 28
 \begin{frame}{Under-reporting increases inspections}
-\presreg{h2_snsv_d12_k2_2sls}
+\presreg[max width=1.1\textwidth]{h2_snsv_d12_k2_2sls}
 \takeaway{\begin{itemize}
     \item Inspection 3.4\% base rate.
     \item A watershed 1 SD lower in sulfur: $+$1.2 pp.

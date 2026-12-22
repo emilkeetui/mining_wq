@@ -370,7 +370,8 @@ if (!IS_NEAREST) {
     superheader = "Monitoring and reporting (MR) violation",
     notes = c(slide_n, slide_fe, slide_f), label = "tab:2sls_dwnstrm_minevio_mr_ivsum_binvio_k2_slide",
     title = "Effect of coal mines on inorganic chemical violations at utilities",
-    outfile = "2sls_dwnstrm_minevio_mr_ivsum_binvio_k2_slide", data_w_cm = 3)
+    outfile = "2sls_dwnstrm_minevio_mr_ivsum_binvio_k2_slide",
+    label_w_cm = 4.1, data_w_cm = 1.85, font_size = "\\footnotesize")
 
   # Slide 25: regulator visits, 2SLS
   render_slide_table_k2(
@@ -379,7 +380,8 @@ if (!IS_NEAREST) {
     stat_rows   = list("First-stage F-statistic" = fmt_fixed(r46$f_vals)),
     notes = slide_n, label = "tab:h2_snsv_d12_k2_2sls",
     title = "Effect of coal mining on regulator visit probability by visit type",
-    outfile = "h2_snsv_d12_k2_2sls", label_w_cm = 4.6, data_w_cm = 2)
+    outfile = "h2_snsv_d12_k2_2sls", label_w_cm = 3.6, data_w_cm = 1.5,
+    font_size = "\\scriptsize", tabcolsep_pt = 2)
 
   # Slide 26: enforcement, 2SLS
   render_slide_table_k2(
@@ -387,7 +389,8 @@ if (!IS_NEAREST) {
     col_headers = c("Informal", "Formal", "None"), superheader = "Enforcement",
     notes = c(slide_n, slide_fe, slide_f), label = "tab:h3_inf_formal_d12_k2_2sls",
     title = "Effect of coal mining on enforcement actions by type",
-    outfile = "h3_inf_formal_d12_k2_2sls", data_w_cm = 3)
+    outfile = "h3_inf_formal_d12_k2_2sls",
+    label_w_cm = 4.1, data_w_cm = 1.85, font_size = "\\footnotesize")
 }
 
 cat("\n=== run_k2_main_tables.r DONE ===\n")

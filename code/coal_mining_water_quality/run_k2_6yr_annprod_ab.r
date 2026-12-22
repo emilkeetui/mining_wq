@@ -146,30 +146,41 @@ cat("Written:", out_reg, "\n")
 SLIDE_CHEMS <- c("arsenic", "nitrate")
 slide_ix    <- match(SLIDE_CHEMS, CHEMS)
 panel_mean  <- function(df, models, j) mean(df$VALUE[df$CHEMID_name == CHEMS[j]][fixest::obs(models[[j]])])
+# Every cell is centred under its column heading. Numbers sit left-aligned in a
+# box as wide as the widest number in the column, so decimals still line up;
+# parentheses and stars have zero width.
 slide_col <- lapply(slide_ix, function(j) {
   t_a <- get_term(models_a[[j]], regvar); t_b <- get_term(models_b[[j]], regvar)
-  split_align_cells(
-    fmt_sig(c(t_a$est, t_a$se, panel_mean(a_df, models_a, j), t_b$est, t_b$se, panel_mean(b_df, models_b, j))),
-    stars = c(stars_from_p(t_a$pval), 0L, 0L, stars_from_p(t_b$pval), 0L, 0L),
-    paren = c(FALSE, TRUE, FALSE, FALSE, TRUE, FALSE))
+  strs  <- fmt_sig(c(t_a$est, t_a$se, panel_mean(a_df, models_a, j), t_b$est, t_b$se, panel_mean(b_df, models_b, j)))
+  stars <- c(stars_from_p(t_a$pval), 0L, 0L, stars_from_p(t_b$pval), 0L, 0L)
+  paren <- c(FALSE, TRUE, FALSE, FALSE, TRUE, FALSE)
+  box_w <- paste0(0.5 * max(nchar(strs)) - 0.2, "em")
+  paste0("\\makebox[", box_w, "][l]{",
+         ifelse(paren, "\\makebox[0pt][r]{(}", ""), strs,
+         ifelse(paren, "\\rlap{)}", ""),
+         ifelse(stars > 0, paste0("\\rlap{$^{", strrep("*", stars), "}$}"), ""), "}")
 })
 slide_row <- function(label, k) paste0(label, " & ", paste(vapply(slide_col, `[`, character(1), k), collapse = " & "), " \\\\")
-slide_cen <- ">{\\centering\\arraybackslash}p{2.5cm}"
+slide_n_row <- function(models) paste0("Observations & ",
+  paste(fmt_int(vapply(models[slide_ix], nobs, numeric(1))), collapse = " & "), " \\\\")
+slide_cen <- ">{\\centering\\arraybackslash}p{2.3cm}"
 body_slide <- c(
-  paste0("\\begin{tabular}{p{6.2cm}", strrep(">{\\raggedleft\\arraybackslash}p{2.5cm}", 2), "}"),
+  "\\renewcommand{\\arraystretch}{0.88}",
+  paste0("\\begin{tabular}{p{5.3cm}", strrep(slide_cen, 2), "}"),
   "\\toprule",
-  paste0(" & ", paste0("\\multicolumn{1}{", slide_cen, "}{", unname(nice_chem[SLIDE_CHEMS]), "}", collapse = " & "), " \\\\"),
+  paste0(" & ", paste(unname(nice_chem[SLIDE_CHEMS]), collapse = " & "), " \\\\"),
   "\\midrule",
   "\\multicolumn{3}{l}{\\textbf{Panel A: Utilities with a coal mine one watershed upstream}} \\\\",
-  slide_row(ab_lab, 1), slide_row("", 2), ab_n(models_a[slide_ix]), slide_row("Mean concentration (mg/L)", 3),
+  slide_row(ab_lab, 1), slide_row("", 2), slide_n_row(models_a), slide_row("Mean concentration (mg/L)", 3),
   "\\midrule",
   "\\multicolumn{3}{l}{\\textbf{Panel B: Utilities with a coal mine within two watersheds upstream}} \\\\",
-  slide_row(ab_lab, 4), slide_row("", 5), ab_n(models_b[slide_ix]), slide_row("Mean concentration (mg/L)", 6),
+  slide_row(ab_lab, 4), slide_row("", 5), slide_n_row(models_b), slide_row("Mean concentration (mg/L)", 6),
   "\\bottomrule",
   "\\end{tabular}"
 )
-tw_slide <- table_width(c(6.2, 2.5, 2.5))
+tw_slide <- table_width(c(5.3, 2.3, 2.3))
 out_reg_present <- sub("\\.tex$", "_present.tex", out_reg)
-writeLines(table_shell(label, title, tw_slide$total_w, body_slide, note_reg_present), out_reg_present)
+writeLines(table_shell(label, title, tw_slide$total_w, body_slide, note_reg_present,
+                       font_size = "\\footnotesize"), out_reg_present)
 cat("Written:", out_reg_present, "\n")
 cat("\n=== run_k2_6yr_annprod_ab.r DONE ===\n")
