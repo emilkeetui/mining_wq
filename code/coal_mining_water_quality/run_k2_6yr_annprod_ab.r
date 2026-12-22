@@ -84,7 +84,7 @@ cat("Panel B models
 # are decimal-aligned within each column with fixed-width integer/fraction boxes.
 note_reg_present <- paste0(
   "\\textit{Notes:} SYR2 1998--2005. Standard errors clustered at the utility level. ",
-  "*** p$<$0.01, ** p$<$0.05, * p$<$0.1."
+  STARS_LEGEND_MBOX
 )
 note_reg <- paste0(
   "\\textit{Notes:} Within each chemical, the column shows mean measured concentration ",
@@ -141,7 +141,35 @@ title <- "Effect of annual upstream coal production on inorganic chemicals, SYR2
 label <- "tab:6yr_huc02fe_inorg_ravalli_2005_annprod_ab"
 writeLines(table_shell(label, title, tw_ab$total_w, body_ab, note_reg), out_reg)
 cat("Written:", out_reg, "\n")
+# Slide version: arsenic and nitrate only, with the estimation-sample mean
+# concentration under each panel's observation count.
+SLIDE_CHEMS <- c("arsenic", "nitrate")
+slide_ix    <- match(SLIDE_CHEMS, CHEMS)
+panel_mean  <- function(df, models, j) mean(df$VALUE[df$CHEMID_name == CHEMS[j]][fixest::obs(models[[j]])])
+slide_col <- lapply(slide_ix, function(j) {
+  t_a <- get_term(models_a[[j]], regvar); t_b <- get_term(models_b[[j]], regvar)
+  split_align_cells(
+    fmt_sig(c(t_a$est, t_a$se, panel_mean(a_df, models_a, j), t_b$est, t_b$se, panel_mean(b_df, models_b, j))),
+    stars = c(stars_from_p(t_a$pval), 0L, 0L, stars_from_p(t_b$pval), 0L, 0L),
+    paren = c(FALSE, TRUE, FALSE, FALSE, TRUE, FALSE))
+})
+slide_row <- function(label, k) paste0(label, " & ", paste(vapply(slide_col, `[`, character(1), k), collapse = " & "), " \\\\")
+slide_cen <- ">{\\centering\\arraybackslash}p{2.5cm}"
+body_slide <- c(
+  paste0("\\begin{tabular}{p{6.2cm}", strrep(">{\\raggedleft\\arraybackslash}p{2.5cm}", 2), "}"),
+  "\\toprule",
+  paste0(" & ", paste0("\\multicolumn{1}{", slide_cen, "}{", unname(nice_chem[SLIDE_CHEMS]), "}", collapse = " & "), " \\\\"),
+  "\\midrule",
+  "\\multicolumn{3}{l}{\\textbf{Panel A: Utilities with a coal mine one watershed upstream}} \\\\",
+  slide_row(ab_lab, 1), slide_row("", 2), ab_n(models_a[slide_ix]), slide_row("Mean concentration (mg/L)", 3),
+  "\\midrule",
+  "\\multicolumn{3}{l}{\\textbf{Panel B: Utilities with a coal mine within two watersheds upstream}} \\\\",
+  slide_row(ab_lab, 4), slide_row("", 5), ab_n(models_b[slide_ix]), slide_row("Mean concentration (mg/L)", 6),
+  "\\bottomrule",
+  "\\end{tabular}"
+)
+tw_slide <- table_width(c(6.2, 2.5, 2.5))
 out_reg_present <- sub("\\.tex$", "_present.tex", out_reg)
-writeLines(table_shell(label, title, tw_ab$total_w, body_ab, note_reg_present), out_reg_present)
+writeLines(table_shell(label, title, tw_slide$total_w, body_slide, note_reg_present), out_reg_present)
 cat("Written:", out_reg_present, "\n")
 cat("\n=== run_k2_6yr_annprod_ab.r DONE ===\n")

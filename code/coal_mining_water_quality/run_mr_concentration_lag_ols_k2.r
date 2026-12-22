@@ -17,6 +17,7 @@
 # Outputs: terminal printout, and (as of 2026-09-14, extending the original
 #          terminal-only diagnostic per the k2 main.tex table plan)
 #          output/reg/mr_concentration_lag_ols_k2.tex (+ _present.tex)
+#          output/reg/mr_concentration_lag_ols_k2_slide_present.tex
 # Author: EK  Date: 2026-09-14
 # ============================================================
 
@@ -152,6 +153,18 @@ if (!is.null(fwd) && !is.null(fwd6mon)) {
     note_text_fn = note_k2_fn, notes_present = note_k2_present,
     label_w_cm  = 5, data_w_cm = 2.5, present_n = TRUE
   )
+  # Slide version for brattle_job_talk.tex: numbers centred under the headings
+  render_slide_table_k2(
+    blocks = list(list(rows = list(
+      list(label = "Concen. $>$ 50\\% MCL",  terms = list(get_term(fwd, "near_mcl"),    get_term(fwd6mon, "near_mcl"))),
+      list(label = "Mean concen. (z-score)", terms = list(get_term(fwd, "mean_conc_z"), get_term(fwd6mon, "mean_conc_z")))))),
+    col_headers = c("Nitrate MR (1-yr)", "Nitrate MR (6-mon)"),
+    notes = c(n_block(c(nobs(fwd), nobs(fwd6mon)),
+                      c(length(fixest::fixef(fwd)$PWSID), length(fixest::fixef(fwd6mon)$PWSID)))$note,
+              "All specifications include utility and year fixed effects."),
+    label = "tab:mr_concentration_lag_ols_k2_slide",
+    title = "Nitrate MR violations following a reading above 50\\% of the MCL",
+    outfile = "mr_concentration_lag_ols_k2_slide", label_w_cm = 5, data_w_cm = 3.2)
   for (f in c("mr_concentration_lag_ols_k2.tex", "mr_concentration_lag_ols_k2_present.tex")) {
     p <- file.path(ROOT, "output/reg", f)
     cat(sprintf("Output verified: %s exists=%s size=%d\n", p, file.exists(p), file.size(p)))

@@ -471,11 +471,9 @@ render_panel_k2 <- function(dat, outcomes, fe_specs, dict,
                              title, label, outfile,
                              depvar_sentence, extra_note = NULL, superheader = NULL,
                              notes_present = NULL, digits = 2, compact_layout = FALSE,
-                             present_n = FALSE, present_2sls_only = FALSE) {
+                             present_n = FALSE) {
   # present_n = TRUE: the _present.tex notes also report N when it is the same
   # in every column (with compact_layout, a varying N is already a table row).
-  # present_2sls_only = TRUE: also write <outfile>_2sls_present.tex, a slide
-  # version with the OLS and RF rows removed (needs notes_present).
   # compact_layout = TRUE: first-stage F-statistic as a table row (not in the
   # notes), N and number of utilities in the notes (not as table rows), and
   # decimal-aligned figures with no gap between "(" and the standard error.
@@ -672,35 +670,6 @@ render_panel_k2 <- function(dat, outcomes, fe_specs, dict,
     out_path_present <- file.path(ROOT, "output/reg", paste0(outfile, "_present.tex"))
     writeLines(table_lines_present, out_path_present)
     cat("  k2 panel presentation table written to:", out_path_present, "\n")
-
-    # 2SLS-only presentation companion (<outfile>_2sls_present.tex): same
-    # header, 2SLS coefficient rows, and the FE / N / F-statistic rows that
-    # close panel_rf; the OLS and RF rows are dropped.
-    if (present_2sls_only) {
-      panel_iv_only <- wrap_panel(c(
-        paste0("\\begin{tabular}{", col_spec, "}"),
-        "\\toprule",
-        superheader_lines,
-        header_block,
-        "\\hline",
-        title_row("2SLS"),
-        coef_line(iv_cells, coal_lab),
-        se_line(iv_cells),
-        "\\hline",
-        fe_rows_out,
-        if (compact_layout) c(n_block(n_obs, n_utils)$rows, f_stat_row) else c(n_util_row, n_obs_row),
-        "\\bottomrule",
-        "\\end{tabular}"
-      ))
-      lines_2sls <- build_table_lines(notes_present)
-      i0 <- which(lines_2sls == "{\\setlength{\\tabcolsep}{4pt}%")
-      i1 <- which(lines_2sls == "}")[1]
-      lines_2sls <- c(lines_2sls[1:i0], panel_iv_only, lines_2sls[i1:length(lines_2sls)])
-      lines_2sls <- sub(paste0("\\label{", label, "}"), paste0("\\label{", label, "_2sls}"), lines_2sls, fixed = TRUE)
-      out_path_2sls <- file.path(ROOT, "output/reg", paste0(outfile, "_2sls_present.tex"))
-      writeLines(lines_2sls, out_path_2sls)
-      cat("  k2 2SLS-only presentation table written to:", out_path_2sls, "\n")
-    }
   }
 
   invisible(list(f_vals = f_vals, n_utils = n_utils, n_obs = n_obs,
@@ -782,4 +751,72 @@ render_coef_table_k2 <- function(rows, col_headers, superheader = NULL, colnums 
     write_one(if (present_n) add_n_to_present(notes_present, nb$note) else notes_present,
               file.path(ROOT, "output/reg", paste0(outfile, "_present.tex")))
   invisible(tw)
+}
+
+# ── 8. Slide table (Brattle talk) ────────────────────────────────────────────
+# Numbers are
+# centred under their column heading: the sign, parentheses and stars are
+# zero-width, so they do not shift the digits off centre. Within a column,
+# coefficients and SEs are padded to a common integer width so decimals align.
+# blocks: list of list(title = NULL or "2SLS", rows = list(list(label, terms)));
+#   terms = list of get_term() lists, one per column.
+# stat_rows: named list label -> character vector (already formatted), one per column.
+# notes: character vector of sentences placed before the clustering sentence.
+STARS_LEGEND_MBOX <- "\\mbox{*** p$<$0.01, ** p$<$0.05, * p$<$0.1.}"
+
+slide_cells <- function(terms_by_row, digits = 2) {
+  # terms_by_row: list (rows) of get_term() lists for ONE column
+  f     <- function(x) sprintf(paste0("%.", digits, "f"), abs(x))
+  int_w <- function(s) nchar(sub("\\..*$", "", s))
+  w     <- max(vapply(terms_by_row, function(t) max(int_w(f(t$est)), int_w(f(t$se))), numeric(1)))
+  pad   <- function(s) paste0(strrep("\\phantom{0}", w - int_w(s)), s)
+  lapply(terms_by_row, function(t) {
+    n_st <- stars_from_p(t$pval)
+    neg  <- t$est < 0 && as.numeric(f(t$est)) != 0
+    # sign / "(" sit directly against the first digit, after any padding
+    lead <- function(s, ch) sub("^((\\\\phantom\\{0\\})*)", paste0("\\1\\\\makebox[0pt][r]{", ch, "}"), s, perl = TRUE)
+    list(
+      coef = paste0(if (neg) lead(pad(f(t$est)), "-") else pad(f(t$est)),
+                    if (n_st > 0) paste0("\\makebox[0pt][l]{$^{", strrep("*", n_st), "}$}") else ""),
+      se   = paste0(lead(pad(f(t$se)), "("), "\\makebox[0pt][l]{)}")
+    )
+  })
+}
+
+render_slide_table_k2 <- function(blocks, col_headers, superheader = NULL, stat_rows = NULL,
+                                  notes = character(0), label, title, outfile,
+                                  label_w_cm = 5.5, data_w_cm = 2.5, digits = 2) {
+  # Writes output/reg/<outfile>_present.tex only (no paper version).
+  n_col    <- length(col_headers)
+  col_spec <- paste0(">{\\raggedright\\arraybackslash}p{", label_w_cm, "cm}",
+                     strrep(paste0(">{\\centering\\arraybackslash}p{", data_w_cm, "cm}"), n_col))
+  all_rows <- unlist(lapply(blocks, `[[`, "rows"), recursive = FALSE)
+  by_col   <- lapply(seq_len(n_col), function(j) slide_cells(lapply(all_rows, function(r) r$terms[[j]]), digits))
+  i <- 0
+  body <- character(0)
+  for (b in seq_along(blocks)) {
+    body <- c(body, "\\midrule",
+              if (!is.null(blocks[[b]]$title)) paste0("\\multicolumn{", n_col + 1, "}{l}{", blocks[[b]]$title, "} \\\\"))
+    for (r in blocks[[b]]$rows) {
+      i <- i + 1
+      body <- c(body,
+        paste0(r$label, " & ", paste(vapply(by_col, function(cc) cc[[i]]$coef, character(1)), collapse = " & "), " \\\\"),
+        paste0(" & ", paste(vapply(by_col, function(cc) cc[[i]]$se, character(1)), collapse = " & "), " \\\\"))
+    }
+  }
+  stat <- if (!is.null(stat_rows)) c("\\midrule",
+    vapply(names(stat_rows), function(nm) paste0(nm, " & ", paste(stat_rows[[nm]], collapse = " & "), " \\\\"),
+           character(1), USE.NAMES = FALSE))
+  tab_lines <- c(paste0("\\begin{tabular}{", col_spec, "}"), "\\toprule",
+                 if (!is.null(superheader)) paste0(" & \\multicolumn{", n_col, "}{c}{", superheader, "} \\\\"),
+                 paste0(" & ", paste(col_headers, collapse = " & "), " \\\\"),
+                 body, stat, "\\bottomrule", "\\end{tabular}")
+  tw <- table_width(c(label_w_cm, rep(data_w_cm, n_col)))
+  stopifnot(!tw$needs_scale)
+  note <- paste("\\textit{Notes:}", paste(c(notes, "Standard errors clustered at the utility level."), collapse = " "),
+                STARS_LEGEND_MBOX)
+  path <- file.path(ROOT, "output/reg", paste0(outfile, "_present.tex"))
+  writeLines(table_shell(label, title, tw$total_w, tab_lines, note), path)
+  cat("  Slide table written:", path, "\n")
+  invisible(path)
 }

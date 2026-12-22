@@ -1,7 +1,7 @@
 # ============================================================
 # Script: map_east_prod_sulfur_inset.py
-# Purpose: Slide-ready maps of (A) change in coal production 1985-2005 and
-#          (B) mean coal sulfur content, cropped to the eastern coal fields
+# Purpose: Slide-ready maps of (A) mean coal sulfur content and (B) change
+#          in coal production 1985-2005, cropped to the eastern coal fields
 #          with an inset for Utah/Colorado; identical crop and base map.
 # Inputs:  clean_data/coal_huc_prod.csv
 #          clean_data/huc_coal_charac_geom_match.parquet
@@ -200,8 +200,8 @@ for kind, out in (("prod", OUT_A), ("sulfur", OUT_B)):
     print(f"Saved: {out}")
 
 fig, axes = plt.subplots(1, 2, figsize=(2 * H * asp, H + 0.4))
-draw_panel(axes[0], "prod",   "A. Change in coal production")
-draw_panel(axes[1], "sulfur", "B. Mean coal sulfur content")
+draw_panel(axes[0], "sulfur", "A. Mean coal sulfur content")
+draw_panel(axes[1], "prod",   "B. Change in coal production")
 fig.tight_layout(w_pad=1.0)
 fig.savefig(str(OUT_AB), dpi=200, bbox_inches="tight", facecolor="white")
 plt.close(fig)
