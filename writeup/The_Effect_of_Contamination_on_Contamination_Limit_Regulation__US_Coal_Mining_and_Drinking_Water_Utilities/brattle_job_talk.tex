@@ -205,7 +205,7 @@ citestyle=bwl-FU
         \item \textbf{Drinking water}: In 2023, 15 million households (13\%) served by utilities that under-report (author's calculation from SDWIS and Census)
         \item \textbf{Healthcare}: 22\% of ransomware attacks on providers are missing from public HIPAA breach data \parencite{neprash2022trends}
         \item \textbf{Public companies}: 72\% of firms with a material weakness in accounting controls disclosed it only after restating their accounts \parencite{rice2015teeth}
-        \item \textbf{Energy}: 15\% of noncompliance with electric grid reliability standards in 2023 was not self-reported \parencite{nerc2024annual}
+        \item \textbf{Energy}: 15\% of reported noncompliance with electric grid reliability standards in 2023 was not self-reported \parencite{nerc2024annual}
     \end{itemize}
 \end{frame}
 \begin{frame}{Self-report violation or under-report to avoid detection}
@@ -250,9 +250,7 @@ citestyle=bwl-FU
 \figcaption{Jay Clayton, US attorney for the Southern District of New York: ‘If you don’t report and we find it, we’re going to kill you’ \copyright Ted Shaffrey/AP}
 \end{column}
 \end{columns}
-\begin{itemize}
-    \item Reducing under-reporting requires identifying the cause: concealing violations or reporting costs
-\end{itemize}
+\chainbox{Reducing under-reporting requires identifying the cause: concealing violations or reporting costs}
 \end{frame}
 % ---------------------------------------------------------------- 4
 
@@ -286,6 +284,7 @@ citestyle=bwl-FU
         \end{itemize}
         \item Upstream coal mining as an exogenous source of water pollution
         \begin{itemize}
+            \item Outside of utility control
             \item National changes in coal demand from the 1990 Acid Rain Program
             \item Demand for low sulfur coal ($<2\%$) increased
         \end{itemize}
@@ -463,22 +462,10 @@ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow
 \end{beamercolorbox}
 \end{frame}
 
-\begin{frame}{Cost changes outside utility control}
-    \begin{itemize}
-        \item Need changes in water pollution outside of utility control to study firm's self-reporting responses
-        \item Coal mining is mainly outside of utility control
-        \item Large change to the location of coal production occurred after the Acid Rain Program (ARP) in 1995
-        \begin{itemize}
-            \item Outside of utility control
-            \item Changes water pollution and self-reporting/under-reporting costs
-            \item Provides an instrumental variable for coal production
-        \end{itemize}
-    \end{itemize}
-\end{frame}
 % ---------------------------------------------------------------- 22
 \begin{frame}{Instrumental variable of coal production}
 \begin{itemize}\small
-\item Mines and utilities are not randomly located:
+\item OLS is biased since mines and utilities are not randomly located:
 \begin{itemize}
     \item Regulator prevents mines upstream of vulnerable utilities (OVB)
     \item Utilities detecting high pollution shutdown upstream coal mines (reverse causality)
