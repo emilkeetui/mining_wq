@@ -31,3 +31,9 @@
 - claim-verifier: no FAILs. Wording tightened (public HIPAA data; material control weakness; potential violations; author's calculation).
 - 85% coverage: USGS about 84-87% in 1995-2015, 83% in 2020; EPA 95% in 2021 (would give 16.4M in 2023). 1985 value not found.
 - 2023 may still rise: 13% of 2022 violations were first reported two years later.
+
+## 2026-12-23: source check and slide edits (user request)
+- Merged origin/master (Overleaf edits) into brattle-slides-17-26; kept the GitHub version of the talk in the one conflict.
+- Energy bullet now uses only the 15% (NERC 2024, printed p. 15; standards from Figures 6-7). The 250 of 1,700 is dropped.
+- Added pcaob2012observations and cited it on the slide, per the user's note.
+- OPEN: PCAOB's 22% (p. iv) is integrated audits in 2011 inspections where the AUDITOR's internal control opinion lacked support, not companies failing to self-report. Slide wording left as the user wrote it; flagged.
