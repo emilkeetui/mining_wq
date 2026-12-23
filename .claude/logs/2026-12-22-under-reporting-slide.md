@@ -37,3 +37,4 @@
 - Energy bullet now uses only the 15% (NERC 2024, printed p. 15; standards from Figures 6-7). The 250 of 1,700 is dropped.
 - Added pcaob2012observations and cited it on the slide, per the user's note.
 - OPEN: PCAOB's 22% (p. iv) is integrated audits in 2011 inspections where the AUDITOR's internal control opinion lacked support, not companies failing to self-report. Slide wording left as the user wrote it; flagged.
+- RESOLVED: "Public companies" bullet now uses Rice, Weber and Wu (2015), p. 1180: 314 of 434 restating firms with an acknowledged material weakness (72%, own division) disclosed it only in hindsight. Full-sample counts (134 / 525 of 659) are on p. 1179. User asked to leave the counts and "author's calculation" off the slide. pcaob2012observations is now uncited.
