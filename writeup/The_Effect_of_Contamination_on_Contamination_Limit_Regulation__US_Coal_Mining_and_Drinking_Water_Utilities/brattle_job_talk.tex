@@ -185,7 +185,7 @@ citestyle=bwl-FU
 \titlepage
 \end{frame}
 
-\begin{frame}{Regulation with self-reporting}
+\begin{frame}{Self-reporting regulation}
 \begin{itemize}
     \item Firms monitor themselves and report to regulators
 
@@ -193,14 +193,25 @@ citestyle=bwl-FU
     \begin{itemize}
         \item Healthcare HIPAA violation disclosure
         \item Energy firms self-report anti-competitiveness/negligence to the Federal Energy Regulatory Commission
-        \item Public companies' SOX self-report financial statements
+        \item Public companies' 10-K filing; self-report any weaknesses in accounting (SOX 404)
         \item Drinking water utilities' water quality (this project)
     \end{itemize}
-    \item A firm decides to under-report or self-report by comparing their costs
     \end{itemize}
 \end{frame}
 
-\begin{frame}{Under-reporting to avoid a penalty for a violation}
+% SDWIS shares and households: code/coal_mining_water_quality/under_reporting_prevalence.py
+\begin{frame}{How common is under-reporting?}
+    \begin{itemize}
+        \item \textbf{Drinking water}: \textbf{2023}: 15 million households (13\%) served by utilities that under-report (author's calculation from SDWIS and Census)
+        \item \textbf{Healthcare}: 84 of 374 ransomware attacks on providers (22\%) are missing from public HIPAA breach data \parencite{neprash2022trends}
+        \item \textbf{Public companies}: audits found 22\% of firms failed to self-report that their accounting was deficient \parencite{[create this citation and cite here: Public Company Accounting Oversight Board (PCAOB). 2012. Observations from 2010 Inspections of
+Domestic Annually Inspected Firms Regarding Deficiencies in Audits of Internal Control Over
+Financial Reporting. PCAOB Release No. 2012-006. (December 10). Available at: http://pcaobus.
+org/inspections/documents/12102012_release_2012_06.pdf]}
+        \item \textbf{Energy}: about 250 of 1,700 potential electric reliability violations in 2023 (15\%) were not self-reported (author's calculation from \cite{nerc2024annual, nerc2025filing})
+    \end{itemize}
+\end{frame}
+\begin{frame}{Self-report violation or under-report to avoid detection}
 
 \begin{columns}[T]
 \begin{column}{0.5\textwidth}
@@ -214,7 +225,7 @@ citestyle=bwl-FU
 \end{columns}
 \end{frame}
 
-\begin{frame}{Under-reporting to avoid the cost of reporting}
+\begin{frame}{Under-report to reduce the cost of reporting}
 \begin{columns}[T]
 \begin{column}{0.5\textwidth}
 \includegraphics[width=\textwidth]{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/fortune taxes.png}
@@ -226,17 +237,15 @@ citestyle=bwl-FU
 \end{columns}
 \end{frame}
 
-\begin{frame}{Enforcement against under-reporting and violations}
+\begin{frame}{Enforcement against under-reporting and concealment}
 \begin{columns}[c]
 \begin{column}{0.5\textwidth}
 \begin{itemize}
 \item Penalties for under-reporting
-        \item Inspections
+        \item Inspections after under-reporting
         \begin{itemize}
-            \item Higher penalty for a discovered hidden violation
+            \item Higher penalties for a violation discovered during inspection
         \end{itemize}
-
-\item Reducing under-reporting should depend on the cause: concealing violations or costs
 \end{itemize}
 \end{column}
 \begin{column}{0.48\textwidth}
@@ -244,14 +253,11 @@ citestyle=bwl-FU
 \figcaption{Jay Clayton, US attorney for the Southern District of New York: ‘If you don’t report and we find it, we’re going to kill you’ \copyright Ted Shaffrey/AP}
 \end{column}
 \end{columns}
+\begin{itemize}
+    \item Reducing under-reporting depends on the cause: concealing violations or reporting costs
+\end{itemize}
 \end{frame}
 % ---------------------------------------------------------------- 4
-
-\begin{frame}{How common is under-reporting?}
-    \begin{itemize}
-        \item 
-    \end{itemize}
-\end{frame}
 
 \begin{frame}{Research question}
     \vfill
