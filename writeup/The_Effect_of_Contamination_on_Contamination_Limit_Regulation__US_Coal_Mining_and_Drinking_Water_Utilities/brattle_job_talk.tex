@@ -202,10 +202,10 @@ citestyle=bwl-FU
 % SDWIS shares and households: code/coal_mining_water_quality/under_reporting_prevalence.py
 \begin{frame}{How common is under-reporting?}
     \begin{itemize}
-        \item \textbf{Drinking water}: \textbf{2023}: 15 million households (13\%) served by utilities that under-report (author's calculation from SDWIS and Census)
-        \item \textbf{Healthcare}: 84 of 374 ransomware attacks on providers (22\%) are missing from public HIPAA breach data \parencite{neprash2022trends}
+        \item \textbf{Drinking water}: In 2023, 15 million households (13\%) served by utilities that under-report (author's calculation from SDWIS and Census)
+        \item \textbf{Healthcare}: 22\% of ransomware attacks on providers are missing from public HIPAA breach data \parencite{neprash2022trends}
         \item \textbf{Public companies}: 72\% of firms with a material weakness in accounting controls disclosed it only after restating their accounts \parencite{rice2015teeth}
-        \item \textbf{Energy}: 15\% of reported noncompliance with electric grid reliability standards in 2023, such as cybersecurity and equipment ratings, was not self-reported \parencite{nerc2024annual}
+        \item \textbf{Energy}: 15\% of noncompliance with electric grid reliability standards in 2023 was not self-reported \parencite{nerc2024annual}
     \end{itemize}
 \end{frame}
 \begin{frame}{Self-report violation or under-report to avoid detection}
@@ -251,7 +251,7 @@ citestyle=bwl-FU
 \end{column}
 \end{columns}
 \begin{itemize}
-    \item Reducing under-reporting depends on the cause: concealing violations or reporting costs
+    \item Reducing under-reporting requires identifying the cause: concealing violations or reporting costs
 \end{itemize}
 \end{frame}
 % ---------------------------------------------------------------- 4
@@ -279,12 +279,16 @@ citestyle=bwl-FU
     \begin{itemize}
         \item US drinking water utilities 1985-2005
         \begin{itemize}
-            \item Required to self-report pollution levels in drinking water
-            \item Violations incur penalties or costly water treatment investments %\parencite{naylor5537637strategic, zou2021unwatched}
-            \item Self-reporting is costly \parencite{oleckno1982national}
+            \item Required to self-report water quality on schedule
+            \item Under-report to avoid violation penalties or self-reporting costs
+            \item Water pollution increases incentive to conceal and self-reporting costs
+            %\parencite{naylor5537637strategic, zou2021unwatched}
         \end{itemize}
         \item Upstream coal mining as an exogenous source of water pollution
-        \item Instrumenting changes in coal production based on coal sulfur \%
+        \begin{itemize}
+            \item National changes in coal demand from the 1990 Acid Rain Program
+            \item Demand for low sulfur coal ($<2\%$) increased
+        \end{itemize}
     \end{itemize}
     \chainbox{$\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ \mbox{$\uparrow$ self-reporting costs} + $\uparrow$ violation likelihood $\rightarrow$ $\downarrow$ self-reporting}
 \end{frame}
@@ -292,10 +296,10 @@ citestyle=bwl-FU
 \begin{frame}{Preview of results}
 \begin{itemize}
         \item $\uparrow$ coal mining $\rightarrow$ $\uparrow$ water pollution at utilities
-        \item $\uparrow$ coal mining $\rightarrow$ $\downarrow$ self-reporting
+        \item $\uparrow$ coal mining $\rightarrow$ $\downarrow$ utility self-reporting
         \item The cost of self-reporting, not concealment, causes under-reporting %\parencite{naylor5537637strategic, zou2021unwatched}.
         \item $\uparrow$ coal mining $\rightarrow$ $\uparrow$ regulator inspection visits
-        \item $\uparrow$ coal mining is not associated with any change in enforcement
+        \item No change in enforcement
         \medskip
         \begin{center}
         \begin{beamercolorbox}[sep=6pt,center,rounded=true]{block body}
@@ -325,20 +329,21 @@ citestyle=bwl-FU
 
 \begin{frame}{US Drinking Water Utilities}
     \begin{itemize}
-        \item Public or privately run
-        \item Treat surface or groundwater, or purchasing from another utility
+        \item Publicly or privately run
         \item Supply drinking water to 85\% of US households
-        \item Minimum water quality is regulated and enforced by the USEPA with authority from the Safe Drinking Water Act (SDWA)
+        \item Source and treat water from surface or groundwater, or another utility
+        \item Minimum water quality is regulated and enforced by states and federal EPA with the Safe Drinking Water Act (SDWA)
         \begin{itemize}
             \item 83 unique pollutants (1985-2005) must be below Maximum Contaminant Level (``MCL'')
+            \item Need self-report to determine MCL violation
         \end{itemize}
     \end{itemize}
 \end{frame}
 
-\begin{frame}{Safe Drinking Water Act: self-reporting}
+\begin{frame}{US Drinking Water Utilities: self-reporting costs}
 
 \begin{itemize}
-    \item Need self-report for MCL
+    \item Each pollutant has a known reporting schedule
     \item e.g. Nitrate self-report
     \begin{itemize}
         \item \textbf{Baseline}: once a year, send one sample from every intake to lab
@@ -346,38 +351,43 @@ citestyle=bwl-FU
     \end{itemize}
     \item Self-reporting costs
     \begin{itemize}
-        \item Monitoring cost the median utility about \$9,000 a year in 1993--2005 (2025 dollars; author's calculation from \citeauthor{cbo1995sdwa} \citeyear{cbo1995sdwa}) \backuplink{reportcost}{cost by utility size}
+        \item Median utility spent \$9,000 a year in 1993--2005 (2025 dollars; author's calculation from \citeauthor{cbo1995sdwa} \citeyear{cbo1995sdwa}) \backuplink{reportcost}{cost by utility size}
     \end{itemize}
     \item Administrative and cognitive burden \parencite{oleckno1982national}
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Safe Drinking Water Act: enforcement under-reporting and quality violations}
+\begin{frame}{US Drinking Water Utilities: under-reporting to conceal}
 \begin{itemize}
+    \item Exceeding a water quality limit results in Maximum Contaminant Level (``MCL'') violation
     \item No self-report $\rightarrow$ monitoring and reporting (``MR'') violation
 \end{itemize}
 \smallskip
 \pressum[max width=\textwidth, max totalheight=0.75\textheight]{enforcement_mr_mcl_national_costs_slide}
 \end{frame}
 
-\begin{frame}{Model: motivation}
+\begin{frame}{Model under-reporting: motivation}
     \begin{itemize}
-        \item Cannot distinguish cause of under-reporting by observing water quality
-        \item If regulator follows up/investigates then I infer firm behavior
-        \item Model firm and regulator behavior that produces empirical tests that distinguish under-reporting due to costs vs concealment
+        \item Model produces empirical tests that distinguish under-reporting due to costs vs concealment
+        \item To distinguish under-reporting from concealment or from reporting costs:
+        \begin{itemize}
+            \item Measure water quality when utility under-reports
+            \item Investigative findings after under-reporting 
+            \item Model self-reporting with only information on whether an investigation took place and the severity
+        \end{itemize}
     \end{itemize}
 \end{frame}
 
 \begin{frame}{Model: self-reporting/under-reporting costs}
 \begin{itemize}
-\item A utility chooses negligence $a$
-\item Self-reporting costs $c$
-\item Probability self-report reveals MCL violation $q(a)$
+\item A utility chooses negligence $a\in[0,\Bar{a}]$ 
+\item $q(a)$, probability self-report reveals MCL violation 
+\item Utility self-reporting costs $c$
 \item Enforcement/penalties: 
 \begin{itemize}
+    \item $t$ for an MR violation
     \item $r$ for an MCL violation
     \item $s>r$ if an inspection, occurring with a probability $p$, uncovers MCL violation
-    \item $t$ for an MR violation
 \end{itemize}
 \end{itemize}
 
@@ -388,10 +398,10 @@ citestyle=bwl-FU
 
 \end{frame}
 
-\begin{frame}{Model: inferring hidden behavior from regulator action}
+\begin{frame}{Model: inferring hidden behavior}
 \vfill
 \[
-\underbrace{c + q(a)\,r}_{\text{report}} \;\lessgtr\; \underbrace{t + p\,q(a)\,s}_{\text{under-report}}
+\underbrace{c + q(a)\,r}_{\text{self-report}} \;\lessgtr\; \underbrace{t + p\,q(a)\,s}_{\text{under-report}}
 \;\Longrightarrow\;
 \text{report iff } c \le \hat c \equiv t - (r-ps)\,q(a).
 \]
@@ -400,7 +410,7 @@ citestyle=bwl-FU
         \item A system with no MCL violation ($q=0$) stops reporting once $c > t$.
         \end{itemize}
 \vfill
-    \reportingbox{$s$ (large type) penalties and inspections ($p$)}{$t$ (small type) penalties and inspections ($p$)}
+    \reportingbox{Inspections ($p$) and large penalties ($s$)}{Inspections ($p$) and small type ($t$)}
 \vfill
 \end{frame}
 
@@ -413,8 +423,8 @@ citestyle=bwl-FU
 \newcommand{\datarule}{\noalign{\vskip 2pt{\color{gray!45}\hrule height 0.4pt}\vskip 2pt}}
 \begin{tabular}{@{}>{\raggedright\arraybackslash\bfseries}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.66\textwidth}@{}}
     Violations, enforcement, visits & SDWIS/ECHO = 1 if any at utility in year \newline {\footnotesize Universe of utilities 1985--2005} \\ \datarule
-    Pollution concentrations & EPA Six-Year Review round 2, 1998--2005 \newline {\footnotesize Pollutants: arsenic, nitrate, barium, selenium -- fixed MCLs} \\ \datarule
-    Hydrology & NHDPlus watershed boundaries, mean 11 km between watershed centroids \\ \datarule
+    Mining pollutant concentrations & EPA Six-Year Review round 2, 1998--2005 \newline {\footnotesize Pollutants: arsenic, nitrate, barium, selenium -- fixed MCLs} \\ \datarule
+    Hydrology & NHDPlus watershed boundaries, mean length of 11 km \\ \datarule
     Utility Intake location & confidential EPA \\ \datarule
     Mines & MSHA mine locations, EIA annual production \\ \datarule
     Coal sulfur \% & USGS COALQUAL mean within 20 km of watershed \\
@@ -422,7 +432,7 @@ citestyle=bwl-FU
 \par}
 \vfill
 \begin{beamercolorbox}[sep=8pt,rounded=true,shadow=true]{block body}
-\small \textbf{Sample}: Utilities with at least one coal mine within two watersheds upstream of water intake and no coal mine colocated with their intake. 10,641 utility-years, 565 utilities.
+\small \textbf{Sample}: Utilities with at least one coal mine within two watersheds upstream of water intake. 10,641 utility-years, 565 utilities.
 \end{beamercolorbox}
 \vfill
 \end{frame}
