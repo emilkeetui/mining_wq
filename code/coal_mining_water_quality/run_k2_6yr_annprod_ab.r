@@ -79,11 +79,23 @@ cat("Panel A models
 cat("Panel B models
 "); models_b <- fit_panel(b_df)
 
+# ── Means shown below Panel B: each column's Panel A estimation sample ─────
+panel_a_mean <- function(j, v) {
+  d_chem <- a_df[a_df$CHEMID_name == CHEMS[j], ]
+  mean(d_chem[[v]][fixest::obs(models_a[[j]])])
+}
+mean_prod <- vapply(seq_along(CHEMS), panel_a_mean, numeric(1), v = regvar)
+mean_conc <- vapply(seq_along(CHEMS), panel_a_mean, numeric(1), v = "VALUE")
+cat(sprintf("  Panel A means, %s: production = %.4f | concentration = %.5f\n", CHEMS, mean_prod, mean_conc), sep = "")
+stopifnot(!anyNA(mean_prod), !anyNA(mean_conc))
+MEAN_PROD_LAB <- "Mean annual coal prod. (1M ST)"
+MEAN_CONC_LAB <- "Mean concentration (mg/L)"
+
 # ── Two-panel table assembly ──────────────────────────────────────────────
 # Concentration outcome: coefficients and SEs carry 2 significant figures and
 # are decimal-aligned within each column with fixed-width integer/fraction boxes.
 note_reg_present <- paste0(
-  "\\textit{Notes:} SYR2 1998--2005. Standard errors clustered at the utility level. ",
+  "\\textit{Notes:} SYR2 1998--2005. Means are for the Panel A sample. Standard errors clustered at the utility level. ",
   STARS_LEGEND_MBOX
 )
 note_reg <- paste0(
@@ -95,6 +107,7 @@ note_reg <- paste0(
   "colocated with their intake, with production in that upstream watershed. ",
   "Panel B: community water systems with a coal mine within two watersheds ",
   "upstream and no coal mine colocated with their intake, with production summed across those watersheds. ",
+  "Mean annual coal production and mean concentration are for the Panel A sample. ",
   "Standard errors clustered at the utility level. All specifications include utility and ",
   "HUC02 $\\times$ year fixed effects. *** p$<$0.01, ** p$<$0.05, * p$<$0.1."
 )
@@ -106,9 +119,10 @@ ab_cells <- function(models_a, models_b) {
   out   <- vector("list", n_m)
   for (j in seq_len(n_m)) {
     t_a <- terms[[j]]; t_b <- terms[[n_m + j]]
-    strs  <- c(fmt_sig(t_a$est), fmt_sig(t_a$se), fmt_sig(t_b$est), fmt_sig(t_b$se))
-    stars <- c(stars_from_p(t_a$pval), 0L, stars_from_p(t_b$pval), 0L)
-    cells <- split_align_cells(strs, stars = stars, paren = c(FALSE, TRUE, FALSE, TRUE))
+    strs  <- c(fmt_sig(t_a$est), fmt_sig(t_a$se), fmt_sig(t_b$est), fmt_sig(t_b$se),
+               fmt_sig(mean_prod[j]), fmt_sig(mean_conc[j]))
+    stars <- c(stars_from_p(t_a$pval), 0L, stars_from_p(t_b$pval), 0L, 0L, 0L)
+    cells <- split_align_cells(strs, stars = stars, paren = c(FALSE, TRUE, FALSE, TRUE, FALSE, FALSE))
     out[[j]] <- cells
   }
   out
@@ -131,6 +145,8 @@ body_ab <- c(
   "\\midrule",
   "\\multicolumn{5}{l}{\\textbf{Panel B: Utilities with a coal mine within two watersheds upstream}} \\\\",
   ab_row(ab_lab, 3), ab_row("", 4), ab_n(models_b),
+  "\\midrule",
+  ab_row(MEAN_PROD_LAB, 5), ab_row(MEAN_CONC_LAB, 6),
   "\\bottomrule",
   "\\end{tabular}"
 )
@@ -141,19 +157,17 @@ title <- "Effect of annual upstream coal production on inorganic chemicals, SYR2
 label <- "tab:6yr_huc02fe_inorg_ravalli_2005_annprod_ab"
 writeLines(table_shell(label, title, tw_ab$total_w, body_ab, note_reg), out_reg)
 cat("Written:", out_reg, "\n")
-# Slide version: arsenic and nitrate only, with the estimation-sample mean
-# concentration under each panel's observation count.
+# Slide version: arsenic and nitrate only.
 SLIDE_CHEMS <- c("arsenic", "nitrate")
 slide_ix    <- match(SLIDE_CHEMS, CHEMS)
-panel_mean  <- function(df, models, j) mean(df$VALUE[df$CHEMID_name == CHEMS[j]][fixest::obs(models[[j]])])
 # Every cell is centred under its column heading. Numbers sit left-aligned in a
 # box as wide as the widest number in the column, so decimals still line up;
 # parentheses and stars have zero width.
 slide_col <- lapply(slide_ix, function(j) {
   t_a <- get_term(models_a[[j]], regvar); t_b <- get_term(models_b[[j]], regvar)
-  strs  <- fmt_sig(c(t_a$est, t_a$se, panel_mean(a_df, models_a, j), t_b$est, t_b$se, panel_mean(b_df, models_b, j)))
-  stars <- c(stars_from_p(t_a$pval), 0L, 0L, stars_from_p(t_b$pval), 0L, 0L)
-  paren <- c(FALSE, TRUE, FALSE, FALSE, TRUE, FALSE)
+  strs  <- fmt_sig(c(t_a$est, t_a$se, t_b$est, t_b$se, mean_prod[j], mean_conc[j]))
+  stars <- c(stars_from_p(t_a$pval), 0L, stars_from_p(t_b$pval), 0L, 0L, 0L)
+  paren <- c(FALSE, TRUE, FALSE, TRUE, FALSE, FALSE)
   box_w <- paste0(0.5 * max(nchar(strs)) - 0.2, "em")
   paste0("\\makebox[", box_w, "][l]{",
          ifelse(paren, "\\makebox[0pt][r]{(}", ""), strs,
@@ -171,10 +185,12 @@ body_slide <- c(
   paste0(" & ", paste(unname(nice_chem[SLIDE_CHEMS]), collapse = " & "), " \\\\"),
   "\\midrule",
   "\\multicolumn{3}{l}{\\textbf{Panel A: Utilities with a coal mine one watershed upstream}} \\\\",
-  slide_row(ab_lab, 1), slide_row("", 2), slide_n_row(models_a), slide_row("Mean concentration (mg/L)", 3),
+  slide_row(ab_lab, 1), slide_row("", 2), slide_n_row(models_a),
   "\\midrule",
   "\\multicolumn{3}{l}{\\textbf{Panel B: Utilities with a coal mine within two watersheds upstream}} \\\\",
-  slide_row(ab_lab, 4), slide_row("", 5), slide_n_row(models_b), slide_row("Mean concentration (mg/L)", 6),
+  slide_row(ab_lab, 3), slide_row("", 4), slide_n_row(models_b),
+  "\\midrule",
+  slide_row(MEAN_PROD_LAB, 5), slide_row(MEAN_CONC_LAB, 6),
   "\\bottomrule",
   "\\end{tabular}"
 )

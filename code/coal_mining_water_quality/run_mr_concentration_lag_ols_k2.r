@@ -156,7 +156,7 @@ if (!is.null(fwd) && !is.null(fwd6mon)) {
   # Slide version for brattle_job_talk.tex: numbers centred under the headings
   render_slide_table_k2(
     blocks = list(list(rows = list(
-      list(label = "Concen. $>$ 50\\% MCL",  terms = list(get_term(fwd, "near_mcl"),    get_term(fwd6mon, "near_mcl"))),
+      list(label = "50\\% MCL $<$ concen $<$ 100\\% MCL",  terms = list(get_term(fwd, "near_mcl"),    get_term(fwd6mon, "near_mcl"))),
       list(label = "Mean concen. (z-score)", terms = list(get_term(fwd, "mean_conc_z"), get_term(fwd6mon, "mean_conc_z")))))),
     col_headers = c("Nitrate MR (1-yr)", "Nitrate MR (6-mon)"),
     notes = c(n_block(c(nobs(fwd), nobs(fwd6mon)),
@@ -164,7 +164,7 @@ if (!is.null(fwd) && !is.null(fwd6mon)) {
               "All specifications include utility and year fixed effects."),
     label = "tab:mr_concentration_lag_ols_k2_slide",
     title = "Nitrate MR violations following a reading above 50\\% of the MCL",
-    outfile = "mr_concentration_lag_ols_k2_slide", label_w_cm = 3.9, data_w_cm = 3,
+    outfile = "mr_concentration_lag_ols_k2_slide", label_w_cm = 5.1, data_w_cm = 3,
     font_size = "\\footnotesize")
   for (f in c("mr_concentration_lag_ols_k2.tex", "mr_concentration_lag_ols_k2_present.tex")) {
     p <- file.path(ROOT, "output/reg", f)
