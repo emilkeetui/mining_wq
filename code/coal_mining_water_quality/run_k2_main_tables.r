@@ -367,7 +367,7 @@ if (!IS_NEAREST) {
     blocks      = list(list(title = "OLS",  rows = panel_rows(r42$ols_list[sy])),
                        list(title = "2SLS", rows = panel_rows(r42$iv_list[sy]))),
     col_headers = c("Nitrates", "Arsenic", "Inorganic chemicals"),
-    superheader = "Monitoring and reporting (MR) violation",
+    superheader = "Under-reporting (percentage point)",
     notes = c(slide_n, slide_f), label = "tab:2sls_dwnstrm_minevio_mr_ivsum_binvio_k2_slide",
     title = "Effect of coal mines on inorganic chemical violations at utilities",
     outfile = "2sls_dwnstrm_minevio_mr_ivsum_binvio_k2_slide",
