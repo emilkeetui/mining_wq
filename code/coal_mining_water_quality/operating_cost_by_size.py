@@ -122,7 +122,7 @@ body = [" & ".join([LABELS[i], pct(r["share"]), money(r["mean"], "00,000"), mone
 notes = (r"\textit{Notes:} 2025 dollars. Monitoring cost is the average annual cost of required water quality "
          r"monitoring per utility, 1993--2005, assuming full compliance, for utilities downstream of coal mines; "
          r"it can exceed what the smallest utilities actually spend. Operating spending is the national median "
-         r"among utilities of each size that report operating spending, and excludes debt service and capital. "
+         r"among utilities of each size that report operating spending, and excludes debt service and capital; the 1995 figures include depreciation. "
          r"Author's calculation from Congressional Budget Office (1995) and the EPA Community Water System "
          r"Surveys of 1995 and 2000. Monitoring costs for utilities serving over 25,000 people are imprecise.")
 lines = [
