@@ -368,7 +368,7 @@ if (!IS_NEAREST) {
                        list(title = "2SLS", rows = panel_rows(r42$iv_list[sy]))),
     col_headers = c("Nitrates", "Arsenic", "Inorganic chemicals"),
     superheader = "Monitoring and reporting (MR) violation",
-    notes = c(slide_n, slide_fe, slide_f), label = "tab:2sls_dwnstrm_minevio_mr_ivsum_binvio_k2_slide",
+    notes = c(slide_n, slide_f), label = "tab:2sls_dwnstrm_minevio_mr_ivsum_binvio_k2_slide",
     title = "Effect of coal mines on inorganic chemical violations at utilities",
     outfile = "2sls_dwnstrm_minevio_mr_ivsum_binvio_k2_slide",
     label_w_cm = 4.1, data_w_cm = 1.85, font_size = "\\footnotesize")
@@ -376,7 +376,7 @@ if (!IS_NEAREST) {
   # Slide 25: regulator visits, 2SLS
   render_slide_table_k2(
     blocks      = list(list(title = "2SLS", rows = panel_rows(r46$iv_list))),
-    col_headers = c("Sanitary", "Technical assistance", "Enforcement", "Sample collection", "Inspection"),
+    col_headers = c("Sanitary visits", "Technical assistance", "Enforcement visits", "Sample collection", "Inspection visits"),
     notes = c(slide_n, slide_fe, slide_f), label = "tab:h2_snsv_d12_k2_2sls",
     title = "Effect of coal mining on regulator visit probability by visit type",
     outfile = "h2_snsv_d12_k2_2sls", label_w_cm = 3.6, data_w_cm = 1.5,
