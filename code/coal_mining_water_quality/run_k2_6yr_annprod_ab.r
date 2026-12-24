@@ -182,7 +182,7 @@ body_slide <- c(
   "\\renewcommand{\\arraystretch}{0.88}",
   paste0("\\begin{tabular}{p{5.3cm}", strrep(slide_cen, 2), "}"),
   "\\toprule",
-  paste0(" & ", paste(unname(nice_chem[SLIDE_CHEMS]), collapse = " & "), " \\\\"),
+  paste0(" & ", paste(unname(nice_chem[SLIDE_CHEMS]), "(mg/L)", collapse = " & "), " \\\\"),
   "\\midrule",
   "\\multicolumn{3}{l}{\\textbf{Panel A: Utilities with a coal mine one watershed upstream}} \\\\",
   slide_row(ab_lab, 1), slide_row("", 2), slide_n_row(models_a),
