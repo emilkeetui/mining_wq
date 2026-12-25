@@ -257,11 +257,11 @@ citestyle=bwl-FU
 \begin{frame}{Research question}
     \vfill
     \begin{beamercolorbox}[sep=12pt,center,rounded=true,shadow=true]{block body}
-    \Large When do firms choose to not self-report?
+    \Large What causes firms to under-report?
     \end{beamercolorbox}
     \vfill
     \begin{beamercolorbox}[sep=12pt,center,rounded=true,shadow=true]{block body}
-    \Large Are self-reporting costs or concealment the cause?
+    Are self-reporting costs or is violation concealment the cause?
     \end{beamercolorbox}
     \vfill
     \begin{beamercolorbox}[sep=8pt,center,rounded=true,shadow=true]{block title}
@@ -289,7 +289,10 @@ citestyle=bwl-FU
             \item Demand for low sulfur coal ($<2\%$) increased
         \end{itemize}
     \end{itemize}
-    \chainbox{$\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ \mbox{$\uparrow$ self-reporting costs} + $\uparrow$ violation likelihood $\rightarrow$ $\downarrow$ self-reporting}
+\end{frame}
+
+\begin{frame}{Causal chain to identify causes of under-reporting}
+\chainbox{$\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ \mbox{$\uparrow$ self-reporting costs} + $\uparrow$ violation likelihood $\rightarrow$ $\downarrow$ self-reporting}
 \end{frame}
 
 \begin{frame}{Preview of results}
@@ -302,7 +305,7 @@ citestyle=bwl-FU
         \medskip
         \begin{center}
         \begin{beamercolorbox}[sep=6pt,center,rounded=true]{block body}
-        Self-reporting falls as water pollution is increasing
+        Self-reporting falls as water pollution is increasing due to self-reporting costs
         \end{beamercolorbox}
         \end{center}
     \end{itemize}
@@ -348,10 +351,10 @@ citestyle=bwl-FU
         \item \textbf{Baseline}: once a year, send one sample from every intake to lab
         \item \textbf{Elevated pollution}: if nitrate $\geq$ 5 mg/L (half the MCL), test quarterly
     \end{itemize}
-    \item Self-reporting costs
+    \item Full self-reporting costs for the median sample utility
     \begin{itemize}
-        \item Full monitoring would cost the median utility about \$9,000 a year in 1993--2005 (2025 dollars; author's calculation from \citeauthor{cbo1995sdwa} \citeyear{cbo1995sdwa}) \backuplink{reportcost}{cost by utility size}
-        \item Monitoring would cost about 25\% of annual operating spending for utilities serving 101--500 people, but 2\% for those serving 3,301--10,000 (author's calculation from CBO 1995 and EPA surveys, 1995 and 2000) \backuplink{opcost}{share of operating spending}
+        \item \$9,000 a year in 1993--2005 (2025 dollars; author's calculation from \citeauthor{cbo1995sdwa} \citeyear{cbo1995sdwa}) \backuplink{reportcost}{cost by utility size}
+        \item 25\% of annual operating spending (author's calculation from CBO 1995 and EPA surveys, 1995 and 2000) \backuplink{opcost}{share of operating spending}
     \end{itemize}
     \item Administrative and cognitive burden \parencite{oleckno1982national}
 \end{itemize}
@@ -385,9 +388,11 @@ citestyle=bwl-FU
 \item Utility self-reporting costs $c$
 \item Enforcement/penalties: 
 \begin{itemize}
-    \item $t$ for an MR violation
-    \item $r$ for an MCL violation
-    \item $s>r$ if an inspection, occurring with a probability $p$, uncovers MCL violation
+    \item $t$ penalty for under-reporting
+    \item Under-reporting leads to an inspection with probability $p$ 
+    \item $r$ penalty for a water quality violation
+    \item $s$ for a concealed water quality violation
+    \item $s>r$ 
 \end{itemize}
 \end{itemize}
 
@@ -403,7 +408,7 @@ citestyle=bwl-FU
 \[
 \underbrace{c + q(a)\,r}_{\text{self-report}} \;\lessgtr\; \underbrace{t + p\,q(a)\,s}_{\text{under-report}}
 \;\Longrightarrow\;
-\text{report iff } c \le \hat c \equiv t - (r-ps)\,q(a).
+\text{report iff } c \le t - (r-ps)\,q(a).
 \]
 
         \begin{itemize}
@@ -430,16 +435,16 @@ citestyle=bwl-FU
     Coal sulfur \% & USGS COALQUAL mean within 20 km of watershed \\
 \end{tabular}
 \par}
+\end{frame}
+
+% ---------------------------------------------------------------- 23
+\begin{frame}{Map of sample utilities}
+\presfig[0.70\textheight]{map_k2_sample_utilities.png}
 \vfill
 \begin{beamercolorbox}[sep=8pt,rounded=true,shadow=true]{block body}
 \small \textbf{Sample}: Utilities with at least one coal mine within two watersheds upstream of water intake. 10,641 utility-years, 565 utilities.
 \end{beamercolorbox}
 \vfill
-\end{frame}
-
-% ---------------------------------------------------------------- 23
-\begin{frame}{Map of sample utilities}
-\presfig[0.80\textheight]{map_k2_sample_utilities.png}
 \end{frame}
 
 % ================================================================
@@ -456,10 +461,13 @@ $\text{Pol}_{cht}= \beta\cdot\text{UpstreamCoalProd}_{ct} +  C_c + \text{MajorRi
 \vspace{5pt}
 \presreg[max width=\textwidth, max totalheight=0.60\textheight]{6yr_huc02fe_inorg_ravalli_2005_annprod_ab}
 \par\vspace{6pt}
-{\footnotesize \textbf{Increase without exceeding the MCL violation} \backuplink{concsum}{summary stats}\par}
+{\footnotesize \textbf{Increase without exceeding the water quality standards} \backuplink{concsum}{summary stats}\par}
 \vspace{2pt}
-\begin{beamercolorbox}[sep=4pt,center,rounded=true,shadow=true]{block body}
-$\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ $\uparrow$ self-reporting costs + \mbox{\sout{$\uparrow$ violation likelihood}}
+\end{frame}
+
+\begin{frame}{\textbf{$\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution}}
+    \begin{beamercolorbox}[sep=4pt,center,rounded=true,shadow=true]{block body}
+$\uparrow$ \textbf{upstream mining} $\rightarrow$ $\uparrow$ \textbf{water pollution} $\rightarrow$ $\uparrow$ self-reporting costs + \mbox{\sout{$\uparrow$ violation likelihood}} $\rightarrow$ $\uparrow$ under-reporting
 \end{beamercolorbox}
 \end{frame}
 
@@ -513,7 +521,7 @@ Second stage:
 \end{equation*}
 \par}
 \begin{itemize}\small
-    \item Outcome: 1 if utility had MR/MCL, regulator visit, or enforcement in year $t$.
+    \item Outcome: 1 if utility under-reported or violated water quality standard, regulator visit, or enforcement in year $t$.
     \item The ARP was a national clean-air law, unrelated to drinking water utilities. \backuplink{ivvalidity}{instrument validity}
 \end{itemize}
     \chainbox{$\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ \mbox{$\downarrow$ self-reporting}}
@@ -522,8 +530,8 @@ Second stage:
 \begin{frame}{$\uparrow$ upstream mining $\rightarrow$ $\downarrow$ self-reporting}
 \presreg{2sls_dwnstrm_minevio_mr_ivsum_binvio_k2_slide}
 \takeaway{\begin{itemize}
-    \item MR base rates of 5.7\% (nitrate), 3.7\% (arsenic), and 4.3\% (IOC). 
-    \item MCL violations do not rise. \backuplink{mcl}{MCL}
+    \item Under-reporting base rates of 5.7\% (nitrate), 3.7\% (arsenic), and 4.3\% (IOC). 
+    \item Water quality violations do not change. \backuplink{mcl}{MCL}
 \end{itemize}
  \backuplink{mrfull}{OLS, 2SLS, and RF} \backuplink{armr}{weak-IV-robust} \backuplink{ringmr}{alt upstream distances}}
 \end{frame}
@@ -536,7 +544,7 @@ Second stage:
 % Lead-in and its two bullets as one indented block, set off from the title.
 \hspace*{0.06\textwidth}%
 \begin{minipage}{0.88\textwidth}
-\structure{\textbf{Nitrate $\geq 50\%$ of MCL:}}
+\structure{\textbf{Nitrate $\geq 50\%$ of water quality standard:}}
 \begin{itemize}\small
     \setlength{\itemsep}{2pt}
     \item Self-reporting requirement increases from annual to quarterly
@@ -586,6 +594,17 @@ Second stage:
     \item \textbf{Implications}
     \begin{itemize}
         \item Rules increasing testing as pollution rises reduce reporting where pollution is increasing. 
+        
+    \end{itemize}
+\end{itemize}
+\vfill
+\end{frame}
+
+\begin{frame}{Reducing under-reporting}
+
+\[\text{Report iff } c \le t - (r-ps)\,q(a).
+\]
+    \begin{itemize}
         \item Reduce under-reporting by:
         \begin{itemize}
             \item Increasing penalties for under-reporting
@@ -593,11 +612,7 @@ Second stage:
         \end{itemize}
         \item The same trade-off applies to any self-reporting regime: energy (FERC), financial reporting (SOX), health data (HIPAA), and taxes.
     \end{itemize}
-\end{itemize}
-\vfill
-\centering \small ek559@cornell.edu
 \end{frame}
-
 % ---------------------------------------------------------------- applications to Brattle work, version 1 (environmental)
 % \begin{frame}{Application: penalties for missing reports}
 % \nospread
@@ -680,6 +695,9 @@ Second stage:
 \vfill
 \end{frame}
 
+\begin{frame}{Closing remarks}
+    \centering \small ek559@cornell.edu
+\end{frame}
 % ================================================================
 % Appendix (backup slides; footline page numbers turned off)
 % ================================================================
