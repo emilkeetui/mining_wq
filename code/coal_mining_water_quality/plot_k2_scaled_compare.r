@@ -10,6 +10,7 @@
 #          output/fig/k2_scaled_compare_visit_enf.png,
 #          output/fig/k2_scaled_first_stage.png,
 #          output/fig/k2_scaled_compare_scatter.png
+#   output/fig/k2_scaled_compare_violations_appx.png
 # Author: EK  Date: 2026-10-15
 # ============================================================
 
@@ -111,6 +112,14 @@ grid_fig <- function(fams) {
 # ── Figures 1 and 2 ──────────────────────────────────────────────────────
 save_fig(grid_fig(c("any", "mr", "mcl")), "k2_scaled_compare_violations.png", 9, 8)
 save_fig(grid_fig(c("visit", "enf")), "k2_scaled_compare_visit_enf.png", 9, 6)
+
+# Appendix version for brattle_job_talk.tex: talk wording in the panel headings
+fam_def_paper <- fam_def
+fam_def$any$heading <- "Under-reporting or water quality violation"
+fam_def$mr$heading  <- "Under-reporting"
+fam_def$mcl$heading <- "Water quality violations"
+save_fig(grid_fig(c("any", "mr", "mcl")), "k2_scaled_compare_violations_appx.png", 9, 8)
+fam_def <- fam_def_paper  # Figure 4 below uses the paper headings
 
 # ── Figure 3: first stage ────────────────────────────────────────────────
 fs$series <- factor(fs$regressor_label, levels = ser_levels)

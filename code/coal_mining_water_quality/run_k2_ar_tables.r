@@ -10,6 +10,7 @@
 #          output/reg/ar_dwnstrm_minevio_mcl_ivsum_binvio_k2.tex
 #          output/reg/ar_h2_snsv_d12_k2.tex
 #          output/reg/ar_h3_inf_formal_d12_k2.tex
+#   output/reg/{ar_dwnstrm_minevio_mr_ivsum_binvio,ar_h2_snsv_d12}_k2_appx_present.tex
 # Author: EK  Date: 2026-12-11
 # ============================================================
 
@@ -275,3 +276,13 @@ stopifnot(abs(round(mr_iv[[2]]$est, 2) - 3.94) < 0.01, abs(round(mr_iv[[4]]$est,
 for (r in res) for (j in seq_along(r$iv)) if (all(is.finite(r$ar95[[j]])))
   stopifnot(r$ar95[[j]][["lo"]] <= r$iv[[j]]$est, r$iv[[j]]$est <= r$ar95[[j]][["hi"]])
 cat("\nAnchor and containment gates PASSED.\n=== run_k2_ar_tables.r DONE ===\n")
+
+# ── 6. Relabelled appendix copies for brattle_job_talk.tex ───────────────────
+write_appx_copy("ar_dwnstrm_minevio_mr_ivsum_binvio_k2", src_suffix = "",
+  c("{c}{Monitoring and reporting (MR) violation}" = "{c}{Under-reporting (percentage points)}",
+    "inorganic chemical MR violations at utilities" = "under-reporting of inorganic chemicals at utilities"))
+write_appx_copy("ar_h2_snsv_d12_k2", src_suffix = "",
+  c("\\toprule"                  = "\\toprule\n & \\multicolumn{5}{c}{Regulator visit (percentage points)} \\\\",
+    "{\\footnotesize Sanitary}"    = "{\\footnotesize Sanitary visits}",
+    "{\\footnotesize Enforcement}" = "{\\footnotesize Enforcement visits}",
+    "{\\footnotesize Inspection}"  = "{\\footnotesize Inspection visits}"))

@@ -689,7 +689,8 @@ render_coef_table_k2 <- function(rows, col_headers, superheader = NULL, colnums 
                                  note_text_fn, notes_present = NULL,
                                  label_w_cm = 6.5, data_w_cm = 2.5, digits = 2,
                                  group_headers = NULL, stat_lines = NULL,
-                                 present_n = FALSE) {
+                                 present_n = FALSE, present_only = FALSE) {
+  # present_only = TRUE: write only <outfile>_present.tex, not the paper version.
   # present_n = TRUE: the _present.tex notes also report N when it is the same
   # in every column (a varying N is already a table row via n_block()).
   # group_headers: list of list(label, span) drawn above the column numbers
@@ -747,7 +748,7 @@ render_coef_table_k2 <- function(rows, col_headers, superheader = NULL, colnums 
     writeLines(table_shell(label, title, tw$total_w, tab_lines, note_text), path)
     cat("  Written:", path, "\n")
   }
-  write_one(note_text_fn(extra), file.path(ROOT, "output/reg", paste0(outfile, ".tex")))
+  if (!present_only) write_one(note_text_fn(extra), file.path(ROOT, "output/reg", paste0(outfile, ".tex")))
   if (!is.null(notes_present))
     write_one(if (present_n) add_n_to_present(notes_present, nb$note) else notes_present,
               file.path(ROOT, "output/reg", paste0(outfile, "_present.tex")))
@@ -826,5 +827,28 @@ render_slide_table_k2 <- function(blocks, col_headers, superheader = NULL, stat_
   writeLines(table_shell(label, title, tw$total_w, tab_lines, note,
                          font_size = font_size, tabcolsep_pt = tabcolsep_pt), path)
   cat("  Slide table written:", path, "\n")
+  invisible(path)
+}
+
+# ── 9. Relabelled copies for the Brattle talk appendix ───────────────────────
+# Copies a table this pipeline has just written to <outfile>_appx_present.tex,
+# changing only the label strings in `subs` (names = old text, values = new
+# text). Every old string must occur exactly once, so a changed source table
+# stops the script instead of silently keeping an old label. Numbers are never
+# touched, and the source file (shared with the paper and other talks) is not
+# modified.
+write_appx_copy <- function(outfile, subs, dir = "reg", src_suffix = "_present") {
+  src <- file.path(ROOT, "output", dir, paste0(outfile, src_suffix, ".tex"))
+  x   <- paste(readLines(src, warn = FALSE), collapse = "\n")
+  subs <- c(subs, setNames(paste0("\\label{tab:", outfile, "_appx}"),
+                           paste0("\\label{tab:", outfile, "}")))
+  for (old in names(subs)) {
+    n_hit <- sum(gregexpr(old, x, fixed = TRUE)[[1]] > 0)
+    if (n_hit != 1) stop("write_appx_copy(", outfile, "): expected 1 match, found ", n_hit, " for: ", old)
+    x <- sub(old, subs[[old]], x, fixed = TRUE)
+  }
+  path <- file.path(ROOT, "output", dir, paste0(outfile, "_appx_present.tex"))
+  writeLines(x, path)
+  cat("  Appendix copy written:", path, "\n")
   invisible(path)
 }

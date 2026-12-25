@@ -26,6 +26,7 @@
 #   output/reg/h3_inf_formal_d12_k2_2sls_present.tex
 #   With WQ_SAMPLE=step23 or step2 (k2_common.r): only the 2sls allcat/mr/mcl, h2 and
 #   h3 tables, written with suffix `_step23`/`_step2` (+ _present.tex); 4.4-4.5 skipped.
+#   output/reg/{2sls_dwnstrm_minevio_{allcat,mr,mcl}_ivsum_binvio,h2_snsv_d12,h3_inf_formal_d12}_k2_appx_present.tex
 # Author: EK  Date: 2026-09-14
 # ============================================================
 
@@ -367,7 +368,7 @@ if (!IS_NEAREST) {
     blocks      = list(list(title = "OLS",  rows = panel_rows(r42$ols_list[sy])),
                        list(title = "2SLS", rows = panel_rows(r42$iv_list[sy]))),
     col_headers = c("Nitrates", "Arsenic", "Inorganic chemicals"),
-    superheader = "Under-reporting (percentage point)",
+    superheader = "Under-reporting (percentage points)",
     notes = c(slide_n, slide_f), label = "tab:2sls_dwnstrm_minevio_mr_ivsum_binvio_k2_slide",
     title = "Effect of coal mines on inorganic chemical violations at utilities",
     outfile = "2sls_dwnstrm_minevio_mr_ivsum_binvio_k2_slide",
@@ -377,6 +378,7 @@ if (!IS_NEAREST) {
   render_slide_table_k2(
     blocks      = list(list(title = "2SLS", rows = panel_rows(r46$iv_list))),
     col_headers = c("Sanitary visits", "Technical assistance", "Enforcement visits", "Sample collection", "Inspection visits"),
+    superheader = "Regulator visit (percentage points)",
     notes = c(slide_n, slide_fe, slide_f), label = "tab:h2_snsv_d12_k2_2sls",
     title = "Effect of coal mining on regulator visit probability by visit type",
     outfile = "h2_snsv_d12_k2_2sls", label_w_cm = 3.6, data_w_cm = 1.5,
@@ -385,11 +387,28 @@ if (!IS_NEAREST) {
   # Slide 26: enforcement, 2SLS
   render_slide_table_k2(
     blocks      = list(list(title = "2SLS", rows = panel_rows(r47$iv_list[sy]))),
-    col_headers = c("Informal", "Formal", "None"), superheader = "Enforcement",
+    col_headers = c("Informal", "Formal", "None"), superheader = "Enforcement (percentage points)",
     notes = c(slide_n, slide_fe, slide_f), label = "tab:h3_inf_formal_d12_k2_2sls",
     title = "Effect of coal mining on enforcement actions by type",
     outfile = "h3_inf_formal_d12_k2_2sls",
     label_w_cm = 4.1, data_w_cm = 1.85, font_size = "\\footnotesize")
+}
+
+# ── 6. Relabelled appendix copies for brattle_job_talk.tex ───────────────────
+if (!IS_NEAREST) {
+  write_appx_copy("2sls_dwnstrm_minevio_mr_ivsum_binvio_k2",
+    c("Monitoring and reporting (MR) violation" = "Under-reporting (percentage points)"))
+  write_appx_copy("2sls_dwnstrm_minevio_mcl_ivsum_binvio_k2",
+    c("Maximum contaminant level (MCL) violation" = "Water quality violation (percentage points)"))
+  write_appx_copy("2sls_dwnstrm_minevio_allcat_ivsum_binvio_k2",
+    c("{Any violation}" = "{Under-reporting or water quality violation (percentage points)}"))
+  write_appx_copy("h2_snsv_d12_k2",
+    c("\\toprule"                  = "\\toprule\n & \\multicolumn{5}{c}{Regulator visit (percentage points)} \\\\",
+      "{\\footnotesize Sanitary}"    = "{\\footnotesize Sanitary visits}",
+      "{\\footnotesize Enforcement}" = "{\\footnotesize Enforcement visits}",
+      "{\\footnotesize Inspection}"  = "{\\footnotesize Inspection visits}"))
+  write_appx_copy("h3_inf_formal_d12_k2",
+    c("{c}{Enforcement}" = "{c}{Enforcement (percentage points)}"))
 }
 
 cat("\n=== run_k2_main_tables.r DONE ===\n")

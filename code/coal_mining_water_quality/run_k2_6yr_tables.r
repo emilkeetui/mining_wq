@@ -26,6 +26,8 @@
 #   output/sum/6yr_huc02fe_inorg_val_sumstats_ravalli_2005_k2.tex (+ _present.tex)
 #   output/reg/pt_balance_6yr_k2.tex (+ _present.tex)
 #   output/sum/syr2_mr_comparison_k2.tex (+ _present.tex)
+#   output/reg/pt_balance_6yr_k2_appx_present.tex
+#   output/sum/syr2_mr_comparison_k2_appx_present.tex
 #   With WQ_SAMPLE=step23 or step2 (k2_common.r): only
 #   output/reg/6yr_huc02fe_inorg_ravalli_2005_step23.tex or _step2.tex (+ _present.tex),
 #   a single panel with the cumulative dose (steps 2+3, or step 2 only); all other sections skipped.
@@ -826,5 +828,35 @@ cat("Written:", out_c, "\n")
 out_c_present <- sub("\\.tex$", "_present.tex", out_c)
 writeLines(build_syr2_table(FALSE), out_c_present)
 cat("Written:", out_c_present, "\n")
+
+# ── Relabelled appendix copies for brattle_job_talk.tex ──────────────────────
+# Balance table: the yes/no outcome (columns 3-4) in percentage points, so its
+# coefficients and SEs are multiplied by 100. F-tests and stars do not change.
+bal_terms_pp <- function(var) {
+  tt <- bal_terms(var)
+  for (j in 3:4) { tt[[j]]$est <- 100 * tt[[j]]$est; tt[[j]]$se <- 100 * tt[[j]]$se }
+  tt
+}
+render_coef_table_k2(
+  rows = lapply(bal_vars, function(v) list(label = bal_label(v), terms = bal_terms_pp(v))),
+  col_headers = NULL, colnums = TRUE,
+  group_headers = list(list(label = "Annual upstream coal prod. (1M ST)", span = 2),
+                       list(label = "Any upstream coal mining (percentage points)", span = 2)),
+  fe_list     = list("State" = c(FALSE, TRUE, FALSE, TRUE)),
+  f_rows      = list("Joint $F$-test (all covariates)" = wald_f_ord),
+  stat_lines  = bal_p_line,
+  n_obs       = vapply(m_bal_ord, nobs, numeric(1)), n_utils = NULL,
+  label       = "tab:pt_balance_6yr_k2_appx",
+  title       = "Balance test of utility characteristics and upstream coal production 1998--2005",
+  outfile     = "pt_balance_6yr_k2_appx",
+  note_text_fn = function(extra) note_bal, notes_present = note_bal_present,
+  label_w_cm  = 5, data_w_cm = 2, present_only = TRUE
+)
+write_appx_copy("syr2_mr_comparison_k2", dir = "sum",
+  c("Utility appears in SYR2 (\\%)" = "Utility appears in SYR2",
+    "Ever MR violation"  = "Ever under-reported (\\%; diff.\\ in pp)",
+    "Ever MCL violation" = "Ever water quality violation (\\%; diff.\\ in pp)",
+    "Mean annual violations (count, 0--6)" = "Mean annual under-reporting and water quality violations (count, 0--6)",
+    "MR and MCL violation rates and counts" = "Under-reporting and water quality violation rates and counts"))
 
 cat("\n=== run_k2_6yr_tables.r DONE ===\n")
