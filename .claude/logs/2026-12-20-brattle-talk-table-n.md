@@ -43,3 +43,4 @@ put it in the notes. If it varies, put it in the table.
   Uncommitted. Talk compiles with 0 errors apart from 6 image errors: 5 images (one used twice) whose
   paths are written from the repo root. The files exist in img/; they resolve on Overleaf but not in a
   local build run from the writeup folder.
+- Pushed: GitHub master 4d1ba64..187b6fc + branch brattle-talk-table-n; Overleaf main 771c674..e556c55 (master's tree on top of overleaf/main). Overleaf, GitHub master and local master now have identical files.

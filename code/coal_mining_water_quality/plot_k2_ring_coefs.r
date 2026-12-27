@@ -8,6 +8,7 @@
 #   output/fig/k2_ring_coefs_mr_mcl.png
 #   output/fig/k2_ring_coefs_visit_enf.png
 #   output/fig/k2_ring_coefs_syr2.png
+#   output/fig/k2_ring_coefs_mr_mcl_appx.png
 # Author: EK  Date: 2026-10-15
 # ============================================================
 
@@ -73,6 +74,12 @@ p_mcl <- plot_ring_panel("mcl", inorg_order, "Maximum contaminant level (MCL) vi
   theme(axis.text.y = element_blank(), axis.ticks.y = element_blank())
 fig1 <- (p_mr | p_mcl) + plot_layout(guides = "collect") & theme(legend.position = "bottom")
 save_fig(fig1, "k2_ring_coefs_mr_mcl.png", 9, 4)
+
+# Appendix version for brattle_job_talk.tex: talk wording in the panel headings
+p_mr_appx  <- p_mr  + labs(title = "Under-reporting")
+p_mcl_appx <- p_mcl + labs(title = "Water quality violations")
+fig1_appx  <- (p_mr_appx | p_mcl_appx) + plot_layout(guides = "collect") & theme(legend.position = "bottom")
+save_fig(fig1_appx, "k2_ring_coefs_mr_mcl_appx.png", 9, 4)
 
 # ── Figure 2: visits and enforcement ───────────────────────────────────
 p_visit <- plot_ring_panel("visit",
