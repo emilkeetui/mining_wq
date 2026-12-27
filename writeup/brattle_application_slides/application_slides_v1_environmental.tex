@@ -1,0 +1,214 @@
+% ============================================================
+% File:    brattle_job_talk.tex
+% Purpose: 30-slide Brattle Group job talk; tables and figures from job_app_jmp.tex
+% Inputs:  ../../output/reg/*_present.tex, ../../output/sum/*_present.tex,
+%          ../../output/fig/*.png, img/*, citation.bib
+% Outputs: brattle_job_talk.pdf
+% Author:  EK  Date: 2026-08-31
+% ============================================================
+
+\documentclass{beamer}
+\usetheme{Boadilla}
+\setbeamertemplate{footline}[page number]
+\setbeamertemplate{navigation symbols}{}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{adjustbox}
+\usepackage{varwidth}
+\usepackage[absolute,overlay]{textpos}  % fixed-position back links on appendix slides
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[normalem]{ulem}  % \sout (strike-through); normalem keeps \emph italic
+
+
+% ============================================================
+% Pipeline output directory (relative to this file)
+%   \presreg{name}  -> ../../output/reg/name_present.tex
+%   \pressum{name}  -> ../../output/sum/name_present.tex
+%   \presfig{f.png} -> ../../output/fig/f.png
+% ============================================================
+\newcommand{\outputdir}{../../output}
+
+% The generated *_present.tex files are written as article floats:
+% \begin{table}[htbp] ... \caption{...} ... \end{table}. Beamer has no float
+% mechanism, and wrapping a float in adjustbox raises
+% "! LaTeX Error: Not in outer par mode." Neutralise the float and swallow the
+% caption (on a slide the frame title carries the caption text), so the table
+% body is plain material that can be boxed and scaled.
+\makeatletter
+\renewenvironment{table}[1][]{\par\centering}{\par}
+\renewcommand{\caption}[2][]{}
+\makeatother
+
+% Box the table body at its natural width inside a varwidth, so multi-panel
+% files still break between panels instead of setting them side by side, then
+% shrink only as much as is needed to fit the slide.
+% Optional argument overrides the width key, for source files that hardcode a
+% narrow adjustbox (e.g. width = 0.45\textwidth) and so need scaling UP: max
+% width only ever shrinks.
+\newcommand{\slidetableinput}[2][max width=\textwidth]{%
+  \adjustbox{#1, max totalheight=0.80\textheight, center}{%
+    \begin{varwidth}{17cm}%
+      \input{#2}%
+    \end{varwidth}}}
+\newcommand{\presreg}[2][max width=\textwidth]{\slidetableinput[#1]{\outputdir/reg/#2_present}}
+\newcommand{\pressum}[2][max width=\textwidth]{\slidetableinput[#1]{\outputdir/sum/#2_present}}
+\newcommand{\presfig}[2][0.75\textheight]{%
+  \begin{center}%
+  \adjustbox{max width=\textwidth, max height=#1}{\includegraphics{\outputdir/fig/#2}}%
+  \end{center}}
+
+% Caption under an image on a slide. \caption is neutralised above (it only
+% serves the generated table files), so image captions use this instead.
+\newcommand{\figcaption}[1]{\par\smallskip{\scriptsize\raggedright #1\par}}
+
+% One-line takeaway under a table or figure. The group must close AFTER \par or
+% the paragraph inherits the outer font's baselineskip on its first line.
+\newcommand{\takeaway}[1]{\par\medskip{\footnotesize #1\par}}
+
+% Causal-chain box (the arrow chains that recur through the talk). One size and
+% padding everywhere so the chain looks the same on every slide it appears on.
+\newcommand{\chainbox}[1]{%
+  \par\medskip
+  \begin{center}
+  \begin{beamercolorbox}[sep=6pt,center,rounded=true,shadow=true]{block body}
+  \small #1
+  \end{beamercolorbox}
+  \end{center}}
+
+% Concealment-vs-cost box (model slide and its recap). The two causes sit side
+% by side, bold heading over its penalty description, split by a rule.
+% [#1] = font size, #2 = conceal text, #3 = self-reporting-cost text.
+\newcommand{\reportingbox}[3][\normalsize]{%
+  \begin{center}
+  \begin{beamercolorbox}[sep=10pt,center,rounded=true,shadow=true]{block body}
+  #1%
+  \begin{tabular}{@{}>{\centering\arraybackslash}p{0.42\textwidth}|>{\centering\arraybackslash}p{0.42\textwidth}@{}}
+  \textbf{Under-reporting to conceal:} & \textbf{Under-reporting due to self-reporting costs:} \\[6pt]
+  #2 & #3
+  \end{tabular}
+  \end{beamercolorbox}
+  \end{center}}
+
+% Self-reporting-cost half of \reportingbox on its own. #1 = penalty text.
+\newcommand{\costbox}[1]{%
+  \begin{center}
+  \begin{beamercolorbox}[sep=5pt,center,rounded=true,shadow=true]{block body}
+  \small\textbf{Under-reporting due to self-reporting costs:}\\[2pt]
+  #1
+  \end{beamercolorbox}
+  \end{center}}
+
+% In-text link to a backup/appendix slide. #1 = \hypertarget name on the
+% backup frame, #2 = short description of what the link shows.
+\newcommand{\backuplink}[2]{\hypertarget{from-#1}{}\hyperlink{#1}{\tiny(#2 \ldots)}}
+
+% Return link, bottom right of an appendix slide, to the slide whose
+% \backuplink{#1}{...} points here. Fixed position, so it takes no slide space.
+\newcommand{\backto}[1]{%
+  \begin{textblock*}{2cm}(10.5cm,9.15cm)\raggedleft\hyperlink{from-#1}{\tiny(back \ldots)}\end{textblock*}}
+
+% Underbrace whose label wraps to the width of the braced math, so long labels
+% sit under their own term instead of running across the slide.
+% #1 = braced math (typeset in display style), #2 = label text.
+\newlength{\ubwidth}
+\newcommand{\ubtext}[2]{%
+  \settowidth{\ubwidth}{$\displaystyle #1$}%
+  \underbrace{#1}_{\parbox[t]{\ubwidth}{\centering\scriptsize #2}}}
+
+% Bullets spread over the full slide height by default instead of clustering
+% in the vertical centre. Every gap between bullets, at every level, stretches
+% equally with fill glue, which beats beamer's own fil centring glue, so a list
+% runs from just under the title to the bottom of the slide. Slides whose
+% content already fills the page are unchanged (the gaps have no natural
+% height to add). Put \nospread at the start of a frame body to keep beamer's
+% default bunched spacing on that slide only (the frame's group keeps it local).
+\makeatletter
+\let\jt@listi@orig\@listi
+\let\jt@listii@orig\@listii
+\let\jt@listiii@orig\@listiii
+\expandafter\def\expandafter\@listi\expandafter{\@listi\itemsep 0pt plus 1fill\relax}
+\let\@listI\@listi
+\expandafter\def\expandafter\@listii\expandafter{\@listii\itemsep 0pt plus 1fill\relax\topsep 3pt plus 1fill\relax}
+\expandafter\def\expandafter\@listiii\expandafter{\@listiii\itemsep 0pt plus 1fill\relax\topsep 3pt plus 1fill\relax}
+\newcommand{\nospread}{%
+  \let\@listi\jt@listi@orig\let\@listI\jt@listi@orig
+  \let\@listii\jt@listii@orig\let\@listiii\jt@listiii@orig}
+\makeatother
+
+\AtBeginSection[]{
+  \begin{frame}
+  \vfill
+  \centering
+  \begin{beamercolorbox}[sep=8pt,center,shadow=true,rounded=true]{title}
+    \usebeamerfont{title}\insertsectionhead\par%
+  \end{beamercolorbox}
+  \vfill
+  \end{frame}
+}
+
+\title[Hidden Violations or Costly Self-Reporting]{Hidden Violations or Costly Self-Reporting}
+\subtitle{Drinking Water Utilities' Mandatory Self-Reporting and Water Pollution}
+\author{Emil Kee-Tui}
+\institute{Charles H. Dyson School of Applied Economics and Management \\ Cornell University}
+\date{January 2027}
+
+%PRE
+\usepackage{tikz}
+\usetikzlibrary{shapes.callouts}
+\definecolor{oppclr}{RGB}{213,94,0}
+\definecolor{ourclr}{RGB}{0,125,90}
+% \person{color}: head-and-shoulders icon
+\newcommand{\person}[1]{\begin{tikzpicture}[baseline=-2pt]
+  \fill[#1] (0,0.36) circle (0.19);
+  \fill[#1] (-0.33,-0.3) arc (180:0:0.33 and 0.42) -- cycle;
+  \end{tikzpicture}}
+% \bubble{color}{speaker}{text}
+\newcommand{\bubble}[3]{\begin{tikzpicture}[baseline=(b.center)]
+  \node[fill=#1!12,rounded corners=5pt,inner sep=6pt,text width=0.70\textwidth,align=left](b)
+  {{\scriptsize\bfseries\color{#1}\MakeUppercase{#2}}\\[1pt]\small #3};\end{tikzpicture}}
+\newcommand{\saysleft}[3]{\noindent\person{#1}\hspace{6pt}\bubble{#1}{#2}{#3}\hfill\null\par}
+\newcommand{\saysright}[3]{\noindent\null\hfill\bubble{#1}{#2}{#3}\hspace{6pt}\person{#1}\par}
+\newcommand{\scenario}[1]{{\centering\structure{\textbf{\underline{#1}}}\par}}
+%ENDPRE
+\begin{document}
+%FRAMES
+\begin{frame}{Application: penalties for missing reports}
+\nospread
+\begin{itemize}
+    \item Is a missing report a \structure{\textbf{hidden violation}} or an \structure{\textbf{avoided cost}}?
+    \begin{itemize}
+        \item \textbf{Stericycle}: late and inaccurate hazardous waste records
+        \item \textbf{South Bay cities}: Clean Water Act penalty calculations
+    \end{itemize}
+\end{itemize}
+\vfill
+\scenario{Scenario 1: Challenge the opposing side's inference}
+\vfill
+\saysleft{oppclr}{Plaintiff's expert}{The reports are missing when pollution is high. The firm was \textbf{hiding violations}, so the penalty should be large.}
+\vfill
+\saysright{ourclr}{Defendant's expert --- our analysis}{Reports also go missing when pollution rises but stays \textbf{below the limit}. Test for concealment before pricing it: the benefit may be only the \textbf{avoided cost of reporting}.}
+\vfill
+\end{frame}
+
+\begin{frame}{Application: contamination when reports are missing}
+\nospread
+\begin{itemize}
+    \item Did the conduct contaminate the water, and \structure{\textbf{who was exposed}}?
+    \begin{itemize}
+        \item \textbf{PFAS}: groundwater contamination and home prices
+        \item \textbf{PCBs}: residents' exposure through surface water
+    \end{itemize}
+\end{itemize}
+\vfill
+\scenario{Scenario 2: Defend our estimates}
+\vfill
+\saysright{oppclr}{Defendant's expert}{Local utilities reported \textbf{no violations}. Any pollution reflects where the site is, not what our client did.}
+\vfill
+\saysleft{ourclr}{Plaintiff's expert --- our analysis}{\textbf{No report is not a clean report}: each upstream mine raises missed reporting by 3--4 pp. An \textbf{outside shock} to production separates the conduct from the location.}
+\vfill
+\end{frame}
+%ENDFRAMES
+\end{document}

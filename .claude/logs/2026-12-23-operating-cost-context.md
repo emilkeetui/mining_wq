@@ -25,3 +25,9 @@
 - 2000 (Vol. I): total $32.2bn vs 32.3; routine O&M "70 percent ... or $21 billion" vs 23.0 (71%).
 - 2000 (Vol. II, Table 60 example): public systems over 500,000 people $131.5M +/- 23.7M vs 130.2M.
 - The 1995 operating figure includes depreciation, which EPA lists separately from O&M. The table note does not say so.
+
+---
+**[COMPACTION NOTE — 2026-12-24T01:22:25Z]**  
+Auto-compact triggered. Active plan: `none`.  
+Resume by reading CLAUDE.md + most recent plan + `git log --oneline -5`.
+---
