@@ -9,7 +9,7 @@
 
 \documentclass{beamer}
 \usetheme{Boadilla}
-\setbeamertemplate{footline}[page number]
+\setbeamertemplate{footline}[frame number]  % per frame, so overlay clicks keep the same number
 \setbeamertemplate{navigation symbols}{}
 
 \usepackage{graphicx}
@@ -313,18 +313,18 @@ citestyle=bwl-FU
 
 \begin{frame}{Contribution}
     \begin{itemize}
-        \item \textbf{Self-reporting and under-reporting}
+        \item<1-> \textbf{Self-reporting and under-reporting}
         \begin{itemize}
-            \item First study to separate the cost of self-reporting from concealment as causes of under-reporting \parencite{naylor5537637strategic, zou2021unwatched}
-            \item First result outside of taxes that the cost of self-reporting reduces self-reporting rates \parencite{tazhitdinova2018reducing}
+            \item<1-> First study to separate the cost of self-reporting from concealment as causes of under-reporting \parencite{naylor5537637strategic, zou2021unwatched}
+            \item<2-> First result outside of taxes that the cost of self-reporting reduces self-reporting rates \parencite{tazhitdinova2018reducing}
         \end{itemize}
-        \item \textbf{Enforcement}
+        \item<3-> \textbf{Enforcement}
         \begin{itemize}
-            \item New evidence that inspections without penalties are insufficient to induce compliance (evidence that they are \parencite{malik1993self, blundell2020escalation, duflo2018value})
+            \item<3-> New evidence that inspections without penalties are insufficient to induce compliance (evidence that they are \parencite{malik1993self, blundell2020escalation, duflo2018value})
         \end{itemize}
-        \item \textbf{Coal mining and drinking water}
+        \item<4-> \textbf{Coal mining and drinking water}
         \begin{itemize}
-            \item National evidence of coal mining polluting treated drinking water at US utilities \parencite{skousen2019acid, muller2011environmental}
+            \item<4-> National evidence of coal mining polluting treated drinking water at US utilities \parencite{skousen2019acid, muller2011environmental}
         \end{itemize}
     \end{itemize}
 \end{frame}
@@ -664,6 +664,8 @@ Second stage:
         \item \textbf{SEC enforcement}: undisclosed weakness in internal controls
         % https://www.brattle.com/work/data-analysis-in-hazardous-waste-disposal-compliance-investigation/
         \item \textbf{Stericycle}: late and inaccurate hazardous waste records
+        % Hypothetical follow-on suit, not a Brattle case. Settlement: Financial Times, 2 June 2025 (lit/Google to spend $500mn on compliance ...pdf)
+        \item \textbf{Google}: possible suit over its \$500mn compliance settlement, after judges faulted it for \textbf{not preserving evidence}
     \end{itemize}
 \end{itemize}
 \vfill
@@ -671,27 +673,50 @@ Second stage:
 \vfill
 \saysright{oppclr}{Defendant's expert}{Reporting is \textbf{costly and complex}. The disclosure was incomplete because of the burden, not because anyone was hiding a problem.}
 \vfill
-\saysleft{ourclr}{Regulator's expert --- our analysis}{That can be \textbf{tested}. If cost is the cause, reports go missing even with \textbf{nothing to hide}. If they go missing only when there is bad news, that points to \textbf{concealment}.}
+\saysleft{ourclr}{Plaintiff's expert --- our analysis}{That can be \textbf{tested}. If cost is the cause, reports go missing even with \textbf{nothing to hide}. If they go missing only with bad news, that points to \textbf{concealment}.}
 \vfill
 \end{frame}
 
-\begin{frame}{Application: damages from misreporting}
+% Earlier slide 34 (SEC version), replaced by the competition slide below
+% \begin{frame}{Application: damages from misreporting}
+% \nospread
+% \begin{itemize}
+%     \item How much of the loss did the \structure{\textbf{misreporting}} cause?
+%     \begin{itemize}
+%         % https://www.brattle.com/work/adjusting-alleged-inflation-for-confounding-effects/
+%         \item \textbf{Steel and auto company}: price inflation before a restatement
+%         % https://www.brattle.com/work/financial-reporting-of-a-student-lender/
+%         \item \textbf{Student lender}: alleged misstatement of loan losses
+%     \end{itemize}
+% \end{itemize}
+% \vfill
+% \scenario{Scenario 2: Raise concerns about the opposing side's estimates}
+% \vfill
+% \saysleft{oppclr}{Plaintiff's expert}{The share price fell when the restatement was announced. The misreporting caused \textbf{the whole loss}.}
+% \vfill
+% \saysright{ourclr}{Defendant's expert --- our analysis}{Other news moved the price too. Correlation can mislead: in my paper, a mine's effect on missed nitrate reports is \textbf{0.55 pp} in OLS but \textbf{3.94 pp} using an \textbf{outside shock}.}
+% \vfill
+% \end{frame}
+
+% Slide 34: endogeneity and IV, applied to Brattle competition cases
+\begin{frame}{Application: price effects in competition cases}
 \nospread
 \begin{itemize}
-    \item How much of the loss did the \structure{\textbf{misreporting}} cause?
+    \item How much do prices rise when \structure{\textbf{competition falls}}?
     \begin{itemize}
-        % https://www.brattle.com/work/adjusting-alleged-inflation-for-confounding-effects/
-        \item \textbf{Steel and auto company}: price inflation before a restatement
-        % https://www.brattle.com/work/financial-reporting-of-a-student-lender/
-        \item \textbf{Student lender}: alleged misstatement of loan losses
+        % https://www.brattle.com/work/analysis-of-air-canada-united-joint-venture/
+        \item \textbf{Air Canada/United}: fare effects of past changes in competition
+        % https://www.brattle.com/work/state-of-washington-v-franciscan-health-system-et-al/
+        \item \textbf{CHI Franciscan}: price effects of buying physician groups
     \end{itemize}
 \end{itemize}
 \vfill
 \scenario{Scenario 2: Raise concerns about the opposing side's estimates}
 \vfill
-\saysleft{oppclr}{Plaintiff's expert}{The share price fell when the restatement was announced. The misreporting caused \textbf{the whole loss}.}
+\saysleft{oppclr}{Airlines' expert}{Fares are only slightly higher on routes with fewer airlines. The joint venture will \textbf{barely raise fares}.}
 \vfill
-\saysright{ourclr}{Defendant's expert --- our analysis}{Other news moved the price too. Correlation can mislead: in my paper, a mine's effect on missed nitrate reports is \textbf{0.55 pp} in OLS but \textbf{3.94 pp} using an \textbf{outside shock}.}
+% OLS vs 2SLS: nitrate 0.55 vs 3.94 (7.2x), arsenic 0.42 vs 3.78 (9.0x); 2sls_dwnstrm_minevio_mr_ivsum_binvio_k2_slide
+\saysright{ourclr}{Regulator's expert --- our analysis}{Airlines \textbf{choose} to compete where demand and fares are high, which \textbf{hides the effect}. Use an \textbf{instrument}: past national merger $\times$ routes both airlines flew \mbox{\backuplink{ivairline}{design}}. In my paper, OLS is \textbf{about 8 times smaller} than IV (nitrate 0.55 vs.\ 3.94 pp, arsenic 0.42 vs.\ 3.78 pp).}
 \vfill
 \end{frame}
 
@@ -726,25 +751,25 @@ Second stage:
 
 \begin{frame}{Appendix: enforcement and visits in the panel}
 \hypertarget{enfsum}{}
-\pressum{enforcement_visit_type_panels_k2}
-\takeaway{Any enforcement rises from 20.8\% of all utility-years to 70.7\% of MR years, but sanitary visits are no more likely in MR years than in any other year.}
+\pressum{enforcement_visit_type_panels_k2_appx}
+\takeaway{Any enforcement rises from 20.8\% of all utility-years to 70.7\% of utility-years with under-reporting, but sanitary visits are no more likely in those years than in any other year.}
 \end{frame}
 
 \begin{frame}{Appendix: pollution concentrations}
 \hypertarget{concsum}{}\backto{concsum}
 \pressum{6yr_huc02fe_inorg_val_sumstats_ravalli_2005_k2}
-\takeaway{The highest reading of every pollutant is below its MCL. The arsenic maximum (0.011 mg/L) is below the pre-2006 MCL of 0.05 mg/L but above the 0.010 mg/L MCL that took effect in 2006.}
+\takeaway{The highest reading of every pollutant is below its water quality standard. The arsenic maximum (0.011 mg/L) is below the pre-2006 standard of 0.05 mg/L but above the 0.010 mg/L standard that took effect in 2006.}
 \end{frame}
 
 \begin{frame}{Appendix: who appears in the Six-Year Review}
 \hypertarget{syr2comp}{}
-\pressum{syr2_mr_comparison_k2}
-\takeaway{Utilities with Six-Year Review readings are 7.2 pp more likely to ever have an MR violation ($p = 0.09$). The concentration sample over-represents the more negligent utilities, so it is not selected toward clean systems.}
+\pressum{syr2_mr_comparison_k2_appx}
+\takeaway{Utilities with Six-Year Review readings are 7.2 pp more likely to ever under-report ($p = 0.09$). The concentration sample over-represents the more negligent utilities, so it is not selected toward clean systems.}
 \end{frame}
 
 \begin{frame}{Appendix: balance test on utility characteristics}
 \hypertarget{balancetest}{}
-\presreg[max width=\textwidth, max totalheight=0.62\textheight]{pt_balance_6yr_k2}
+\presreg[max width=\textwidth, max totalheight=0.62\textheight]{pt_balance_6yr_k2_appx}
 \end{frame}
 
 \begin{frame}{Appendix: concentration effects at other upstream distances}
@@ -793,30 +818,30 @@ Second stage:
 \end{frame}
 
 % ---------------------------------------------------------------- violations
-\begin{frame}{Appendix: MR violations, OLS, 2SLS, and reduced form}
+\begin{frame}{Appendix: under-reporting, OLS, 2SLS, and reduced form}
 \hypertarget{mrfull}{}\backto{mrfull}
-\presreg{2sls_dwnstrm_minevio_mr_ivsum_binvio_k2}
+\presreg{2sls_dwnstrm_minevio_mr_ivsum_binvio_k2_appx}
 \end{frame}
 
-\begin{frame}{Appendix: MCL violations}
+\begin{frame}{Appendix: water quality violations}
 \hypertarget{mcl}{}\backto{mcl}
-\presreg{2sls_dwnstrm_minevio_mcl_ivsum_binvio_k2}
-\takeaway{Only arsenic MCL violations rise (0.22 pp with state $\times$ year fixed effects). Nitrate and IOC MCL effects are small and not significant: MCL violations are very rare in the sample.}
+\presreg{2sls_dwnstrm_minevio_mcl_ivsum_binvio_k2_appx}
+\takeaway{Only arsenic water quality violations rise (0.22 pp with state $\times$ year fixed effects). Nitrate and IOC effects are small and not significant: water quality violations are very rare in the sample.}
 \end{frame}
 
-\begin{frame}{Appendix: any violation (MR or MCL)}
+\begin{frame}{Appendix: under-reporting or water quality violation}
 \hypertarget{allcat}{}
-\presreg{2sls_dwnstrm_minevio_allcat_ivsum_binvio_k2}
+\presreg{2sls_dwnstrm_minevio_allcat_ivsum_binvio_k2_appx}
 \end{frame}
 
-\begin{frame}{Appendix: weak-instrument-robust inference, MR violations}
+\begin{frame}{Appendix: weak-instrument-robust inference, under-reporting}
 \hypertarget{armr}{}\backto{armr}
-\slidetableinput{\outputdir/reg/ar_dwnstrm_minevio_mr_ivsum_binvio_k2}
+\presreg{ar_dwnstrm_minevio_mr_ivsum_binvio_k2_appx}
 \end{frame}
 
-\begin{frame}{Appendix: MR and MCL effects at other upstream distances}
+\begin{frame}{Appendix: violation effects at other upstream distances}
 \hypertarget{ringmr}{}\backto{ringmr}
-\presfig[0.68\textheight]{k2_ring_coefs_mr_mcl.png}
+\presfig[0.68\textheight]{k2_ring_coefs_mr_mcl_appx.png}
 \end{frame}
 
 \begin{frame}{Appendix: upstream mines versus upstream production, first stage}
@@ -826,24 +851,24 @@ Second stage:
 \end{frame}
 
 \begin{frame}{Appendix: upstream mines versus upstream production, violations}
-\presfig[0.72\textheight]{k2_scaled_compare_violations.png}
+\presfig[0.72\textheight]{k2_scaled_compare_violations_appx.png}
 \takeaway{In standard deviation units and as elasticities, the violation effects do not depend on measuring mining by mines or by tons.}
 \end{frame}
 
 % ---------------------------------------------------------------- regulator
 \begin{frame}{Appendix: regulator visits, OLS, 2SLS, and reduced form}
 \hypertarget{h2full}{}\backto{h2full}
-\presreg{h2_snsv_d12_k2}
+\presreg{h2_snsv_d12_k2_appx}
 \end{frame}
 
 \begin{frame}{Appendix: enforcement, OLS, 2SLS, and reduced form}
 \hypertarget{h3full}{}\backto{h3full}
-\presreg{h3_inf_formal_d12_k2}
+\presreg{h3_inf_formal_d12_k2_appx}
 \end{frame}
 
 \begin{frame}{Appendix: weak-instrument-robust inference, visits}
 \hypertarget{arvisit}{}\backto{arvisit}
-\slidetableinput{\outputdir/reg/ar_h2_snsv_d12_k2}
+\presreg{ar_h2_snsv_d12_k2_appx}
 \end{frame}
 
 \begin{frame}{Appendix: visits and enforcement at other upstream distances}
@@ -855,6 +880,38 @@ Second stage:
 \begin{frame}{Appendix: upstream mines versus upstream production, visits and enforcement}
 \presfig[0.70\textheight]{k2_scaled_compare_visit_enf.png}
 \takeaway{Converting to standard deviation units or elasticities does not change the sign or significance of the visit and enforcement effects.}
+\end{frame}
+
+% ---------------------------------------------------------------- applications
+% Instrument design: Dafny, Duggan and Ramanarayanan (2012, AER 102(2):1161-85), Aetna-Prudential 1999
+\begin{frame}{Appendix: an instrument for route competition}
+\hypertarget{ivairline}{}\backto{ivairline}
+\nospread
+{\small
+\begin{align*}
+\text{Competition}_{rt} &= \alpha\,(\text{PostMerger}_t \times \text{Overlap}_r) + R_r + Y_t + \nu_{rt} \\
+\text{Fare}_{rt} &= \beta\,\widehat{\text{Competition}}_{rt} + R_r + Y_t + \epsilon_{rt}
+\end{align*}
+\par}
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & My paper & Airline routes \\
+\midrule
+National shock & 1990 Acid Rain Program & Past airline merger \\
+Exposure set beforehand & Upstream coal sulfur & Both airlines flew the route \\
+Endogenous variable & Upstream mines & Route competition \\
+Outcome & Under-reporting & Fares \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}\small
+    \item \textbf{Overlap}: the merger removes a competitor only on routes both airlines flew
+    \item \textbf{Main threat}: the merger may also change costs on those routes
+    \item \textbf{Checks}: fare trends before the merger, cost controls, several mergers
+    \item Used for health insurance mergers: Dafny, Duggan, and Ramanarayanan (2012)
+\end{itemize}
 \end{frame}
 
 \begin{frame}[allowframebreaks]{References}

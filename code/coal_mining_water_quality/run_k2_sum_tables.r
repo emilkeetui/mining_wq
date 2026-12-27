@@ -23,6 +23,7 @@
 #   output/sum/violation_binary_days_panels_k2.tex (+ _present.tex)
 #   output/sum/mining_exposure_covariates_k2.tex (+ _present.tex)
 #   output/sum/enforcement_visit_type_panels_k2.tex (+ _present.tex)
+#   output/sum/enforcement_visit_type_panels_k2_appx_present.tex
 # Author: EK  Date: 2026-09-14
 # ============================================================
 
@@ -382,5 +383,10 @@ table_lines_2_present <- table_shell("tab:enforcement_visit_type_panels_k2", tit
 out_path_2_present <- sub("\\.tex$", "_present.tex", out_path_2)
 writeLines(table_lines_2_present, out_path_2_present)
 cat("Written:", out_path_2_present, "\n")
+
+# ── 3. Relabelled appendix copy for brattle_job_talk.tex ─────────────────────
+write_appx_copy("enforcement_visit_type_panels_k2", dir = "sum",
+  c("\\textbf{During MR year}"  = "\\textbf{\\shortstack{Under-reporting\\\\years}}",
+    "\\textbf{During MCL year}" = "\\textbf{\\shortstack{Water quality\\\\violation years}}"))
 
 cat("\n=== run_k2_sum_tables.r DONE ===\n")
