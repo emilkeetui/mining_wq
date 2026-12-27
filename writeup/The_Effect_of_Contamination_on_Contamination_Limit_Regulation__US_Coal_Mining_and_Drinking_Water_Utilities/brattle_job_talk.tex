@@ -664,6 +664,8 @@ Second stage:
         \item \textbf{SEC enforcement}: undisclosed weakness in internal controls
         % https://www.brattle.com/work/data-analysis-in-hazardous-waste-disposal-compliance-investigation/
         \item \textbf{Stericycle}: late and inaccurate hazardous waste records
+        % Hypothetical follow-on suit, not a Brattle case. Settlement: Financial Times, 2 June 2025 (lit/Google to spend $500mn on compliance ...pdf)
+        \item \textbf{Google}: possible suit over its \$500mn compliance settlement, after judges faulted it for \textbf{not preserving evidence}
     \end{itemize}
 \end{itemize}
 \vfill
@@ -671,27 +673,50 @@ Second stage:
 \vfill
 \saysright{oppclr}{Defendant's expert}{Reporting is \textbf{costly and complex}. The disclosure was incomplete because of the burden, not because anyone was hiding a problem.}
 \vfill
-\saysleft{ourclr}{Regulator's expert --- our analysis}{That can be \textbf{tested}. If cost is the cause, reports go missing even with \textbf{nothing to hide}. If they go missing only when there is bad news, that points to \textbf{concealment}.}
+\saysleft{ourclr}{Plaintiff's expert --- our analysis}{That can be \textbf{tested}. If cost is the cause, reports go missing even with \textbf{nothing to hide}. If they go missing only with bad news, that points to \textbf{concealment}.}
 \vfill
 \end{frame}
 
-\begin{frame}{Application: damages from misreporting}
+% Earlier slide 34 (SEC version), replaced by the competition slide below
+% \begin{frame}{Application: damages from misreporting}
+% \nospread
+% \begin{itemize}
+%     \item How much of the loss did the \structure{\textbf{misreporting}} cause?
+%     \begin{itemize}
+%         % https://www.brattle.com/work/adjusting-alleged-inflation-for-confounding-effects/
+%         \item \textbf{Steel and auto company}: price inflation before a restatement
+%         % https://www.brattle.com/work/financial-reporting-of-a-student-lender/
+%         \item \textbf{Student lender}: alleged misstatement of loan losses
+%     \end{itemize}
+% \end{itemize}
+% \vfill
+% \scenario{Scenario 2: Raise concerns about the opposing side's estimates}
+% \vfill
+% \saysleft{oppclr}{Plaintiff's expert}{The share price fell when the restatement was announced. The misreporting caused \textbf{the whole loss}.}
+% \vfill
+% \saysright{ourclr}{Defendant's expert --- our analysis}{Other news moved the price too. Correlation can mislead: in my paper, a mine's effect on missed nitrate reports is \textbf{0.55 pp} in OLS but \textbf{3.94 pp} using an \textbf{outside shock}.}
+% \vfill
+% \end{frame}
+
+% Slide 34: endogeneity and IV, applied to Brattle competition cases
+\begin{frame}{Application: price effects in competition cases}
 \nospread
 \begin{itemize}
-    \item How much of the loss did the \structure{\textbf{misreporting}} cause?
+    \item How much do prices rise when \structure{\textbf{competition falls}}?
     \begin{itemize}
-        % https://www.brattle.com/work/adjusting-alleged-inflation-for-confounding-effects/
-        \item \textbf{Steel and auto company}: price inflation before a restatement
-        % https://www.brattle.com/work/financial-reporting-of-a-student-lender/
-        \item \textbf{Student lender}: alleged misstatement of loan losses
+        % https://www.brattle.com/work/analysis-of-air-canada-united-joint-venture/
+        \item \textbf{Air Canada/United}: fare effects of past changes in competition
+        % https://www.brattle.com/work/state-of-washington-v-franciscan-health-system-et-al/
+        \item \textbf{CHI Franciscan}: price effects of buying physician groups
     \end{itemize}
 \end{itemize}
 \vfill
 \scenario{Scenario 2: Raise concerns about the opposing side's estimates}
 \vfill
-\saysleft{oppclr}{Plaintiff's expert}{The share price fell when the restatement was announced. The misreporting caused \textbf{the whole loss}.}
+\saysleft{oppclr}{Airlines' expert}{Fares are only slightly higher on routes with fewer airlines. The joint venture will \textbf{barely raise fares}.}
 \vfill
-\saysright{ourclr}{Defendant's expert --- our analysis}{Other news moved the price too. Correlation can mislead: in my paper, a mine's effect on missed nitrate reports is \textbf{0.55 pp} in OLS but \textbf{3.94 pp} using an \textbf{outside shock}.}
+% OLS vs 2SLS: nitrate 0.55 vs 3.94 (7.2x), arsenic 0.42 vs 3.78 (9.0x); 2sls_dwnstrm_minevio_mr_ivsum_binvio_k2_slide
+\saysright{ourclr}{Regulator's expert --- our analysis}{Airlines \textbf{choose} to compete where demand and fares are high, which \textbf{hides the effect}. Use an \textbf{instrument}: past national merger $\times$ routes both airlines flew \mbox{\backuplink{ivairline}{design}}. In my paper, OLS is \textbf{about 8 times smaller} than IV (nitrate 0.55 vs.\ 3.94 pp, arsenic 0.42 vs.\ 3.78 pp).}
 \vfill
 \end{frame}
 
@@ -855,6 +880,38 @@ Second stage:
 \begin{frame}{Appendix: upstream mines versus upstream production, visits and enforcement}
 \presfig[0.70\textheight]{k2_scaled_compare_visit_enf.png}
 \takeaway{Converting to standard deviation units or elasticities does not change the sign or significance of the visit and enforcement effects.}
+\end{frame}
+
+% ---------------------------------------------------------------- applications
+% Instrument design: Dafny, Duggan and Ramanarayanan (2012, AER 102(2):1161-85), Aetna-Prudential 1999
+\begin{frame}{Appendix: an instrument for route competition}
+\hypertarget{ivairline}{}\backto{ivairline}
+\nospread
+{\small
+\begin{align*}
+\text{Competition}_{rt} &= \alpha\,(\text{PostMerger}_t \times \text{Overlap}_r) + R_r + Y_t + \nu_{rt} \\
+\text{Fare}_{rt} &= \beta\,\widehat{\text{Competition}}_{rt} + R_r + Y_t + \epsilon_{rt}
+\end{align*}
+\par}
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & My paper & Airline routes \\
+\midrule
+National shock & 1990 Acid Rain Program & Past airline merger \\
+Exposure set beforehand & Upstream coal sulfur & Both airlines flew the route \\
+Endogenous variable & Upstream mines & Route competition \\
+Outcome & Under-reporting & Fares \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}\small
+    \item \textbf{Overlap}: the merger removes a competitor only on routes both airlines flew
+    \item \textbf{Main threat}: the merger may also change costs on those routes
+    \item \textbf{Checks}: fare trends before the merger, cost controls, several mergers
+    \item Used for health insurance mergers: Dafny, Duggan, and Ramanarayanan (2012)
+\end{itemize}
 \end{frame}
 
 \begin{frame}[allowframebreaks]{References}
