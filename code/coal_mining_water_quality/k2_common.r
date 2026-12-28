@@ -837,7 +837,9 @@ render_slide_table_k2 <- function(blocks, col_headers, superheader = NULL, stat_
 # stops the script instead of silently keeping an old label. Numbers are never
 # touched, and the source file (shared with the paper and other talks) is not
 # modified.
-write_appx_copy <- function(outfile, subs, dir = "reg", src_suffix = "_present") {
+# drop_n = TRUE: remove the n_block() sample-size sentence from the notes and
+# keep the stars legend on one line.
+write_appx_copy <- function(outfile, subs, dir = "reg", src_suffix = "_present", drop_n = FALSE) {
   src <- file.path(ROOT, "output", dir, paste0(outfile, src_suffix, ".tex"))
   x   <- paste(readLines(src, warn = FALSE), collapse = "\n")
   subs <- c(subs, setNames(paste0("\\label{tab:", outfile, "_appx}"),
@@ -846,6 +848,13 @@ write_appx_copy <- function(outfile, subs, dir = "reg", src_suffix = "_present")
     n_hit <- sum(gregexpr(old, x, fixed = TRUE)[[1]] > 0)
     if (n_hit != 1) stop("write_appx_copy(", outfile, "): expected 1 match, found ", n_hit, " for: ", old)
     x <- sub(old, subs[[old]], x, fixed = TRUE)
+  }
+  if (drop_n) {
+    n_pat  <- "Number of observations: [0-9,]+; number of utilities: [0-9,]+\\. "
+    legend <- sub("^\\\\mbox\\{(.*)\\}$", "\\1", STARS_LEGEND_MBOX)
+    stopifnot(lengths(regmatches(x, gregexpr(n_pat, x))) == 1,
+              lengths(regmatches(x, gregexpr(legend, x, fixed = TRUE))) == 1)
+    x <- sub(legend, STARS_LEGEND_MBOX, sub(n_pat, "", x), fixed = TRUE)
   }
   path <- file.path(ROOT, "output", dir, paste0(outfile, "_appx_present.tex"))
   writeLines(x, path)

@@ -202,8 +202,9 @@ render_coef_table_k2(
   label       = "tab:fs_dwnstrm_minevio_ivsum_k2",
   title       = "First stage: effect of the instrument on the number of upstream coal mines, 1985--2005",
   outfile     = "fs_dwnstrm_minevio_ivsum_k2",
-  note_text_fn = fs_notes_fn, notes_present = notes_present_panel,
-  data_w_cm   = 3, present_n = TRUE
+  note_text_fn = fs_notes_fn,
+  notes_present = paste("\\textit{Notes:} Standard errors clustered at the utility level.", STARS_LEGEND_MBOX),
+  data_w_cm   = 3
 )
 
 # ── 4.5 Exclusion-restriction falsification test ─────────────────────────
@@ -343,7 +344,6 @@ if (!IS_NEAREST) {
   coalvar    <- "num_coal_mines_linked_sum"
   coal_lab   <- k2_dict[[coalvar]]
   slide_fe   <- "All specifications include utility and state-by-year fixed effects."
-  slide_n    <- n_block(r42$n_obs, r42$n_utils)$note
   slide_f    <- paste0("First-stage F-statistic: ", fmt_fixed(f_val_main), ".")
   sy         <- c(2, 4, 6)  # state x year columns of the two-FE tables
   panel_rows <- function(models) list(list(label = coal_lab, terms = lapply(models, get_term, term = coalvar)))
@@ -359,7 +359,7 @@ if (!IS_NEAREST) {
     stat_rows   = list("First-stage F-statistic"   = fmt_fixed(f_val_main),
                        "Mean upstream sulfur (\\%)" = fmt_fixed(mean(est_dat$sulfur_mean0)),
                        "Mean upstream coal mines"   = fmt_fixed(mean(est_dat[[coalvar]]))),
-    notes = slide_n, label = "tab:fs_dwnstrm_minevio_ivsum_k2_slide",
+    label = "tab:fs_dwnstrm_minevio_ivsum_k2_slide",
     title = "First stage: effect of the instrument on the number of upstream coal mines, 1985--2005",
     outfile = "fs_dwnstrm_minevio_ivsum_k2_slide", label_w_cm = 6.5, data_w_cm = 4.5)
 
@@ -369,7 +369,7 @@ if (!IS_NEAREST) {
                        list(title = "2SLS", rows = panel_rows(r42$iv_list[sy]))),
     col_headers = c("Nitrates", "Arsenic", "Inorganic chemicals"),
     superheader = "Under-reporting (percentage points)",
-    notes = c(slide_n, slide_f), label = "tab:2sls_dwnstrm_minevio_mr_ivsum_binvio_k2_slide",
+    notes = slide_f, label = "tab:2sls_dwnstrm_minevio_mr_ivsum_binvio_k2_slide",
     title = "Effect of coal mines on inorganic chemical violations at utilities",
     outfile = "2sls_dwnstrm_minevio_mr_ivsum_binvio_k2_slide",
     label_w_cm = 4.1, data_w_cm = 1.85, font_size = "\\footnotesize")
@@ -379,7 +379,7 @@ if (!IS_NEAREST) {
     blocks      = list(list(title = "2SLS", rows = panel_rows(r46$iv_list))),
     col_headers = c("Sanitary visits", "Technical assistance", "Enforcement visits", "Sample collection", "Inspection visits"),
     superheader = "Regulator visit (percentage points)",
-    notes = c(slide_n, slide_fe, slide_f), label = "tab:h2_snsv_d12_k2_2sls",
+    notes = c(slide_fe, slide_f), label = "tab:h2_snsv_d12_k2_2sls",
     title = "Effect of coal mining on regulator visit probability by visit type",
     outfile = "h2_snsv_d12_k2_2sls", label_w_cm = 3.6, data_w_cm = 1.5,
     font_size = "\\scriptsize", tabcolsep_pt = 2, se_own_line = TRUE)
@@ -388,7 +388,7 @@ if (!IS_NEAREST) {
   render_slide_table_k2(
     blocks      = list(list(title = "2SLS", rows = panel_rows(r47$iv_list[sy]))),
     col_headers = c("Informal", "Formal", "None"), superheader = "Enforcement (percentage points)",
-    notes = c(slide_n, slide_fe, slide_f), label = "tab:h3_inf_formal_d12_k2_2sls",
+    notes = c(slide_fe, slide_f), label = "tab:h3_inf_formal_d12_k2_2sls",
     title = "Effect of coal mining on enforcement actions by type",
     outfile = "h3_inf_formal_d12_k2_2sls",
     label_w_cm = 4.1, data_w_cm = 1.85, font_size = "\\footnotesize")
@@ -402,12 +402,12 @@ if (!IS_NEAREST) {
     c("Maximum contaminant level (MCL) violation" = "Water quality violation (percentage points)"))
   write_appx_copy("2sls_dwnstrm_minevio_allcat_ivsum_binvio_k2",
     c("{Any violation}" = "{Under-reporting or water quality violation (percentage points)}"))
-  write_appx_copy("h2_snsv_d12_k2",
+  write_appx_copy("h2_snsv_d12_k2", drop_n = TRUE,
     c("\\toprule"                  = "\\toprule\n & \\multicolumn{5}{c}{Regulator visit (percentage points)} \\\\",
       "{\\footnotesize Sanitary}"    = "{\\footnotesize Sanitary visits}",
       "{\\footnotesize Enforcement}" = "{\\footnotesize Enforcement visits}",
       "{\\footnotesize Inspection}"  = "{\\footnotesize Inspection visits}"))
-  write_appx_copy("h3_inf_formal_d12_k2",
+  write_appx_copy("h3_inf_formal_d12_k2", drop_n = TRUE,
     c("{c}{Enforcement}" = "{c}{Enforcement (percentage points)}"))
 }
 
