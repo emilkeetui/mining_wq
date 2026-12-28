@@ -44,3 +44,20 @@ put it in the notes. If it varies, put it in the table.
   paths are written from the repo root. The files exist in img/; they resolve on Overleaf but not in a
   local build run from the writeup folder.
 - Pushed: GitHub master 4d1ba64..187b6fc + branch brattle-talk-table-n; Overleaf main 771c674..e556c55 (master's tree on top of overleaf/main). Overleaf, GitHub master and local master now have identical files.
+
+## 2026-12-27: N removed again from the nine 10,641 / 565 Brattle tables (user request)
+- run_k2_main_tables.r: slide tables no longer pass the N sentence; fs `_present` no longer uses present_n.
+- k2_common.r: write_appx_copy(drop_n = TRUE) strips the N sentence and boxes the stars legend; used for the
+  h2/h3 appendix copies and (run_k2_ar_tables.r) both AR appendix copies. Paper versions keep N.
+- Both scripts exit 0; only the notes line changed in nine *_present.tex files. Compiled talk checked by eye:
+  every legend sits on one line. mr_concentration_lag_ols_k2_slide (835 / 82) left as is.
+
+## 2026-12-27: upstream coal production summary table added to the Brattle appendix
+- New run_k2_production_sum_table.r -> output/sum/upstream_coal_production_k2.tex (+ _present.tex). Built on the
+  2SLS estimation sample (gate: 10,641 / 565), unlike mining_exposure_covariates_k2 (10,782 / 582). Exit 0.
+- brattle_job_talk.tex: new frame "Appendix: upstream coal production" (target prodsum) after the concentrations
+  frame; link "(coal production ...)" on the water pollution slide after the summary stats link.
+- Talk compiled in the scratchpad: only the 5 pre-existing image-path errors. Both slides checked by eye.
+- Sulfur is zero-filled for watersheds without borehole coverage (24% of utility-years have mean sulfur 0).
+- Sync: merged Overleaf 99a769d (= GitHub master e76c5c4) with the local talk edits (takeaways removed from the appendix,
+  coal production slide). Local commit 94bf88d (diagnostic scripts, application slide drafts) left unpushed.
