@@ -278,10 +278,10 @@ for (r in res) for (j in seq_along(r$iv)) if (all(is.finite(r$ar95[[j]])))
 cat("\nAnchor and containment gates PASSED.\n=== run_k2_ar_tables.r DONE ===\n")
 
 # ── 6. Relabelled appendix copies for brattle_job_talk.tex ───────────────────
-write_appx_copy("ar_dwnstrm_minevio_mr_ivsum_binvio_k2", src_suffix = "",
+write_appx_copy("ar_dwnstrm_minevio_mr_ivsum_binvio_k2", src_suffix = "", drop_n = TRUE,
   c("{c}{Monitoring and reporting (MR) violation}" = "{c}{Under-reporting (percentage points)}",
     "inorganic chemical MR violations at utilities" = "under-reporting of inorganic chemicals at utilities"))
-write_appx_copy("ar_h2_snsv_d12_k2", src_suffix = "",
+write_appx_copy("ar_h2_snsv_d12_k2", src_suffix = "", drop_n = TRUE,
   c("\\toprule"                  = "\\toprule\n & \\multicolumn{5}{c}{Regulator visit (percentage points)} \\\\",
     "{\\footnotesize Sanitary}"    = "{\\footnotesize Sanitary visits}",
     "{\\footnotesize Enforcement}" = "{\\footnotesize Enforcement visits}",

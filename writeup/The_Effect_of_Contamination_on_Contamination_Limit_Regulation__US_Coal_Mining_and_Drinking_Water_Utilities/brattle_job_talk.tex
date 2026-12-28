@@ -258,15 +258,15 @@ citestyle=bwl-FU
 \begin{frame}{Research question}
     \vfill
     \begin{beamercolorbox}[sep=10pt,center,rounded=true,shadow=true]{block body}
-    Requiring self-reporting is common and firms under-reporting is common
+    \adjustbox{max width=0.9\textwidth}{Self-reporting requirements are common, and so is under-reporting}
     \end{beamercolorbox}
     \vfill
     \begin{beamercolorbox}[sep=12pt,center,rounded=true,shadow=true]{block body}
-    \Large What causes firms to under-report? Concealment or cost?
+    \Large \adjustbox{max width=0.9\textwidth}{What causes firms to under-report? Concealment or cost?}
     \end{beamercolorbox}
     \vfill
     \begin{beamercolorbox}[sep=8pt,center,rounded=true,shadow=true]{block title}
-    \normalsize Application: US drinking water utilities self-reporting pollution
+    \normalsize \adjustbox{max width=0.9\textwidth}{Application: US drinking water utilities self-reporting pollution}
     \end{beamercolorbox}
     \vfill
 \end{frame}
@@ -462,7 +462,7 @@ $\text{Pol}_{cht}= \beta\cdot\text{UpstreamCoalProd}_{ct} +  C_c + \text{MajorRi
 \vspace{5pt}
 \presreg[max width=\textwidth, max totalheight=0.60\textheight]{6yr_huc02fe_inorg_ravalli_2005_annprod_ab}
 \par\vspace{6pt}
-{\footnotesize \textbf{Increase without exceeding the water quality standards} \backuplink{concsum}{summary stats}\par}
+{\footnotesize \textbf{Increase without exceeding the water quality standards} \backuplink{concsum}{summary stats} \backuplink{prodsum}{coal production}\par}
 \vspace{2pt}
 \end{frame}
 
@@ -725,10 +725,9 @@ Second stage:
 \end{frame}
 
 \begin{frame}{Thank you!}
-    \centering \small Email: ek559@cornell.edu
-
-    Website: https://www.emilkeetui.com/
-    Github: https://github.com/emilkeetui
+    \centering \small Email: ek559@cornell.edu\\[6pt]
+    Website: https://www.emilkeetui.com/\\[6pt]
+    Github: https://github.com/emilkeetui\\[6pt]
     LinkedIn: https://www.linkedin.com/in/emil-kee-tui-3937b6211/
 \end{frame}
 % ================================================================
@@ -760,19 +759,21 @@ Second stage:
 \begin{frame}{Appendix: enforcement and visits in the panel}
 \hypertarget{enfsum}{}
 \pressum{enforcement_visit_type_panels_k2_appx}
-\takeaway{Any enforcement rises from 20.8\% of all utility-years to 70.7\% of utility-years with under-reporting, but sanitary visits are no more likely in those years than in any other year.}
 \end{frame}
 
 \begin{frame}{Appendix: pollution concentrations}
 \hypertarget{concsum}{}\backto{concsum}
 \pressum{6yr_huc02fe_inorg_val_sumstats_ravalli_2005_k2}
-\takeaway{The highest reading of every pollutant is below its water quality standard. The arsenic maximum (0.011 mg/L) is below the pre-2006 standard of 0.05 mg/L but above the 0.010 mg/L standard that took effect in 2006.}
+\end{frame}
+
+\begin{frame}{Appendix: upstream coal production}
+\hypertarget{prodsum}{}\backto{prodsum}
+\pressum{upstream_coal_production_k2}
 \end{frame}
 
 \begin{frame}{Appendix: who appears in the Six-Year Review}
 \hypertarget{syr2comp}{}
 \pressum{syr2_mr_comparison_k2_appx}
-\takeaway{Utilities with Six-Year Review readings are 7.2 pp more likely to ever under-report ($p = 0.09$). The concentration sample over-represents the more negligent utilities, so it is not selected toward clean systems.}
 \end{frame}
 
 \begin{frame}{Appendix: balance test on utility characteristics}
@@ -805,19 +806,16 @@ Second stage:
 \begin{frame}{Appendix: first stage}
 \hypertarget{fstable}{}
 \presreg[max width=0.6\textwidth]{fs_dwnstrm_minevio_ivsum_k2}
-\takeaway{Utility and state $\times$ year fixed effects. One percentage point more upstream sulfur means 0.49 fewer upstream mines after 1995.}
 \end{frame}
 
 \begin{frame}{Appendix: residualized first stage}
 \hypertarget{fsresid}{}\backto{fsresid}
 \presfig[0.68\textheight]{first_stage_scatter_dwnstrm_k2.png}
-\takeaway{Both axes are residuals on utility, year, and state $\times$ year fixed effects. The slope equals the first-stage coefficient.}
 \end{frame}
 
 \begin{frame}{Appendix: instrument balance on intake facilities}
 \hypertarget{exclfacilities}{}\backto{exclfacilities}
 \presreg[max width=0.75\textwidth]{exclusion_test_num_facilities_k2}
-\takeaway{The instrument does not predict the number of intake facilities a utility operates.}
 \end{frame}
 
 \begin{frame}{Appendix: placebo downstream-sulfur instrument, first stage}
@@ -834,7 +832,6 @@ Second stage:
 \begin{frame}{Appendix: water quality violations}
 \hypertarget{mcl}{}\backto{mcl}
 \presreg{2sls_dwnstrm_minevio_mcl_ivsum_binvio_k2_appx}
-\takeaway{Only arsenic water quality violations rise (0.22 pp with state $\times$ year fixed effects). Nitrate and IOC effects are small and not significant: water quality violations are very rare in the sample.}
 \end{frame}
 
 \begin{frame}{Appendix: under-reporting or water quality violation}
@@ -855,12 +852,10 @@ Second stage:
 \begin{frame}{Appendix: upstream mines versus upstream production, first stage}
 \hypertarget{scaled}{}
 \presfig[0.66\textheight]{k2_scaled_first_stage.png}
-\takeaway{Effect of the instrument on the number of mines and on tons produced. Left: divided by the sample mean. Right: divided by the standard deviation.}
 \end{frame}
 
 \begin{frame}{Appendix: upstream mines versus upstream production, violations}
 \presfig[0.72\textheight]{k2_scaled_compare_violations_appx.png}
-\takeaway{In standard deviation units and as elasticities, the violation effects do not depend on measuring mining by mines or by tons.}
 \end{frame}
 
 % ---------------------------------------------------------------- regulator
@@ -882,12 +877,10 @@ Second stage:
 \begin{frame}{Appendix: visits and enforcement at other upstream distances}
 \hypertarget{ringvisit}{}\backto{ringvisit}
 \presfig[0.62\textheight]{k2_ring_coefs_visit_enf.png}
-\takeaway{Black: mines within two watersheds upstream. Orange: exactly two watersheds upstream. Blue: two or three watersheds upstream. Each is 2SLS with utility and state $\times$ year fixed effects.}
 \end{frame}
 
 \begin{frame}{Appendix: upstream mines versus upstream production, visits and enforcement}
 \presfig[0.70\textheight]{k2_scaled_compare_visit_enf.png}
-\takeaway{Converting to standard deviation units or elasticities does not change the sign or significance of the visit and enforcement effects.}
 \end{frame}
 
 % ---------------------------------------------------------------- applications
