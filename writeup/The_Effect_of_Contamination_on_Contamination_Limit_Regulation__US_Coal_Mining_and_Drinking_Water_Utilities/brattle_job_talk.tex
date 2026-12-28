@@ -191,6 +191,7 @@ citestyle=bwl-FU
 
     \item US regulations with self-reporting:
     \begin{itemize}
+        \item Personal income taxes
         \item Healthcare HIPAA violation disclosure
         \item Energy firms self-report anti-competitiveness/negligence to the Federal Energy Regulatory Commission
         \item Public companies' 10-K filing; self-report any weaknesses in accounting (SOX 404)
@@ -202,13 +203,13 @@ citestyle=bwl-FU
 % SDWIS shares and households: code/coal_mining_water_quality/under_reporting_prevalence.py
 \begin{frame}{How common is under-reporting?}
     \begin{itemize}
-        \item \textbf{Drinking water}: In 2023, 15 million households (13\%) served by utilities that under-report (author's calculation from SDWIS and Census)
+        \item \textbf{Drinking water}: In 2023, 15 million households served by utilities that under-report (author's calculation from SDWIS and Census)
         \item \textbf{Healthcare}: 22\% of ransomware attacks on providers are missing from public HIPAA breach data \parencite{neprash2022trends}
-        \item \textbf{Public companies}: 72\% of firms with a material weakness in accounting controls disclosed it only after restating their accounts \parencite{rice2015teeth}
+        \item \textbf{Public companies}: 72\% of firms with a weakness in accounting controls disclosed it after restating their disclosures \parencite{rice2015teeth}
         \item \textbf{Energy}: 15\% of reported noncompliance with electric grid reliability standards in 2023 was not self-reported \parencite{nerc2024annual}
     \end{itemize}
 \end{frame}
-\begin{frame}{Self-report violation or under-report to avoid detection}
+\begin{frame}{Under-report to avoid detection}
 
 \begin{columns}[T]
 \begin{column}{0.5\textwidth}
@@ -217,7 +218,7 @@ citestyle=bwl-FU
 \end{column}
 \begin{column}{0.48\textwidth}
 \includegraphics[width=\textwidth]{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/ft nvidia finds.png}
-\figcaption{Nvidia did not complete their financial reports leading to concern they violated regulation.}
+\figcaption{Nvidia did not complete their financial reports leading to concerns they violated regulation.}
 \end{column}
 \end{columns}
 \end{frame}
@@ -234,7 +235,7 @@ citestyle=bwl-FU
 \end{columns}
 \end{frame}
 
-\begin{frame}{Enforcement against under-reporting and concealment}
+\begin{frame}{Reducing under-reporting}
 \begin{columns}[c]
 \begin{column}{0.5\textwidth}
 \begin{itemize}
@@ -256,12 +257,12 @@ citestyle=bwl-FU
 
 \begin{frame}{Research question}
     \vfill
-    \begin{beamercolorbox}[sep=12pt,center,rounded=true,shadow=true]{block body}
-    \Large What causes firms to under-report?
+    \begin{beamercolorbox}[sep=10pt,center,rounded=true,shadow=true]{block body}
+    Requiring self-reporting is common and firms under-reporting is common
     \end{beamercolorbox}
     \vfill
     \begin{beamercolorbox}[sep=12pt,center,rounded=true,shadow=true]{block body}
-    Are self-reporting costs or is violation concealment the cause?
+    \Large What causes firms to under-report? Concealment or cost?
     \end{beamercolorbox}
     \vfill
     \begin{beamercolorbox}[sep=8pt,center,rounded=true,shadow=true]{block title}
@@ -304,8 +305,8 @@ citestyle=bwl-FU
         \item No change in enforcement
         \medskip
         \begin{center}
-        \begin{beamercolorbox}[sep=6pt,center,rounded=true]{block body}
-        Self-reporting falls as water pollution is increasing due to self-reporting costs
+        \begin{beamercolorbox}[sep=5pt,center,rounded=true]{block body}
+        Self-reporting falls as water pollution increases due to self-reporting costs
         \end{beamercolorbox}
         \end{center}
     \end{itemize}
@@ -331,7 +332,7 @@ citestyle=bwl-FU
 
 \begin{frame}{US Drinking Water Utilities}
     \begin{itemize}
-        \item Publicly or privately run
+        \item Public or private
         \item Supply drinking water to 85\% of US households
         \item Source and treat water from surface or groundwater, or another utility
         \item Minimum water quality is regulated and enforced by states and federal EPA with the Safe Drinking Water Act (SDWA)
@@ -524,7 +525,7 @@ Second stage:
     \item Outcome: 1 if utility under-reported or violated water quality standard, regulator visit, or enforcement in year $t$.
     \item The ARP was a national clean-air law, unrelated to drinking water utilities. \backuplink{ivvalidity}{instrument validity}
 \end{itemize}
-    \chainbox{$\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ \mbox{$\downarrow$ self-reporting}}
+    \chainbox{$\downarrow$ upstream coal sulfur $\rightarrow$ \textbf{$\uparrow$ upstream mining} $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ \textbf{\mbox{$\downarrow$ self-reporting}}}
 \end{frame}
 % ---------------------------------------------------------------- 26
 \begin{frame}{$\uparrow$ upstream mining $\rightarrow$ $\downarrow$ self-reporting}
@@ -537,10 +538,13 @@ Second stage:
 \end{frame}
 
 % ---------------------------------------------------------------- 27
+
 \begin{frame}{$\uparrow$ self-reporting costs $\rightarrow$ $\downarrow$ self-reporting}
 \vspace{0pt plus 1fill}
-    \chainbox{$\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ \mbox{$\uparrow$ self-reporting costs} $\rightarrow$ \mbox{$\downarrow$ self-reporting}}
-\vspace{0pt plus 1fill}
+    \chainbox{$\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ \textbf{$\uparrow$ water pollution $\rightarrow$ \mbox{$\uparrow$ self-reporting costs}} $\rightarrow$ \mbox{$\downarrow$ self-reporting}}
+\end{frame}
+
+\begin{frame}{$\uparrow$ self-reporting costs $\rightarrow$ $\downarrow$ self-reporting}
 % Lead-in and its two bullets as one indented block, set off from the title.
 \hspace*{0.06\textwidth}%
 \begin{minipage}{0.88\textwidth}
@@ -602,7 +606,7 @@ Second stage:
 
 \begin{frame}{Reducing under-reporting}
 
-\[\text{Report iff } c \le t - (r-ps)\,q(a).
+\[\text{Report iff } c \le t.
 \]
     \begin{itemize}
         \item Reduce under-reporting by:
@@ -658,7 +662,7 @@ Second stage:
 \begin{frame}{Application: incomplete disclosure}
 \nospread
 \begin{itemize}
-    \item Is a missing disclosure \structure{\textbf{concealment}} or a \structure{\textbf{cost of reporting}}?
+    \item Is a missing disclosure \structure{\textbf{concealment}} or \structure{\textbf{cost of reporting}}?
     \begin{itemize}
         % https://www.brattle.com/work/accounting-and-internal-controls/
         \item \textbf{SEC enforcement}: undisclosed weakness in internal controls
@@ -713,15 +717,19 @@ Second stage:
 \vfill
 \scenario{Scenario 2: Raise concerns about the opposing side's estimates}
 \vfill
-\saysleft{oppclr}{Airlines' expert}{Fares are only slightly higher on routes with fewer airlines. The joint venture will \textbf{barely raise fares}.}
+\saysleft{oppclr}{Airlines' expert}{Fares are only slightly higher on routes with fewer airlines. The merger will \textbf{barely raise fares}.}
 \vfill
 % OLS vs 2SLS: nitrate 0.55 vs 3.94 (7.2x), arsenic 0.42 vs 3.78 (9.0x); 2sls_dwnstrm_minevio_mr_ivsum_binvio_k2_slide
-\saysright{ourclr}{Regulator's expert --- our analysis}{Airlines \textbf{choose} to compete where demand and fares are high, which \textbf{hides the effect}. Use an \textbf{instrument}: past national merger $\times$ routes both airlines flew \mbox{\backuplink{ivairline}{design}}. In my paper, OLS is \textbf{about 8 times smaller} than IV (nitrate 0.55 vs.\ 3.94 pp, arsenic 0.42 vs.\ 3.78 pp).}
+\saysright{ourclr}{Regulator's expert --- our analysis}{Airlines \textbf{choose} to compete where demand and fares are high, which \textbf{hides the effect}. Use an \textbf{instrument} for route competition \mbox{\backuplink{ivairline}{design}}. In my paper, OLS is \textbf{about 8 times smaller} than IV.}
 \vfill
 \end{frame}
 
-\begin{frame}{Closing remarks}
-    \centering \small ek559@cornell.edu
+\begin{frame}{Thank you!}
+    \centering \small Email: ek559@cornell.edu
+
+    Website: https://www.emilkeetui.com/
+    Github: https://github.com/emilkeetui
+    LinkedIn: https://www.linkedin.com/in/emil-kee-tui-3937b6211/
 \end{frame}
 % ================================================================
 % Appendix (backup slides; footline page numbers turned off)
@@ -910,7 +918,6 @@ Outcome & Under-reporting & Fares \\
     \item \textbf{Overlap}: the merger removes a competitor only on routes both airlines flew
     \item \textbf{Main threat}: the merger may also change costs on those routes
     \item \textbf{Checks}: fare trends before the merger, cost controls, several mergers
-    \item Used for health insurance mergers: Dafny, Duggan, and Ramanarayanan (2012)
 \end{itemize}
 \end{frame}
 
