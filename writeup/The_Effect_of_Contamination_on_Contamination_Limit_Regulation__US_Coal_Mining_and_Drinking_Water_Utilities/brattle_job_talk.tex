@@ -185,6 +185,16 @@ citestyle=bwl-FU
 \titlepage
 \end{frame}
 
+\begin{frame}{Introduction}
+    \begin{itemize}
+        \item PhD candidate in Applied Economics and Management in the Dyson School at Cornell University
+        \item Sub-fields: Environmental, empirical Industrial Organization, health, labor
+        \item Topics: regulation design, environmental regulation, rideshare platform competition, climate change impacts and adaptation, and non-market valuation
+        \item Methods: reduced form and structural modeling, causal inference, ML, demand modeling, hedonics, spatial modeling
+Causal Inference: 
+    \end{itemize}
+\end{frame}
+
 \begin{frame}{Self-reporting regulation}
 \begin{itemize}
     \item Firms monitor themselves and report to regulators
@@ -203,7 +213,7 @@ citestyle=bwl-FU
 % SDWIS shares and households: code/coal_mining_water_quality/under_reporting_prevalence.py
 \begin{frame}{How common is under-reporting?}
     \begin{itemize}
-        \item \textbf{Drinking water}: In 2023, 15 million households served by utilities that under-report (author's calculation from SDWIS and Census)
+        \item \textbf{Drinking water}: In 2023, 15 million households served by utilities that under-report water quality (author's calculation from SDWIS and Census)
         \item \textbf{Healthcare}: 22\% of ransomware attacks on providers are missing from public HIPAA breach data \parencite{neprash2022trends}
         \item \textbf{Public companies}: 72\% of firms with a weakness in accounting controls disclosed it after restating their disclosures \parencite{rice2015teeth}
         \item \textbf{Energy}: 15\% of reported noncompliance with electric grid reliability standards in 2023 was not self-reported \parencite{nerc2024annual}
@@ -239,11 +249,12 @@ citestyle=bwl-FU
 \begin{columns}[c]
 \begin{column}{0.5\textwidth}
 \begin{itemize}
-\item Penalties for under-reporting
-        \item Inspections after under-reporting
+    \item Penalties for under-reporting
+    \item Inspections after under-reporting
         \begin{itemize}
             \item Higher penalties for a violation discovered during inspection
         \end{itemize}
+    \item Requires identifying the cause: concealing violations or self-reporting costs
 \end{itemize}
 \end{column}
 \begin{column}{0.48\textwidth}
@@ -251,7 +262,6 @@ citestyle=bwl-FU
 \figcaption{Jay Clayton, US attorney for the Southern District of New York: ‘If you don’t report and we find it, we’re going to kill you’ \copyright Ted Shaffrey/AP}
 \end{column}
 \end{columns}
-\chainbox{Reducing under-reporting requires identifying the cause: concealing violations or reporting costs}
 \end{frame}
 % ---------------------------------------------------------------- 4
 
@@ -293,20 +303,20 @@ citestyle=bwl-FU
 \end{frame}
 
 \begin{frame}{Causal chain to identify causes of under-reporting}
-\chainbox{$\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ \mbox{$\uparrow$ self-reporting costs} + $\uparrow$ violation likelihood $\rightarrow$ $\downarrow$ self-reporting}
+\chainbox{$\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ \mbox{$\uparrow$ self-reporting costs} + $\uparrow$ violation likelihood $\rightarrow$ $\uparrow$ under-reporting}
 \end{frame}
 
 \begin{frame}{Preview of results}
 \begin{itemize}
         \item $\uparrow$ coal mining $\rightarrow$ $\uparrow$ water pollution at utilities
-        \item $\uparrow$ coal mining $\rightarrow$ $\downarrow$ utility self-reporting
+        \item $\uparrow$ coal mining $\rightarrow$ $\uparrow$ utility under-reporting
         \item The cost of self-reporting, not concealment, causes under-reporting %\parencite{naylor5537637strategic, zou2021unwatched}.
         \item $\uparrow$ coal mining $\rightarrow$ $\uparrow$ regulator inspection visits
         \item No change in enforcement
         \medskip
         \begin{center}
         \begin{beamercolorbox}[sep=5pt,center,rounded=true]{block body}
-        Self-reporting falls as water pollution increases due to self-reporting costs
+        under-reporting increases as water pollution increases due to self-reporting costs
         \end{beamercolorbox}
         \end{center}
     \end{itemize}
@@ -314,14 +324,14 @@ citestyle=bwl-FU
 
 \begin{frame}{Contribution}
     \begin{itemize}
-        \item<1-> \textbf{Self-reporting and under-reporting}
+        \item<1-> \textbf{Under-reporting}
         \begin{itemize}
             \item<1-> First study to separate the cost of self-reporting from concealment as causes of under-reporting \parencite{naylor5537637strategic, zou2021unwatched}
-            \item<2-> First result outside of taxes that the cost of self-reporting reduces self-reporting rates \parencite{tazhitdinova2018reducing}
+            \item<2-> First result outside of taxes that the cost of self-reporting increases under-reporting \parencite{tazhitdinova2018reducing}
         \end{itemize}
-        \item<3-> \textbf{Enforcement}
+        \item<3-> \textbf{Enforcing regulation}
         \begin{itemize}
-            \item<3-> New evidence that inspections without penalties are insufficient to induce compliance (evidence that they are \parencite{malik1993self, blundell2020escalation, duflo2018value})
+            \item<3-> New evidence that inspections without penalties are insufficient to induce regulatory compliance (evidence that they are \parencite{malik1993self, blundell2020escalation, duflo2018value})
         \end{itemize}
         \item<4-> \textbf{Coal mining and drinking water}
         \begin{itemize}
@@ -332,39 +342,46 @@ citestyle=bwl-FU
 
 \begin{frame}{US Drinking Water Utilities}
     \begin{itemize}
-        \item Public or private
+        \item Public (87\% of population) or private (11\% of population)
         \item Supply drinking water to 85\% of US households
         \item Source and treat water from surface or groundwater, or another utility
-        \item Minimum water quality is regulated and enforced by states and federal EPA with the Safe Drinking Water Act (SDWA)
+        \item Water quality is regulated and enforced by states and federal EPA under the Safe Drinking Water Act (SDWA)
         \begin{itemize}
             \item 83 unique pollutants (1985-2005) must be below Maximum Contaminant Level (``MCL'')
-            \item Need self-report to determine MCL violation
         \end{itemize}
     \end{itemize}
 \end{frame}
 
-\begin{frame}{US Drinking Water Utilities: self-reporting costs}
+\begin{frame}{US Drinking Water Utilities: self-reporting}
 
 \begin{itemize}
     \item Each pollutant has a known reporting schedule
-    \item e.g. Nitrate self-report
+    \item Nitrate self-report ($\uparrow$ pollution $\rightarrow$ $\uparrow$ self-reporting costs)
     \begin{itemize}
         \item \textbf{Baseline}: once a year, send one sample from every intake to lab
-        \item \textbf{Elevated pollution}: if nitrate $\geq$ 5 mg/L (half the MCL), test quarterly
+        \item \textbf{Elevated pollution}: test quarterly, if nitrate $\geq$ 5 mg/L (half the MCL)
     \end{itemize}
-    \item Full self-reporting costs for the median sample utility
+    \item Exceed MCL $\rightarrow$ MCL violation
+    \item Self-report to determine compliance with MCL
+\end{itemize}
+\end{frame}
+
+\begin{frame}{US Drinking Water Utilities: under-reporting due to cost}
+\begin{itemize}
+    \item Annual self-reporting costs for the median sample utility 1993-2005
     \begin{itemize}
-        \item \$9,000 a year in 1993--2005 (2025 dollars; author's calculation from \citeauthor{cbo1995sdwa} \citeyear{cbo1995sdwa}) \backuplink{reportcost}{cost by utility size}
-        \item 25\% of annual operating spending (author's calculation from CBO 1995 and EPA surveys, 1995 and 2000) \backuplink{opcost}{share of operating spending}
+        \item \$9,000 (2025 dollars;  \citeauthor{cbo1995sdwa} \citeyear{cbo1995sdwa}) \backuplink{reportcost}{cost by utility size}
+        \item 25\% of operating spending (CBO 1995 and EPA 1995 and 2000) \backuplink{opcost}{share of operating spending}
     \end{itemize}
     \item Administrative and cognitive burden \parencite{oleckno1982national}
+    \item No self-report $\rightarrow$ monitoring and reporting (``MR'') violation
 \end{itemize}
 \end{frame}
 
 \begin{frame}{US Drinking Water Utilities: under-reporting to conceal}
 \begin{itemize}
-    \item Exceeding a water quality limit results in Maximum Contaminant Level (``MCL'') violation
-    \item No self-report $\rightarrow$ monitoring and reporting (``MR'') violation
+    \item No self-report $\rightarrow$ no MCL violation
+    \item $\uparrow$ pollution $\rightarrow$ $\uparrow$ violation likelihood
 \end{itemize}
 \smallskip
 \pressum[max width=\textwidth, max totalheight=0.75\textheight]{enforcement_mr_mcl_national_costs_slide}
@@ -372,13 +389,10 @@ citestyle=bwl-FU
 
 \begin{frame}{Model under-reporting: motivation}
     \begin{itemize}
-        \item Model produces empirical tests that distinguish under-reporting due to costs vs concealment
-        \item To distinguish under-reporting from concealment or from reporting costs:
-        \begin{itemize}
-            \item Measure water quality when utility under-reports
-            \item Investigative findings after under-reporting 
-            \item Model self-reporting with only information on whether an investigation took place and the severity
-        \end{itemize}
+        \item Incomplete data and the nature of under-reporting makes it difficult to observe the motivation
+        \item I develop a model to distinguish between under-reporting due to costs vs concealment
+        \item Adapted from \textcite{kaplow1994optimal} and \textcite{mookherjee1994marginal}
+
     \end{itemize}
 \end{frame}
 
@@ -404,7 +418,7 @@ citestyle=bwl-FU
 
 \end{frame}
 
-\begin{frame}{Model: inferring hidden behavior}
+\begin{frame}{Model: distinguishing between costs or concealment}
 \vfill
 \[
 \underbrace{c + q(a)\,r}_{\text{self-report}} \;\lessgtr\; \underbrace{t + p\,q(a)\,s}_{\text{under-report}}
@@ -413,7 +427,7 @@ citestyle=bwl-FU
 \]
 
         \begin{itemize}
-        \item A system with no MCL violation ($q=0$) stops reporting once $c > t$.
+        \item A system with no MCL violation ($q=0$) under-reports when $c > t$.
         \end{itemize}
 \vfill
     \reportingbox{Inspections ($p$) and large penalties ($s$)}{Inspections ($p$) and small type ($t$)}
@@ -431,7 +445,7 @@ citestyle=bwl-FU
     Violations, enforcement, visits & SDWIS/ECHO = 1 if any at utility in year \newline {\footnotesize Universe of utilities 1985--2005} \\ \datarule
     Mining pollutant concentrations & EPA Six-Year Review round 2, 1998--2005 \newline {\footnotesize Pollutants: arsenic, nitrate, barium, selenium -- fixed MCLs} \\ \datarule
     Hydrology & NHDPlus watershed boundaries, mean length of 11 km \\ \datarule
-    Utility Intake location & confidential EPA \\ \datarule
+    Utility Intake location & Confidential EPA \\ \datarule
     Mines & MSHA mine locations, EIA annual production \\ \datarule
     Coal sulfur \% & USGS COALQUAL mean within 20 km of watershed \\
 \end{tabular}
@@ -473,20 +487,20 @@ $\uparrow$ \textbf{upstream mining} $\rightarrow$ $\uparrow$ \textbf{water pollu
 \end{frame}
 
 % ---------------------------------------------------------------- 22
-\begin{frame}{Instrumental variable of coal production}
+\begin{frame}{Instrumental variable for coal production}
 \begin{itemize}\small
 \item OLS is biased since mines and utilities are not randomly located:
 \begin{itemize}
     \item Regulator prevents mines upstream of vulnerable utilities (OVB)
-    \item Utilities detecting high pollution shutdown upstream coal mines (reverse causality)
+    \item Utilities detecting high pollution force upstream coal mines to install abatement or change production (reverse causality)
 \end{itemize}
 \item 1990 Acid Rain Program (ARP) capped SO$_2$ from power plants; Phase I deadline 1995
 \item Power plants (90\% of coal demand) switched to low sulfur coal ($<$2\% sulfur) \parencite{lattanzio2022clean}
-\item As good as random changes in coal production \parencite{stratford2015coalprod}
+\item IV for upstream coal mining $=\text{Post1995} \times \text{UpstreamSulfur\%}$
 \end{itemize}
 \end{frame}
 
-\begin{frame}{\textbf{$\downarrow$ coal sulfur $\rightarrow$ $\uparrow$ mining}}
+\begin{frame}{\textbf{$\downarrow$ coal sulfur $\rightarrow$ $\uparrow$ coal mining}}
 \presfig[0.70\textheight]{map_east_prod_sulfur_inset.png}
 \takeaway{\backuplink{sulfurscatter}{Linear fit of number of mines and coal sulfur}}
 \end{frame}
@@ -522,13 +536,13 @@ Second stage:
 \end{equation*}
 \par}
 \begin{itemize}\small
-    \item Outcome: 1 if utility under-reported or violated water quality standard, regulator visit, or enforcement in year $t$.
+    \item Outcome: 1 if utility under-reported or violated water quality standard, received regulator visit, or enforcement in year $t$.
     \item The ARP was a national clean-air law, unrelated to drinking water utilities. \backuplink{ivvalidity}{instrument validity}
 \end{itemize}
-    \chainbox{$\downarrow$ upstream coal sulfur $\rightarrow$ \textbf{$\uparrow$ upstream mining} $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ \textbf{\mbox{$\downarrow$ self-reporting}}}
+    \chainbox{$\downarrow$ upstream coal sulfur $\rightarrow$ \textbf{$\uparrow$ upstream mining} $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ \textbf{\mbox{$\uparrow$ under-reporting}}}
 \end{frame}
 % ---------------------------------------------------------------- 26
-\begin{frame}{$\uparrow$ upstream mining $\rightarrow$ $\downarrow$ self-reporting}
+\begin{frame}{$\uparrow$ upstream mining $\rightarrow$ $\uparrow$ under-reporting}
 \presreg{2sls_dwnstrm_minevio_mr_ivsum_binvio_k2_slide}
 \takeaway{\begin{itemize}
     \item Under-reporting base rates of 5.7\% (nitrate), 3.7\% (arsenic), and 4.3\% (IOC). 
@@ -539,16 +553,16 @@ Second stage:
 
 % ---------------------------------------------------------------- 27
 
-\begin{frame}{$\uparrow$ self-reporting costs $\rightarrow$ $\downarrow$ self-reporting}
+\begin{frame}{$\uparrow$ self-reporting costs $\rightarrow$ $\uparrow$ under-reporting}
 \vspace{0pt plus 1fill}
-    \chainbox{$\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ \textbf{$\uparrow$ water pollution $\rightarrow$ \mbox{$\uparrow$ self-reporting costs}} $\rightarrow$ \mbox{$\downarrow$ self-reporting}}
+    \chainbox{$\downarrow$ upstream coal sulfur $\rightarrow$ $\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution $\rightarrow$ \textbf{\mbox{$\uparrow$ self-reporting costs} $\rightarrow$ \mbox{$\uparrow$ under-reporting}}}
 \end{frame}
 
-\begin{frame}{$\uparrow$ self-reporting costs $\rightarrow$ $\downarrow$ self-reporting}
+\begin{frame}{$\uparrow$ self-reporting costs $\rightarrow$ $\uparrow$ under-reporting}
 % Lead-in and its two bullets as one indented block, set off from the title.
 \hspace*{0.06\textwidth}%
 \begin{minipage}{0.88\textwidth}
-\structure{\textbf{Nitrate $\geq 50\%$ of water quality standard:}}
+\structure{\textbf{Nitrate $\geq 50\%$ of Maximum Contaminant Limit:}}
 \begin{itemize}\small
     \setlength{\itemsep}{2pt}
     \item Self-reporting requirement increases from annual to quarterly
@@ -612,7 +626,7 @@ Second stage:
         \item Reduce under-reporting by:
         \begin{itemize}
             \item Increasing penalties for under-reporting
-            \item Lowering the cost of reporting
+            \item Lowering the cost of self-reporting
         \end{itemize}
         \item The same trade-off applies to any self-reporting regime: energy (FERC), financial reporting (SOX), health data (HIPAA), and taxes.
     \end{itemize}
@@ -702,8 +716,10 @@ Second stage:
 % \vfill
 % \end{frame}
 
-% Slide 34: endogeneity and IV, applied to Brattle competition cases
+% ---------------------------------------------------------------- applications
+% Instrument design: Dafny, Duggan and Ramanarayanan (2012, AER 102(2):1161-85), Aetna-Prudential 1999
 \begin{frame}{Application: price effects in competition cases}
+\hypertarget{ivairline}{}\backto{ivairline}
 \nospread
 \begin{itemize}
     \item How much do prices rise when \structure{\textbf{competition falls}}?
@@ -715,12 +731,41 @@ Second stage:
     \end{itemize}
 \end{itemize}
 \vfill
+{\small
+\begin{align*}
+\text{Competition}_{rt} &= \alpha\,(\text{PostMerger}_t \times \text{Overlap}_r) + R_r + Y_t + \nu_{rt} \\
+\text{Fare}_{rt} &= \beta\,\widehat{\text{Competition}}_{rt} + R_r + Y_t + \epsilon_{rt}
+\end{align*}
+\par}
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & My paper & Airline routes \\
+\midrule
+National shock & 1990 Acid Rain Program & Past airline merger \\
+Exposure set beforehand & Upstream coal sulfur & Both airlines flew the route \\
+Endogenous variable & Upstream mines & Route competition \\
+Outcome & Under-reporting & Fares \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}\small
+    \item \textbf{Overlap}: the merger removes a competitor only on routes both airlines flew
+    \item \textbf{Main threat}: the merger may also change costs on those routes
+    \item \textbf{Checks}: fare trends before the merger, cost controls, several mergers
+\end{itemize}
+\end{frame}
+
+% Slide 34: endogeneity and IV, applied to Brattle competition cases
+\begin{frame}{Application: price effects in competition cases}
+\nospread
 \scenario{Scenario 2: Raise concerns about the opposing side's estimates}
 \vfill
 \saysleft{oppclr}{Airlines' expert}{Fares are only slightly higher on routes with fewer airlines. The merger will \textbf{barely raise fares}.}
 \vfill
 % OLS vs 2SLS: nitrate 0.55 vs 3.94 (7.2x), arsenic 0.42 vs 3.78 (9.0x); 2sls_dwnstrm_minevio_mr_ivsum_binvio_k2_slide
-\saysright{ourclr}{Regulator's expert --- our analysis}{Airlines \textbf{choose} to compete where demand and fares are high, which \textbf{hides the effect}. Use an \textbf{instrument} for route competition \mbox{\backuplink{ivairline}{design}}. In my paper, OLS is \textbf{about 8 times smaller} than IV.}
+\saysright{ourclr}{Regulator's expert --- our analysis}{Airlines \textbf{choose} to compete where demand and fares are high, which \textbf{hides the effect}. Use an \textbf{instrument} for route competition. \mbox{\backuplink{ivairline}{design}} In my paper, OLS is \textbf{about 8 times smaller} than IV.}
 \vfill
 \end{frame}
 
@@ -881,37 +926,6 @@ Second stage:
 
 \begin{frame}{Appendix: upstream mines versus upstream production, visits and enforcement}
 \presfig[0.70\textheight]{k2_scaled_compare_visit_enf.png}
-\end{frame}
-
-% ---------------------------------------------------------------- applications
-% Instrument design: Dafny, Duggan and Ramanarayanan (2012, AER 102(2):1161-85), Aetna-Prudential 1999
-\begin{frame}{Appendix: an instrument for route competition}
-\hypertarget{ivairline}{}\backto{ivairline}
-\nospread
-{\small
-\begin{align*}
-\text{Competition}_{rt} &= \alpha\,(\text{PostMerger}_t \times \text{Overlap}_r) + R_r + Y_t + \nu_{rt} \\
-\text{Fare}_{rt} &= \beta\,\widehat{\text{Competition}}_{rt} + R_r + Y_t + \epsilon_{rt}
-\end{align*}
-\par}
-\begin{center}
-\footnotesize
-\begin{tabular}{@{}lll@{}}
-\toprule
- & My paper & Airline routes \\
-\midrule
-National shock & 1990 Acid Rain Program & Past airline merger \\
-Exposure set beforehand & Upstream coal sulfur & Both airlines flew the route \\
-Endogenous variable & Upstream mines & Route competition \\
-Outcome & Under-reporting & Fares \\
-\bottomrule
-\end{tabular}
-\end{center}
-\begin{itemize}\small
-    \item \textbf{Overlap}: the merger removes a competitor only on routes both airlines flew
-    \item \textbf{Main threat}: the merger may also change costs on those routes
-    \item \textbf{Checks}: fare trends before the merger, cost controls, several mergers
-\end{itemize}
 \end{frame}
 
 \begin{frame}[allowframebreaks]{References}
