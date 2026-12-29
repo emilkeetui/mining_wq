@@ -342,18 +342,17 @@ Causal Inference:
 
 \begin{frame}{US Drinking Water Utilities}
     \begin{itemize}
-        \item Public (51\% of utilities serving 87\% of population) or private (46\% of utilities serving 11\% of population)
+        \item Public (87\% of population) or private (11\% of population)
         \item Supply drinking water to 85\% of US households
         \item Source and treat water from surface or groundwater, or another utility
         \item Water quality is regulated and enforced by states and federal EPA under the Safe Drinking Water Act (SDWA)
         \begin{itemize}
             \item 83 unique pollutants (1985-2005) must be below Maximum Contaminant Level (``MCL'')
-            \item Need self-report to determine MCL violation
         \end{itemize}
     \end{itemize}
 \end{frame}
 
-\begin{frame}{US Drinking Water Utilities: self-reporting costs}
+\begin{frame}{US Drinking Water Utilities: self-reporting}
 
 \begin{itemize}
     \item Each pollutant has a known reporting schedule
@@ -362,19 +361,26 @@ Causal Inference:
         \item \textbf{Baseline}: once a year, send one sample from every intake to lab
         \item \textbf{Elevated pollution}: test quarterly, if nitrate $\geq$ 5 mg/L (half the MCL)
     \end{itemize}
+    \item Exceed MCL $\rightarrow$ MCL violation
+    \item Self-report to determine compliance with MCL
+\end{itemize}
+\end{frame}
+
+\begin{frame}{US Drinking Water Utilities: under-reporting due to cost}
+\begin{itemize}
     \item Annual self-reporting costs for the median sample utility 1993-2005
     \begin{itemize}
         \item \$9,000 (2025 dollars;  \citeauthor{cbo1995sdwa} \citeyear{cbo1995sdwa}) \backuplink{reportcost}{cost by utility size}
         \item 25\% of operating spending (CBO 1995 and EPA 1995 and 2000) \backuplink{opcost}{share of operating spending}
     \end{itemize}
     \item Administrative and cognitive burden \parencite{oleckno1982national}
+    \item No self-report $\rightarrow$ monitoring and reporting (``MR'') violation
 \end{itemize}
 \end{frame}
 
 \begin{frame}{US Drinking Water Utilities: under-reporting to conceal}
 \begin{itemize}
-    \item Exceeding water quality limit $\rightarrow$ Maximum Contaminant Level (``MCL'') violation
-    \item No self-report $\rightarrow$ monitoring and reporting (``MR'') violation
+    \item No self-report $\rightarrow$ no MCL violation
     \item $\uparrow$ pollution $\rightarrow$ $\uparrow$ violation likelihood
 \end{itemize}
 \smallskip
@@ -421,7 +427,7 @@ Causal Inference:
 \]
 
         \begin{itemize}
-        \item A system with no MCL violation ($q=0$) stops reporting once $c > t$.
+        \item A system with no MCL violation ($q=0$) under-reports when $c > t$.
         \end{itemize}
 \vfill
     \reportingbox{Inspections ($p$) and large penalties ($s$)}{Inspections ($p$) and small type ($t$)}
