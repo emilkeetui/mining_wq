@@ -246,22 +246,20 @@ Causal Inference:
 \end{frame}
 
 \begin{frame}{Reducing under-reporting}
-\begin{columns}[c]
-\begin{column}{0.5\textwidth}
 \begin{itemize}
     \item Penalties for under-reporting
     \item Inspections after under-reporting
         \begin{itemize}
             \item Higher penalties for a violation discovered during inspection
         \end{itemize}
+        \begin{center}
+        \includegraphics[width=0.62\textwidth]{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/self report punishments.png}
+        \par\smallskip
+        \parbox{0.85\textwidth}{\scriptsize\raggedright Jay Clayton, US attorney for the Southern District of New York: ‘If you don’t report and we find it, we’re going to kill you’ \copyright Ted Shaffrey/AP}
+        \end{center}
+        \medskip
     \item Requires identifying the cause: concealing violations or self-reporting costs
 \end{itemize}
-\end{column}
-\begin{column}{0.48\textwidth}
-\includegraphics[width=\textwidth]{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/self report punishments.png}
-\figcaption{Jay Clayton, US attorney for the Southern District of New York: ‘If you don’t report and we find it, we’re going to kill you’ \copyright Ted Shaffrey/AP}
-\end{column}
-\end{columns}
 \end{frame}
 % ---------------------------------------------------------------- 4
 
@@ -474,7 +472,9 @@ Causal Inference:
 {\small\centering
 $\text{Pol}_{cht}= \beta\cdot\text{UpstreamCoalProd}_{ct} +  C_c + \text{MajorRiverBasin}_h\cdot Y_t + \epsilon_{cht}$\par}
 \vspace{5pt}
-\presreg[max width=\textwidth, max totalheight=0.60\textheight]{6yr_huc02fe_inorg_ravalli_2005_annprod_ab}
+% Figure: code/coal_mining_water_quality/plot_k2_6yr_permine_coefs.r
+\presfig[0.52\textheight]{k2_6yr_permine_coefs.png}
+{\scriptsize\raggedright Effect of average annual production at one mine (0.95M short tons). Bars are 95\% confidence intervals. SYR2 1998--2005. ``Two'' includes mines one or two watersheds upstream.\par}
 \par\vspace{6pt}
 {\footnotesize \textbf{Increase without exceeding the water quality standards} \backuplink{concsum}{summary stats} \backuplink{prodsum}{coal production}\par}
 \vspace{2pt}
@@ -678,11 +678,32 @@ Second stage:
 \begin{itemize}
     \item Is a missing disclosure \structure{\textbf{concealment}} or \structure{\textbf{cost of reporting}}?
     \begin{itemize}
-        % https://www.brattle.com/work/accounting-and-internal-controls/
+        % CASE: SEC enforcement action against a company's financial executives (Brattle does not name the company, court or year)
+        % BRATTLE FOR: the SEC (retained)
+        % CLAIM: executives manipulated internal controls so that revenue could be recognized too early
+        % BRATTLE'S WORK: supported an accounting and internal controls expert, who found a material weakness that was not
+        %   disclosed to the auditors or in the financial statements; defendants said the controls were effective
+        % OUTCOME: the SEC settled with the defendants; terms not stated
+        % SOURCE: https://www.brattle.com/work/accounting-and-internal-controls/
         \item \textbf{SEC enforcement}: undisclosed weakness in internal controls
-        % https://www.brattle.com/work/data-analysis-in-hazardous-waste-disposal-compliance-investigation/
+        % CASE: United States v. Stericycle (S.D.N.Y.), a waste management company
+        % BRATTLE FOR: helped the US Attorney's Office (SDNY) and the EPA enforcement office
+        % CLAIM: hazardous waste law (RCRA) violations 2014-2020, including thousands of manifests submitted late to EPA's
+        %   electronic system, unresolved manifest discrepancies, and signed manifests returned late
+        % BRATTLE'S WORK: combined and analyzed large Stericycle datasets to measure the scale and scope of the violations
+        % OUTCOME: $9.5 million civil penalty announced January 2025, among the largest ever under RCRA
+        % SOURCES: https://www.brattle.com/work/data-analysis-in-hazardous-waste-disposal-compliance-investigation/
+        %   https://epa.gov/enforcement/stericycle-inc-rcra-settlement-summary
         \item \textbf{Stericycle}: late and inaccurate hazardous waste records
-        % Hypothetical follow-on suit, not a Brattle case. Settlement: Financial Times, 2 June 2025 (lit/Google to spend $500mn on compliance ...pdf)
+        % CASE: In re Alphabet Inc. Shareholder Derivative Litigation (N.D. Cal., filed 2021 by a Michigan pension fund)
+        % BRATTLE FOR: no Brattle role found. The follow-on suit on this slide is hypothetical
+        % CLAIM: Google's anti-competitive conduct led to enforcement actions that were costly for the company
+        % OUTCOME: Alphabet to spend at least $500 million over 10 years on compliance; no admission of wrongdoing;
+        %   final court approval in autumn 2025
+        % EVIDENCE POINT: comes from other cases. The Epic Games judge (2023) criticized Google for failing to preserve
+        %   evidence; the judge in the DOJ search case faulted it for avoiding a paper trail
+        % SOURCES: Financial Times, 2 June 2025 (lit/Google to spend $500mn on compliance ...pdf);
+        %   https://news.bloomberglaw.com/litigation/alphabet-investor-suit-ends-after-500-million-deal-for-reforms
         \item \textbf{Google}: possible suit over its \$500mn compliance settlement, after judges faulted it for \textbf{not preserving evidence}
     \end{itemize}
 \end{itemize}
@@ -724,9 +745,28 @@ Second stage:
 \begin{itemize}
     \item How much do prices rise when \structure{\textbf{competition falls}}?
     \begin{itemize}
-        % https://www.brattle.com/work/analysis-of-air-canada-united-joint-venture/
+        % CASE: Competition Bureau (Canada) review of the Air Canada / United-Continental transborder joint venture
+        % BRATTLE FOR: provided economic analysis to the Competition Bureau
+        % CLAIM: coordination between the airlines would reduce competition on Canada-US routes
+        % BRATTLE'S WORK: econometric analysis of fares, estimating the effect of past changes in market structure on
+        %   transborder routes
+        % OUTCOME: October 2012 consent agreement, before the Competition Tribunal hearing. The joint venture could go ahead,
+        %   but with no coordination on prices or seats, and no revenue pooling, on 14 routes
+        % LATER: in October 2026 the Bureau found that a proposed expansion would likely harm competition on 10 routes
+        % SOURCES: https://www.brattle.com/work/analysis-of-air-canada-united-joint-venture/ (does not state the outcome)
+        %   https://www.globenewswire.com/news-release/2012/10/24/1406368/0/en/Agreement-with-Air-Canada-and-United-Continental-Resolves-Competition-Concerns-Over-Proposed-Joint-Venture-and-Alliance-Agreements.html
+        %   https://www.canada.ca/en/competition-bureau/news/2026/10/proposed-air-canada-united-airlines-arrangement-would-harm-competition-on-key-canada-us-routes.html
         \item \textbf{Air Canada/United}: fare effects of past changes in competition
-        % https://www.brattle.com/work/state-of-washington-v-franciscan-health-system-et-al/
+        % CASE: State of Washington v. Franciscan Health System et al., No. 3:17-cv-05690 (W.D. Wash., filed August 2017)
+        % BRATTLE FOR: Washington State Attorney General (plaintiff)
+        % CLAIM: buying WestSound Orthopaedics and affiliating with The Doctors Clinic reduced competition in Kitsap County,
+        %   fixed prices and led to double-digit percentage price increases
+        % BRATTLE'S WORK: econometric analysis of the price effects of the two deals, supporting expert testimony
+        % OUTCOME: May 2019 settlement. Up to $2.5 million, sale of the controlling stake in a surgery center, advance notice
+        %   of future deals; 7-year consent decree with no admission of liability; both affiliations stayed in place
+        % SOURCES: https://www.brattle.com/work/state-of-washington-v-franciscan-health-system-et-al/
+        %   https://www.atg.wa.gov/news/news-releases/attorney-general-ferguson-chi-franciscan-will-pay-25-million-over-anti
+        %   https://www.naag.org/wp-content/uploads/2020/10/724.civil_.WA-v.-Franciscan-Health-Consent-decree-3.pdf
         \item \textbf{CHI Franciscan}: price effects of buying physician groups
     \end{itemize}
 \end{itemize}
