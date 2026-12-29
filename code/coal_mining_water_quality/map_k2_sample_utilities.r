@@ -2,15 +2,12 @@
 # Script: map_k2_sample_utilities.r
 # Purpose: Map of where the 565 utilities in the k=2 main sample are located:
 #          one point per intake HUC12 watershed (at the watershed centroid,
-#          sized by the number of sample utilities drawing water there), over
-#          the coal-mine watersheds within two flow steps upstream of them.
+#          sized by the number of sample utilities drawing water there).
 #          Watershed centroids, not intake coordinates (those are confidential).
 # Inputs:
 #   k2_common.r panel inputs (clean_data/cws_data/step_instruments.parquet, ...)
 #   Z:/ek559/water_instrument/cws_intake_hucs/PWS_Loctations_HUC12_A_I_2022Q2.xlsx
 #   Z:/ek559/sdwa_violations/SDWA_latest_downloads/SDWA_FACILITIES.csv
-#   clean_data/coal_huc_prod.csv
-#   clean_data/cws_data/step_huc_links_k2.parquet
 #   Z:/ek559/sdwa_violations/WBD_HUC12_CONUS_pulled10262020/...shp
 #   Z:/ek559/nys_algal_bloom/NYS algal bloom/census_data/contiguous_states.shp
 # Outputs:
@@ -67,29 +64,18 @@ cat("Utilities with an intake HUC12:", uniqueN(fac$PWSID), "of", length(sample_i
     "| intake HUC12s:", length(intake_hucs), "\n")
 stopifnot(uniqueN(fac$PWSID) == length(sample_ids))
 
-# ── 3. Coal-mine HUC12s within two flow steps upstream of a sample utility ──
-coal <- fread(file.path(ROOT, "clean_data/coal_huc_prod.csv"), colClasses = c(huc12 = "character"))
-coal[, huc12 := trimws(huc12)]
-active_mines <- unique(coal[year >= 1985 & year <= 2005 & production_short_tons_coal > 0, huc12])
-links <- as.data.table(read_parquet(file.path(ROOT, "clean_data/cws_data/step_huc_links_k2.parquet")))
-stopifnot(is.character(links$PWSID))
-mine_hucs <- unique(links[PWSID %in% sample_ids & linked_huc12 %in% active_mines, linked_huc12])
-cat("Upstream coal-mine HUC12s:", length(mine_hucs), "\n")
-
-# ── 4. Geometry ─────────────────────────────────────────────────────────────
-need <- unique(c(intake_hucs, mine_hucs))
+# ── 3. Geometry ─────────────────────────────────────────────────────────────
 qry <- sprintf("SELECT huc12 FROM \"%s\" WHERE huc12 IN (%s)",
                tools::file_path_sans_ext(basename(HUC_SHP)),
-               paste0("'", need, "'", collapse = ","))
+               paste0("'", intake_hucs, "'", collapse = ","))
 huc <- st_read(HUC_SHP, query = qry, quiet = TRUE)
 cat("HUC CRS:", st_crs(huc)$input, "\n")
 huc <- st_transform(huc, 5070)
 huc$huc12 <- trimws(huc$huc12)
 states <- st_transform(st_read(STATES_SHP, quiet = TRUE), 5070)
 stopifnot(st_crs(huc) == st_crs(states))
-cat("HUC12 polygons read:", nrow(huc), "of", length(need), "\n")
+cat("HUC12 polygons read:", nrow(huc), "of", length(intake_hucs), "\n")
 
-mine_geom <- huc[huc$huc12 %in% mine_hucs, ]
 # One point per intake watershed, sized by the number of sample utilities in it
 n_util <- unique(fac[, .(PWSID, huc12)])[, .(n_util = .N), by = huc12]
 pts <- st_point_on_surface(huc[huc$huc12 %in% intake_hucs, ])
@@ -98,27 +84,21 @@ pts <- pts[order(-pts$n_util), ]  # small points drawn on top
 stopifnot(nrow(pts) == length(intake_hucs))
 
 # Crop to the sample with a margin
-bb <- st_bbox(rbind(pts["huc12"], mine_geom["huc12"]))
+bb <- st_bbox(pts)
 pad <- 100000
 xlim <- c(bb["xmin"] - pad, bb["xmax"] + pad)
 ylim <- c(bb["ymin"] - pad, bb["ymax"] + pad)
 
 p <- ggplot() +
   geom_sf(data = states, fill = "#e9e9e9", colour = "white", linewidth = 0.4) +
-  geom_sf(data = mine_geom, aes(fill = "Coal-mine watershed upstream of a sample utility"),
-          colour = NA) +
   geom_sf(data = pts, aes(size = n_util), shape = 21, fill = "#1f5aa6",
           colour = "white", stroke = 0.3, alpha = 0.85) +
-  scale_fill_manual(values = c("Coal-mine watershed upstream of a sample utility" = "#d98c2b"),
-                    name = NULL) +
   scale_size_area(max_size = 7, breaks = c(1, 5, 20),
-                  name = "Sample utilities with an intake in the watershed",
-                  guide = guide_legend(order = 1,
-                                       override.aes = list(fill = "#1f5aa6", colour = "white"))) +
+                  name = "Number of utilities with an intake in watershed",
+                  guide = guide_legend(override.aes = list(fill = "#1f5aa6", colour = "white"))) +
   coord_sf(xlim = xlim, ylim = ylim, expand = FALSE, datum = NA) +
   theme_void(base_size = 13) +
-  theme(legend.position = "bottom", legend.box = "vertical",
-        legend.box.just = "left", legend.spacing.y = unit(2, "pt"),
+  theme(legend.position = "bottom",
         legend.text = element_text(size = 12), legend.title = element_text(size = 12),
         plot.background = element_rect(fill = "white", colour = NA))
 
