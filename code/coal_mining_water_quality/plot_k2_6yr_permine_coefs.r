@@ -87,6 +87,7 @@ res <- res %>% dplyr::mutate(
   x  = coef * mine_avg_1mst,
   lo = ci_lo * mine_avg_1mst,
   hi = ci_hi * mine_avg_1mst,
+  stars = strrep("*", vapply(pval, stars_from_p, numeric(1))),
   watersheds = factor(watersheds, levels = c("Two", "One")))
 print(res)
 stopifnot((res$lo > 0 | res$hi < 0) == (res$pval < 0.1))
@@ -97,6 +98,7 @@ plot_chem <- function(chem_name, heading, tick_step, y_lab) {
     geom_vline(xintercept = 0, linetype = "dashed", colour = "grey50") +
     geom_linerange(aes(xmin = lo, xmax = hi), orientation = "y") +
     geom_point(size = 2.5) +
+    geom_text(aes(label = stars), vjust = -0.3, size = 6) +
     scale_x_continuous(breaks = scales::breaks_width(tick_step),
                        labels = scales::label_number(accuracy = 10^floor(log10(tick_step)))) +
     labs(title = heading, x = "Effect of one average mine (mg/L)", y = y_lab) +
