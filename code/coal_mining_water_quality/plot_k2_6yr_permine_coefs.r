@@ -56,9 +56,13 @@ for (s in names(samples)) for (chem in CHEMS) {
   d_chem <- samples[[s]][samples[[s]]$CHEMID_name == chem, ]
   m  <- fixest::feols(fml, data = d_chem, cluster = ~PWSID, warn = FALSE, notes = FALSE)
   tm <- get_term(m, regvar)
+  # 90% interval from the same t distribution as the table's p-values, so it
+  # excludes zero exactly when the table shows at least one star
+  ci <- as.numeric(confint(m, regvar, level = 0.90))
   est_ids <- union(est_ids, d_chem$PWSID[fixest::obs(m)])
   res <- rbind(res, data.frame(watersheds = s, chem = chem, coef = unname(tm$est),
-                               se = unname(tm$se), n_obs = nobs(m)))
+                               se = unname(tm$se), pval = unname(tm$pval),
+                               ci_lo = ci[1], ci_hi = ci[2], n_obs = nobs(m)))
 }
 # Must reproduce 6yr_huc02fe_inorg_ravalli_2005_annprod_ab
 stopifnot(res$n_obs == c(334, 432, 366, 472),
@@ -81,25 +85,26 @@ cat(sprintf("Utilities: %d | mines: %d | mine-years: %d | mean production: %.4fM
 
 res <- res %>% dplyr::mutate(
   x  = coef * mine_avg_1mst,
-  lo = (coef - 1.96 * se) * mine_avg_1mst,
-  hi = (coef + 1.96 * se) * mine_avg_1mst,
+  lo = ci_lo * mine_avg_1mst,
+  hi = ci_hi * mine_avg_1mst,
   watersheds = factor(watersheds, levels = c("Two", "One")))
 print(res)
+stopifnot((res$lo > 0 | res$hi < 0) == (res$pval < 0.1))
 
 # ── 4. Figure: style of plot_k2_ring_coefs.r ────────────────────────────────
-plot_chem <- function(chem_name, heading, accuracy, y_lab) {
+plot_chem <- function(chem_name, heading, tick_step, y_lab) {
   ggplot(res[res$chem == chem_name, ], aes(x = x, y = watersheds)) +
     geom_vline(xintercept = 0, linetype = "dashed", colour = "grey50") +
     geom_linerange(aes(xmin = lo, xmax = hi), orientation = "y") +
     geom_point(size = 2.5) +
-    scale_x_continuous(breaks = scales::breaks_extended(n = 4),
-                       labels = scales::label_number(accuracy = accuracy)) +
-    labs(title = heading, x = "OLS coefficient (mg/L)", y = y_lab) +
+    scale_x_continuous(breaks = scales::breaks_width(tick_step),
+                       labels = scales::label_number(accuracy = 10^floor(log10(tick_step)))) +
+    labs(title = heading, x = "Effect of one average mine (mg/L)", y = y_lab) +
     theme_classic(base_size = 13) +
     theme(plot.title = element_text(size = 13), panel.grid = element_blank())
 }
-fig <- plot_chem("arsenic", "Arsenic", 0.001, "Watersheds upstream") |
-  plot_chem("nitrate", "Nitrate", 0.01, NULL)
+fig <- plot_chem("arsenic", "Arsenic", 0.002, "Watersheds upstream") |
+  plot_chem("nitrate", "Nitrate", 0.05, NULL)
 ggsave(out_path, fig, width = 8, height = 3.2, dpi = 300)
 stopifnot(file.exists(out_path), file.info(out_path)$size > 10000)
 cat("Written:", out_path, "\n")
