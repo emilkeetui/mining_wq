@@ -10,6 +10,7 @@
 \documentclass{beamer}
 \usetheme{Boadilla}
 \setbeamertemplate{footline}[frame number]  % per frame, so overlay clicks keep the same number
+\setbeamertemplate{page number in head/foot}[appendixframenumber]  % total counts main slides only, not the appendix
 \setbeamertemplate{navigation symbols}{}
 
 \usepackage{graphicx}
@@ -471,11 +472,14 @@ citestyle=bwl-FU
 $\text{Pol}_{cht}= \beta\cdot\text{UpstreamCoalProd}_{ct} +  C_c + \text{MajorRiverBasin}_h\cdot Y_t + \epsilon_{cht}$\par}
 \vspace{5pt}
 % Figure: code/coal_mining_water_quality/plot_k2_6yr_permine_coefs.r
-\presfig[0.52\textheight]{k2_6yr_permine_coefs.png}
+\presfig[0.49\textheight]{k2_6yr_permine_coefs.png}
 {\scriptsize\raggedright Effect of average annual production from one upstream mine (0.95 million short tons). Bars are 90\% confidence intervals. *** p$<$0.01, ** p$<$0.05, * p$<$0.1. SYR2 1998--2005. ``Two'' includes mines one or two watersheds upstream.\par}
-\par\vspace{6pt}
-{\footnotesize \textbf{Increase without exceeding the water quality standards} \backuplink{concsum}{summary stats} \backuplink{prodsum}{coal production}\par}
-\vspace{2pt}
+\par\vspace{2pt}
+{\nospread\footnotesize
+\begin{itemize}
+\item Mean concentration: arsenic 0.0028 mg/L, nitrate 0.80 mg/L \backuplink{concsum}{summary stats}
+\item \textbf{Increase without exceeding the water quality standards} \backuplink{prodsum}{coal production}
+\end{itemize}}
 \end{frame}
 
 \begin{frame}{\textbf{$\uparrow$ upstream mining $\rightarrow$ $\uparrow$ water pollution}}
