@@ -229,7 +229,7 @@ citestyle=bwl-FU
   \fi
   \end{tikzpicture}\end{center}}
 % News clippings: thin border; a pair shares one height and its captions start on one line
-\newcommand{\newsimg}[2]{{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\fcolorbox{cornellgrey}{white}{\includegraphics[height=#1]{#2}}}}
+\newcommand{\newsimg}[3][]{{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\fcolorbox{cornellgrey}{white}{\includegraphics[#1,height=#2]{#3}}}}
 \newsavebox{\newsa}\newsavebox{\newsb}
 \newcommand{\newspair}[5]{% height, file, caption, file, caption
   \sbox{\newsa}{\newsimg{#1}{#2}}\sbox{\newsb}{\newsimg{#1}{#4}}%
@@ -280,18 +280,27 @@ citestyle=bwl-FU
 \end{frame}
 
 \begin{frame}{Many US regulations rely on self-reporting}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.49\textwidth}
 \begin{itemize}
     \item Firms monitor themselves and report to regulators
-
+    \bigskip
     \item US regulations with self-reporting:
     \begin{itemize}
+        \setlength{\itemsep}{6pt}
         \item AI safety
-        \newsimg{0.27\textheight}{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/AI safety.png}
         \item Personal income taxes
         \item Public companies' 10-K filing
         \item Drinking water utilities' water quality (this project)
     \end{itemize}
-    \end{itemize}
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\raggedleft
+% trim drops the byline and page icons below the photo credit
+\newsimg[trim=0 61pt 0 0,clip]{0.70\textheight}{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/AI safety.png}
+\end{column}
+\end{columns}
 \end{frame}
 
 % SDWIS shares and households: code/coal_mining_water_quality/under_reporting_prevalence.py

@@ -12,3 +12,6 @@
 ## Verification Results
 - Both R scripts exit 0; only the four slide tables changed, formatting only
 - Deck builds, 39 main slides, no undefined references or overfull pages
+
+## Follow-up: AI safety slide
+- Slide 3: bullets left, FT clipping right at 0.70 textheight, byline cropped; `\newsimg` takes optional graphics options. Full build exit 0, 82 pages, only page 3 changed.
