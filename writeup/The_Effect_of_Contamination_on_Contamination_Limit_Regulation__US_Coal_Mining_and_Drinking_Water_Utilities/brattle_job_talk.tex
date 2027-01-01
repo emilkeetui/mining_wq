@@ -394,25 +394,28 @@ citestyle=bwl-FU
 \end{frame}
 
 \begin{frame}{Model: self-reporting/under-reporting costs}
-\begin{itemize}
-\item A utility chooses negligence $a\in[0,\Bar{a}]$ 
-\item $q(a)$, probability self-report reveals MCL violation 
-\item Utility self-reporting costs $c$
-\item Enforcement/penalties: 
-\begin{itemize}
-    \item $t$ penalty for under-reporting
-    \item Under-reporting leads to an inspection with probability $p$ 
-    \item $r$ penalty for a water quality violation
-    \item $s$ for a concealed water quality violation
-    \item $s>r$ 
-\end{itemize}
-\end{itemize}
-
 	\begin{align*}
 		\text{self-report:} \quad & c + q(a)\,r \\
 		\text{under-report:} \quad & t + p\left[q(a)\,s\right]
 	\end{align*}
+\begin{itemize}
 
+\item Utility self-reporting costs $c$
+
+\item $r$ penalty for a water quality violation
+
+\item $q(a)$, probability a of a water quality violation 
+
+\item Where $a$ is utility choice of negligence $a\in[0,\Bar{a}]$ 
+
+\item $t$ penalty for under-reporting
+
+\item Under-reporting leads to an inspection with probability $p$
+
+\item $s$ for a concealed water quality violation
+\item $s>r$ 
+
+\end{itemize}
 \end{frame}
 
 \begin{frame}{Model: distinguishing between costs or concealment}
@@ -440,7 +443,7 @@ citestyle=bwl-FU
 \newcommand{\datarule}{\noalign{\vskip 2pt{\color{gray!45}\hrule height 0.4pt}\vskip 2pt}}
 \begin{tabular}{@{}>{\raggedright\arraybackslash\bfseries}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.66\textwidth}@{}}
     Violations, enforcement, visits & SDWIS/ECHO = 1 if any at utility in year \newline {\footnotesize Universe of utilities 1985--2005} \\ \datarule
-    Mining pollutant concentrations & EPA Six-Year Review round 2, 1998--2005 \newline {\footnotesize Pollutants: arsenic, nitrate, barium, selenium -- fixed MCLs} \\ \datarule
+    Mining pollutant concentrations & EPA Six-Year Review monitoring data, 1998--2005 \newline {\footnotesize Pollutants: arsenic, nitrate, barium, selenium -- fixed MCLs} \\ \datarule
     Hydrology & NHDPlus watershed boundaries, mean length of 11 km \\ \datarule
     Utility Intake location & Confidential EPA \\ \datarule
     Mines & MSHA mine locations, EIA annual production \\ \datarule
