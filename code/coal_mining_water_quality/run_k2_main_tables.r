@@ -346,7 +346,8 @@ if (!IS_NEAREST) {
   slide_fe   <- "All specifications include utility and state-by-year fixed effects."
   slide_f    <- paste0("First-stage F-statistic: ", fmt_fixed(f_val_main), ".")
   sy         <- c(2, 4, 6)  # state x year columns of the two-FE tables
-  panel_rows <- function(models) list(list(label = coal_lab, terms = lapply(models, get_term, term = coalvar)))
+  # key: which estimates the slide highlights (NULL = none)
+  panel_rows <- function(models, key = NULL) list(list(label = coal_lab, terms = lapply(models, get_term, term = coalvar), key = key))
   # one N and one F must describe every column shown
   stopifnot(length(unique(c(r42$n_obs, r46$n_obs, r47$n_obs, nobs(fs_m)))) == 1,
             all(abs(c(r42$f_vals[sy], r46$f_vals, r47$f_vals[sy]) - f_val_main) < 0.01))
@@ -366,7 +367,7 @@ if (!IS_NEAREST) {
   # Slide 22: MR violations, OLS and 2SLS
   render_slide_table_k2(
     blocks      = list(list(title = "OLS",  rows = panel_rows(r42$ols_list[sy])),
-                       list(title = "2SLS", rows = panel_rows(r42$iv_list[sy]))),
+                       list(title = "2SLS", rows = panel_rows(r42$iv_list[sy], key = TRUE))),
     col_headers = c("Nitrates", "Arsenic", "Inorganic chemicals"),
     superheader = "Under-reporting (percentage points)",
     notes = slide_f, label = "tab:2sls_dwnstrm_minevio_mr_ivsum_binvio_k2_slide",
@@ -376,7 +377,7 @@ if (!IS_NEAREST) {
 
   # Slide 25: regulator visits, 2SLS
   render_slide_table_k2(
-    blocks      = list(list(title = "2SLS", rows = panel_rows(r46$iv_list))),
+    blocks      = list(list(title = "2SLS", rows = panel_rows(r46$iv_list, key = c(FALSE, FALSE, FALSE, FALSE, TRUE)))),
     col_headers = c("Sanitary visits", "Technical assistance", "Enforcement visits", "Sample collection", "Inspection visits"),
     superheader = "Regulator visit (percentage points)",
     notes = c(slide_fe, slide_f), label = "tab:h2_snsv_d12_k2_2sls",
@@ -386,7 +387,7 @@ if (!IS_NEAREST) {
 
   # Slide 26: enforcement, 2SLS
   render_slide_table_k2(
-    blocks      = list(list(title = "2SLS", rows = panel_rows(r47$iv_list[sy]))),
+    blocks      = list(list(title = "2SLS", rows = panel_rows(r47$iv_list[sy], key = TRUE))),
     col_headers = c("Informal", "Formal", "None"), superheader = "Enforcement (percentage points)",
     notes = c(slide_fe, slide_f), label = "tab:h3_inf_formal_d12_k2_2sls",
     title = "Effect of coal mining on enforcement actions by type",

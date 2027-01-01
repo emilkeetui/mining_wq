@@ -760,8 +760,11 @@ render_coef_table_k2 <- function(rows, col_headers, superheader = NULL, colnums 
 # centred under their column heading: the sign, parentheses and stars are
 # zero-width, so they do not shift the digits off centre. Within a column,
 # coefficients and SEs are padded to a common integer width so decimals align.
-# blocks: list of list(title = NULL or "2SLS", rows = list(list(label, terms)));
+# blocks: list of list(title = NULL or "2SLS", rows = list(list(label, terms, key)));
 #   terms = list of get_term() lists, one per column.
+#   key = optional logical (one per column, or one for the row) marking key
+#   estimates. They are wrapped in \keycell / \keyest, which do nothing unless the
+#   deck defines them (brattle_job_talk.tex: light red cell, bold number).
 # stat_rows: named list label -> character vector (already formatted), one per column.
 # notes: character vector of sentences placed before the clustering sentence.
 STARS_LEGEND_MBOX <- "\\mbox{*** p$<$0.01, ** p$<$0.05, * p$<$0.1.}"
@@ -799,15 +802,24 @@ render_slide_table_k2 <- function(blocks, col_headers, superheader = NULL, stat_
   all_rows <- unlist(lapply(blocks, `[[`, "rows"), recursive = FALSE)
   by_col   <- lapply(seq_len(n_col), function(j) slide_cells(lapply(all_rows, function(r) r$terms[[j]]), digits))
   i <- 0
+  has_key <- FALSE
   body <- character(0)
   for (b in seq_along(blocks)) {
     body <- c(body, "\\midrule",
               if (!is.null(blocks[[b]]$title)) paste0("\\multicolumn{", n_col + 1, "}{l}{", blocks[[b]]$title, "} \\\\"))
     for (r in blocks[[b]]$rows) {
       i <- i + 1
+      coefs <- vapply(by_col, function(cc) cc[[i]]$coef, character(1))
+      ses   <- vapply(by_col, function(cc) cc[[i]]$se, character(1))
+      if (!is.null(r$key)) {
+        key     <- rep_len(r$key, n_col)
+        has_key <- TRUE
+        coefs   <- ifelse(key, paste0("\\keycell \\keyest{", coefs, "}"), coefs)
+        ses     <- ifelse(key, paste0("\\keycell ", ses), ses)
+      }
       body <- c(body,
-        paste0(r$label, " & ", paste(vapply(by_col, function(cc) cc[[i]]$coef, character(1)), collapse = " & "), " \\\\"),
-        paste0(" & ", paste(vapply(by_col, function(cc) cc[[i]]$se, character(1)), collapse = " & "), " \\\\"))
+        paste0(r$label, " & ", paste(coefs, collapse = " & "), " \\\\"),
+        paste0(" & ", paste(ses, collapse = " & "), " \\\\"))
     }
   }
   stat <- if (!is.null(stat_rows)) c("\\midrule",
@@ -824,8 +836,9 @@ render_slide_table_k2 <- function(blocks, col_headers, superheader = NULL, stat_
   if (se_own_line) se_note <- paste0("\\newline \\mbox{", se_note, "}")
   note <- paste(c("\\textit{Notes:}", notes, se_note), collapse = " ")
   path <- file.path(ROOT, "output/reg", paste0(outfile, "_present.tex"))
-  writeLines(table_shell(label, title, tw$total_w, tab_lines, note,
-                         font_size = font_size, tabcolsep_pt = tabcolsep_pt), path)
+  writeLines(c(if (has_key) c("\\providecommand{\\keycell}{}", "\\providecommand{\\keyest}[1]{#1}"),
+               table_shell(label, title, tw$total_w, tab_lines, note,
+                           font_size = font_size, tabcolsep_pt = tabcolsep_pt)), path)
   cat("  Slide table written:", path, "\n")
   invisible(path)
 }
