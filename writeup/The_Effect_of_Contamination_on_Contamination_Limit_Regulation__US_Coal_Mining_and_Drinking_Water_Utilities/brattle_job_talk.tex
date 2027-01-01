@@ -394,12 +394,12 @@ citestyle=bwl-FU
 \end{frame}
 
 % Clicks: 1 self-report cost; 2-5 define c, q(a), a, r; 6 self-report greys out,
-% under-report cost appears; 7-10 define t, p, s, s>r. The term being defined is
+% under-report cost appears; 7-11 define t, p, q(a), s, s>r. The term being defined is
 % highlighted. The fixed-height overlayarea keeps the equations from moving.
 \begin{frame}{Model: self-reporting/under-reporting costs}
 	\begin{align*}
 		\textcolor<6->{gray!50}{\text{self-report:}} \quad & \textcolor<6->{gray!50}{\alert<2>{c} + \alert<3>{q(\alert<4>{a})}\,\alert<5>{r}} \\
-		\uncover<6->{\text{under-report:}} \quad & \uncover<6->{\alert<7>{t} + \alert<8>{p}\left[q(a)\,\alert<9-10>{s}\right]}
+		\uncover<6->{\text{under-report:}} \quad & \uncover<6->{\alert<7>{t} + \alert<8>{p}\left[\alert<9>{q(a)}\,\alert<10-11>{s}\right]}
 	\end{align*}
 \begin{overlayarea}{\textwidth}{0.55\textheight}
 \only<1-5>{%
@@ -413,8 +413,9 @@ citestyle=bwl-FU
 \begin{itemize}\setlength{\itemsep}{12pt}
 \item<7-> \alert<7>{$t$} penalty for under-reporting
 \item<8-> Under-reporting leads to an inspection with probability \alert<8>{$p$}
-\item<9-> \alert<9>{$s$} for a concealed water quality violation
-\item<10-> \alert<10>{$s>r$}
+\item<9-> \alert<9>{$q(a)$}, probability of a water quality violation
+\item<10-> \alert<10>{$s$} for a concealed water quality violation
+\item<11-> \alert<11>{$s>r$}
 \end{itemize}}
 \end{overlayarea}
 \end{frame}
