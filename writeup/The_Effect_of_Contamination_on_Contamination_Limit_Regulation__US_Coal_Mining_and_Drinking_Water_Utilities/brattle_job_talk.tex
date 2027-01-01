@@ -550,7 +550,7 @@ Second stage:
     \item Under-reporting base rates of 5.7\% (nitrate), 3.7\% (arsenic), and 4.3\% (IOC). 
     \item Water quality violations do not change. \backuplink{mcl}{MCL}
 \end{itemize}
- \backuplink{mrfull}{OLS, 2SLS, and RF} \backuplink{armr}{weak-IV-robust} \backuplink{ringmr}{alt upstream distances}}
+ \backuplink{mrfull}{OLS, 2SLS, and RF} \backuplink{armr}{weak-IV-robust} \backuplink{ringmr}{alt upstream distances} \backuplink{dropadj}{drop ARP adjustment years}}
 \end{frame}
 
 % ---------------------------------------------------------------- 27
@@ -932,6 +932,11 @@ Outcome & Under-reporting & Fares \\
 \begin{frame}{Appendix: violation effects at other upstream distances}
 \hypertarget{ringmr}{}\backto{ringmr}
 \presfig[0.68\textheight]{k2_ring_coefs_mr_mcl_appx.png}
+\end{frame}
+
+\begin{frame}{Robustness check: dropping ARP adjustment years}
+\hypertarget{dropadj}{}\backto{dropadj}
+\presreg{2sls_dwnstrm_minevio_mr_ivsum_binvio_k2_drop9095_slide}
 \end{frame}
 
 \begin{frame}{Appendix: upstream mines versus upstream production, first stage}
