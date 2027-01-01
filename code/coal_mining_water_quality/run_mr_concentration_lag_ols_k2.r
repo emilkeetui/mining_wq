@@ -156,7 +156,7 @@ if (!is.null(fwd) && !is.null(fwd6mon)) {
   # Slide version for brattle_job_talk.tex: numbers centred under the headings
   render_slide_table_k2(
     blocks = list(list(rows = list(
-      list(label = "50\\% MCL $<$ Nitrate pollution $<$ 100\\% MCL",  terms = list(get_term(fwd, "near_mcl"),    get_term(fwd6mon, "near_mcl"))),
+      list(label = "50\\% MCL $<$ Nitrate pollution $<$ 100\\% MCL",  terms = list(get_term(fwd, "near_mcl"),    get_term(fwd6mon, "near_mcl")), key = TRUE),
       list(label = "Mean nitrate pollution (z-score)", terms = list(get_term(fwd, "mean_conc_z"), get_term(fwd6mon, "mean_conc_z")))))),
     col_headers = c("Within 12 months", "Within 6 months"),
     superheader = "\\shortstack{Under-report nitrate within $t$ months of\\\\pollution reading (percentage points)}",
