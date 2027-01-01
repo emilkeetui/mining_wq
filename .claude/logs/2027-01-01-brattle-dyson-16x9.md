@@ -15,3 +15,6 @@
 
 ## Follow-up: AI safety slide
 - Slide 3: bullets left, FT clipping right at 0.70 textheight, byline cropped; `\newsimg` takes optional graphics options. Full build exit 0, 82 pages, only page 3 changed.
+
+## Follow-up: road map
+- Added `\roadmap{n}` / `\roadmapframe{n}`: five sections, first shown after Contribution (slide 13), repeated at each section change without adding to the slide count. Full build exit 0, 87 pages, 40 main slides; all other pages unchanged apart from slide numbers.

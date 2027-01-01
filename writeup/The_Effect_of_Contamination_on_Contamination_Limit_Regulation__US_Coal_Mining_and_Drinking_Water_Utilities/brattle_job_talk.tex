@@ -238,6 +238,24 @@ citestyle=bwl-FU
   \usebox{\newsa} & \usebox{\newsb} \\[4pt]
   \parbox[t]{\wd\newsa}{\scriptsize\raggedright #3} & \parbox[t]{\wd\newsb}{\scriptsize\raggedright #5}
   \end{tabular}\end{center}\vfill}
+% Road map. \roadmap{n}: section n in red, finished sections faded, later ones light grey.
+% \roadmapframe{n} repeats it at a section change without adding to the slide count.
+\newcommand{\roadmaprow}[4]{% number, current section, title, what it covers
+  \ifnum#1=#2\relax\def\rmd{cornellred}\def\rmf{cornellred}\def\rmt{white}\def\rmn{white}\def\rmc{cornellred}%
+  \else\ifnum#1<#2\relax\def\rmd{cornellgrey}\def\rmf{white}\def\rmt{black!45}\def\rmn{cornellgrey}\def\rmc{white}%
+  \else\def\rmd{cornellgrey}\def\rmf{cornelllight}\def\rmt{black}\def\rmn{cornellblue}\def\rmc{white}\fi\fi
+  \node[fill=\rmf,draw=\rmd,rounded corners=3pt,minimum width=0.90\textwidth,minimum height=0.98cm] (r#1) at (0,-1.17*#1) {};
+  \node[circle,fill=\rmn,text=\rmc,font=\small\bfseries,inner sep=0pt,minimum size=0.58cm] at ([xshift=0.62cm]r#1.west) {#1};
+  \node[anchor=west,text=\rmt,font=\normalsize\bfseries] at ([xshift=1.15cm]r#1.west) {#3};
+  \node[anchor=west,text=\rmt,font=\small] at ([xshift=0.35\textwidth]r#1.west) {#4};}
+\newcommand{\roadmap}[1]{\vfill\begin{center}\begin{tikzpicture}
+  \roadmaprow{1}{#1}{Background}{How drinking water utilities self-report}
+  \roadmaprow{2}{#1}{Model}{Separating cost from concealment}
+  \roadmaprow{3}{#1}{Data and strategy}{Upstream coal mining as a source of pollution}
+  \roadmaprow{4}{#1}{Results}{Under-reporting, its cause, and regulators' response}
+  \roadmaprow{5}{#1}{Conclusion}{What it means in practice, and applications}
+  \end{tikzpicture}\end{center}\vfill}
+\newcommand{\roadmapframe}[1]{\begin{frame}[noframenumbering]{Road map}\roadmap{#1}\end{frame}}
 % Research question slide boxes
 \setbeamercolor{rq dark}{bg=cornellgrey,fg=black}
 \setbeamercolor{rq light}{bg=cornelllight,fg=black}
@@ -413,6 +431,10 @@ citestyle=bwl-FU
     \end{itemize}
 \end{frame}
 
+\begin{frame}{Road map}
+\roadmap{1}
+\end{frame}
+
 \begin{frame}{US Drinking Water Utilities}
     \begin{itemize}
         \item Public (87\% of population) or private (11\% of population)
@@ -459,6 +481,8 @@ citestyle=bwl-FU
 \smallskip
 \pressum[max width=\textwidth, max totalheight=0.75\textheight]{enforcement_mr_mcl_national_costs_slide}
 \end{frame}
+
+\roadmapframe{2}
 
 \begin{frame}{A model separates cost from concealment}
     \begin{itemize}
@@ -511,6 +535,8 @@ citestyle=bwl-FU
     \reportingbox{Inspections ($p$) and large penalties ($s$)}{Inspections ($p$) and small type ($t$)}
 \vfill
 \end{frame}
+
+\roadmapframe{3}
 
 % ---------------------------------------------------------------- 13
 \begin{frame}{Data}
@@ -623,6 +649,8 @@ Second stage:
 \end{itemize}
     \chainrow{choff}{chon}{choff}{none}{none}{chon}
 \end{frame}
+\roadmapframe{4}
+
 % ---------------------------------------------------------------- 26
 \begin{frame}{One more upstream mine raises under-reporting 3--4 pp}
 \presreg{2sls_dwnstrm_minevio_mr_ivsum_binvio_k2_slide}
@@ -681,6 +709,8 @@ Second stage:
 \costbox{inspections ($p$) and $t$ (small type) penalties}
 \backuplink{h3full}{OLS, 2SLS, and RF}}
 \end{frame}
+
+\roadmapframe{5}
 
 % ---------------------------------------------------------------- 30
 \begin{frame}{Conclusion and what it means in practice}
