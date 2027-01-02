@@ -229,7 +229,7 @@ citestyle=bwl-FU
   \fi
   \end{tikzpicture}\end{center}}
 % News clippings: thin border; a pair shares one height and its captions start on one line
-\newcommand{\newsimg}[2]{{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\fcolorbox{cornellgrey}{white}{\includegraphics[height=#1]{#2}}}}
+\newcommand{\newsimg}[3][]{{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\fcolorbox{cornellgrey}{white}{\includegraphics[#1,height=#2]{#3}}}}
 \newsavebox{\newsa}\newsavebox{\newsb}
 \newcommand{\newspair}[5]{% height, file, caption, file, caption
   \sbox{\newsa}{\newsimg{#1}{#2}}\sbox{\newsb}{\newsimg{#1}{#4}}%
@@ -238,6 +238,24 @@ citestyle=bwl-FU
   \usebox{\newsa} & \usebox{\newsb} \\[4pt]
   \parbox[t]{\wd\newsa}{\scriptsize\raggedright #3} & \parbox[t]{\wd\newsb}{\scriptsize\raggedright #5}
   \end{tabular}\end{center}\vfill}
+% Road map. \roadmap{n}: section n in red, finished sections faded, later ones light grey.
+% \roadmapframe{n} repeats it at a section change without adding to the slide count.
+\newcommand{\roadmaprow}[4]{% number, current section, title, what it covers
+  \ifnum#1=#2\relax\def\rmd{cornellred}\def\rmf{cornellred}\def\rmt{white}\def\rmn{white}\def\rmc{cornellred}%
+  \else\ifnum#1<#2\relax\def\rmd{cornellgrey}\def\rmf{white}\def\rmt{black!45}\def\rmn{cornellgrey}\def\rmc{white}%
+  \else\def\rmd{cornellgrey}\def\rmf{cornelllight}\def\rmt{black}\def\rmn{cornellblue}\def\rmc{white}\fi\fi
+  \node[fill=\rmf,draw=\rmd,rounded corners=3pt,minimum width=0.90\textwidth,minimum height=0.98cm] (r#1) at (0,-1.17*#1) {};
+  \node[circle,fill=\rmn,text=\rmc,font=\small\bfseries,inner sep=0pt,minimum size=0.58cm] at ([xshift=0.62cm]r#1.west) {#1};
+  \node[anchor=west,text=\rmt,font=\normalsize\bfseries] at ([xshift=1.15cm]r#1.west) {#3};
+  \node[anchor=west,text=\rmt,font=\small] at ([xshift=0.35\textwidth]r#1.west) {#4};}
+\newcommand{\roadmap}[1]{\vfill\begin{center}\begin{tikzpicture}
+  \roadmaprow{1}{#1}{Background}{How drinking water utilities self-report}
+  \roadmaprow{2}{#1}{Model}{Separating cost from concealment}
+  \roadmaprow{3}{#1}{Data and strategy}{Upstream coal mining as a source of pollution}
+  \roadmaprow{4}{#1}{Results}{Under-reporting, its cause, and regulators' response}
+  \roadmaprow{5}{#1}{Conclusion}{What it means in practice, and applications}
+  \end{tikzpicture}\end{center}\vfill}
+\newcommand{\roadmapframe}[1]{\begin{frame}[noframenumbering]{Road map}\roadmap{#1}\end{frame}}
 % Research question slide boxes
 \setbeamercolor{rq dark}{bg=cornellgrey,fg=black}
 \setbeamercolor{rq light}{bg=cornelllight,fg=black}
@@ -280,18 +298,27 @@ citestyle=bwl-FU
 \end{frame}
 
 \begin{frame}{Many US regulations rely on self-reporting}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.49\textwidth}
 \begin{itemize}
     \item Firms monitor themselves and report to regulators
-
+    \bigskip
     \item US regulations with self-reporting:
     \begin{itemize}
+        \setlength{\itemsep}{6pt}
         \item AI safety
-        \newsimg{0.27\textheight}{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/AI safety.png}
         \item Personal income taxes
         \item Public companies' 10-K filing
         \item Drinking water utilities' water quality (this project)
     \end{itemize}
-    \end{itemize}
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\raggedleft
+% trim drops the byline and page icons below the photo credit
+\newsimg[trim=0 61pt 0 0,clip]{0.70\textheight}{writeup/The_Effect_of_Contamination_on_Contamination_Limit_Regulation__US_Coal_Mining_and_Drinking_Water_Utilities/img/AI safety.png}
+\end{column}
+\end{columns}
 \end{frame}
 
 % SDWIS shares and households: code/coal_mining_water_quality/under_reporting_prevalence.py
@@ -404,6 +431,10 @@ citestyle=bwl-FU
     \end{itemize}
 \end{frame}
 
+\begin{frame}{Road map}
+\roadmap{1}
+\end{frame}
+
 \begin{frame}{US Drinking Water Utilities}
     \begin{itemize}
         \item Public (87\% of population) or private (11\% of population)
@@ -450,6 +481,8 @@ citestyle=bwl-FU
 \smallskip
 \pressum[max width=\textwidth, max totalheight=0.75\textheight]{enforcement_mr_mcl_national_costs_slide}
 \end{frame}
+
+\roadmapframe{2}
 
 \begin{frame}{A model separates cost from concealment}
     \begin{itemize}
@@ -502,6 +535,8 @@ citestyle=bwl-FU
     \reportingbox{Inspections ($p$) and large penalties ($s$)}{Inspections ($p$) and small type ($t$)}
 \vfill
 \end{frame}
+
+\roadmapframe{3}
 
 % ---------------------------------------------------------------- 13
 \begin{frame}{Data}
@@ -614,6 +649,8 @@ Second stage:
 \end{itemize}
     \chainrow{choff}{chon}{choff}{none}{none}{chon}
 \end{frame}
+\roadmapframe{4}
+
 % ---------------------------------------------------------------- 26
 \begin{frame}{One more upstream mine raises under-reporting 3--4 pp}
 \presreg{2sls_dwnstrm_minevio_mr_ivsum_binvio_k2_slide}
@@ -672,6 +709,8 @@ Second stage:
 \costbox{inspections ($p$) and $t$ (small type) penalties}
 \backuplink{h3full}{OLS, 2SLS, and RF}}
 \end{frame}
+
+\roadmapframe{5}
 
 % ---------------------------------------------------------------- 30
 \begin{frame}{Conclusion and what it means in practice}
@@ -811,72 +850,48 @@ Second stage:
 % \end{frame}
 
 % ---------------------------------------------------------------- applications
-% Instrument design: Dafny, Duggan and Ramanarayanan (2012, AER 102(2):1161-85), Aetna-Prudential 1999
-\begin{frame}{Application: price effects in competition cases}
+% Dafny, Duggan and Ramanarayanan (2012, AER 102(2):1161-85). Need for IV: p. 1162; instrument: eqs. 2 and 4
+% Table 5: first stage 0.475 (0.014), reduced form 0.186 (0.050), IV 0.391 (0.130), OLS 0.015 (0.018)
+% Equations simplified: the paper also has employer fixed effects and controls. Not a Brattle case
+\begin{frame}{Application: does market concentration raise prices?}
 \nospread
-\begin{itemize}
-    \item How much do prices rise when \structure{\textbf{competition falls}}?
-    \begin{itemize}
-        % CASE: Competition Bureau (Canada) review of the Air Canada / United-Continental transborder joint venture
-        % BRATTLE FOR: provided economic analysis to the Competition Bureau
-        % CLAIM: coordination between the airlines would reduce competition on Canada-US routes
-        % BRATTLE'S WORK: econometric analysis of fares, estimating the effect of past changes in market structure on
-        %   transborder routes
-        % OUTCOME: October 2012 consent agreement, before the Competition Tribunal hearing. The joint venture could go ahead,
-        %   but with no coordination on prices or seats, and no revenue pooling, on 14 routes
-        % LATER: in October 2026 the Bureau found that a proposed expansion would likely harm competition on 10 routes
-        % SOURCES: https://www.brattle.com/work/analysis-of-air-canada-united-joint-venture/ (does not state the outcome)
-        %   https://www.globenewswire.com/news-release/2012/10/24/1406368/0/en/Agreement-with-Air-Canada-and-United-Continental-Resolves-Competition-Concerns-Over-Proposed-Joint-Venture-and-Alliance-Agreements.html
-        %   https://www.canada.ca/en/competition-bureau/news/2026/10/proposed-air-canada-united-airlines-arrangement-would-harm-competition-on-key-canada-us-routes.html
-        \item \textbf{Air Canada/United}: fare effects of past changes in competition
-        % CASE: State of Washington v. Franciscan Health System et al., No. 3:17-cv-05690 (W.D. Wash., filed August 2017)
-        % BRATTLE FOR: Washington State Attorney General (plaintiff)
-        % CLAIM: buying WestSound Orthopaedics and affiliating with The Doctors Clinic reduced competition in Kitsap County,
-        %   fixed prices and led to double-digit percentage price increases
-        % BRATTLE'S WORK: econometric analysis of the price effects of the two deals, supporting expert testimony
-        % OUTCOME: May 2019 settlement. Up to $2.5 million, sale of the controlling stake in a surgery center, advance notice
-        %   of future deals; 7-year consent decree with no admission of liability; both affiliations stayed in place
-        % SOURCES: https://www.brattle.com/work/state-of-washington-v-franciscan-health-system-et-al/
-        %   https://www.atg.wa.gov/news/news-releases/attorney-general-ferguson-chi-franciscan-will-pay-25-million-over-anti
-        %   https://www.naag.org/wp-content/uploads/2020/10/724.civil_.WA-v.-Franciscan-Health-Consent-decree-3.pdf
-        %\item \textbf{CHI Franciscan}: price effects of buying physician groups
-    \end{itemize}
+\begin{itemize}\small
+    \item \textbf{Question}: how does health insurer concentration affect premiums? {\footnotesize (Dafny, Duggan and Ramanarayanan 2012)}
+    \item \textbf{OLS is biased}: concentrated markets differ from other markets in \structure{\textbf{unobservable ways}}
+    \item \textbf{IV}: the 1999 Aetna--Prudential merger raised concentration more where \structure{\textbf{both}} insurers were already large
 \end{itemize}
 \vfill
 {\small
 \begin{align*}
-\text{Competition}_{rt} &= \alpha\,(\text{PostMerger}_t \times \text{Overlap}_r) + R_r + Y_t + \nu_{rt} \\
-\text{Fare}_{rt} &= \beta\,\widehat{\text{Competition}}_{rt} + R_r + Y_t + \epsilon_{rt}
+\text{HHI}_{mt} &= \alpha\,(\text{PostMerger}_t \times \text{Sim}\Delta\text{HHI}_m) + M_m + Y_t + \nu_{mt} \\
+\Delta\ln(\text{Premium})_{mt} &= \beta\,\widehat{\text{HHI}}_{m,t-1} + M_m + Y_t + \epsilon_{mt} \\
+\text{Sim}\Delta\text{HHI}_m &= 2 \times \text{Aetna share}_m \times \text{Prudential share}_m
 \end{align*}
 \par}
 \begin{center}
 \footnotesize
 \begin{tabular}{@{}lll@{}}
 \toprule
- & My paper & Airline routes \\
+ & My paper & Health insurance \\
 \midrule
-National shock & 1990 Acid Rain Program & Past airline merger \\
-Exposure set beforehand & Upstream coal sulfur & Both airlines flew the route \\
-Endogenous variable & Upstream mines & Route competition \\
-Outcome & Under-reporting & Fares \\
+National shock & 1990 Acid Rain Program & 1999 Aetna--Prudential merger \\
+Exposure set beforehand & Upstream coal sulfur & Both insurers' 1999 market shares \\
+Endogenous variable & Upstream mines & Market concentration (HHI) \\
+Outcome & Under-reporting & Premium growth \\
 \bottomrule
 \end{tabular}
 \end{center}
-\begin{itemize}\small
-    \item \textbf{Overlap}: the merger removes a competitor only on routes both airlines flew
-    \item \textbf{Main threat}: the merger may also change costs on those routes
-\end{itemize}
 \end{frame}
 
-% Slide 34: endogeneity and IV, applied to Brattle competition cases
+% Endogeneity and IV in a hypothetical dispute; estimates from Dafny, Duggan and Ramanarayanan (2012), Table 5
 \begin{frame}{Application: challenging a price-effect estimate}
 \nospread
 \scenario{Scenario 2: Raise concerns about the opposing side's estimates}
 \vfill
-\saysleft{oppclr}{Airlines' expert}{Fares are only slightly higher on routes with fewer airlines. The merger will \textbf{barely raise fares}.}
+\saysleft{oppclr}{Insurers' expert}{With OLS, premiums grow \textbf{no faster} in markets that become more concentrated (0.02, SE 0.02). Concentration does not hurt consumers.}
 \vfill
 % OLS vs 2SLS: nitrate 0.55 vs 3.94 (7.2x), arsenic 0.42 vs 3.78 (9.0x); 2sls_dwnstrm_minevio_mr_ivsum_binvio_k2_slide
-\saysright{ourclr}{Regulator's expert --- our analysis}{Airlines \textbf{choose} to compete where demand and fares are high, which \textbf{hides the effect}. Use an \textbf{instrument} for route competition. In my paper, OLS is \textbf{about 8 times smaller} than IV.}
+\saysright{ourclr}{Regulator's expert --- our analysis}{Concentrated markets \textbf{differ in ways we cannot observe}, which \textbf{hides the effect}. With a national merger as an \textbf{instrument}, the effect is large (0.39, SE 0.13). In my job market paper, OLS is also \textbf{about 8 times smaller} than IV.}
 \vfill
 \end{frame}
 
