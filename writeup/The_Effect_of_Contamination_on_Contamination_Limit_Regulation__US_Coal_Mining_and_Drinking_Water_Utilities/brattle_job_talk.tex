@@ -284,17 +284,23 @@ citestyle=bwl-FU
 \begin{document}
 
 % ---------------------------------------------------------------- 1
-\begin{frame}
-\titlepage
-\end{frame}
-
 \begin{frame}{Personal introduction}
+    % Name and school set in the title card's fonts
+    \begin{center}
+        {\usebeamerfont{author}\insertauthor\par}
+        \medskip
+        {\usebeamerfont{institute}\insertinstitute\par}
+    \end{center}
+    \medskip
     \begin{itemize}
-        \item PhD candidate in Applied Economics and Management in the Dyson School at Cornell University
         \item Sub-fields: Environmental, empirical Industrial Organization, health economics, labor economics
         \item Dissertation topics: regulation design, environmental regulation, rideshare platform competition, climate change impacts and adaptation, and non-market valuation
         \item Methods: reduced form and structural modeling, causal inference, ML, demand modeling, hedonics, spatial modeling
     \end{itemize}
+\end{frame}
+
+\begin{frame}
+\titlepage
 \end{frame}
 
 \begin{frame}{Many US regulations rely on self-reporting}
